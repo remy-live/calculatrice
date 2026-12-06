@@ -3243,11 +3243,11 @@
                 </div>
 
                 <div class="c2d-row-6">
-                  <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="simp" onclick="pressKey('c2d','simp')">
-                    <span class="top-lbl"><span style="color:#92400e;">(−)</span> <span style="color:#9f1239;">A</span></span>Simp
+                  <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="neg" onclick="pressKey('c2d','neg')">
+                    <span class="top-lbl"><span style="color:#9f1239;">A</span></span>(−)
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="euclid" onclick="pressKey('c2d','euclid')">
-                    <span class="top-lbl"><span style="color:#92400e;">Décomp</span> <span style="color:#9f1239;">B</span></span>├
+                    <span class="top-lbl"><span style="color:#92400e;">Décomp</span> <span style="color:#9f1239;">B</span></span>÷R
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="frac" onclick="pressKey('c2d','frac')">
                     <span class="top-lbl" style="color:#9f1239;">C</span>
@@ -3292,7 +3292,7 @@
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="8" onclick="pressKey('c2d','8')">8</button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="9" onclick="pressKey('c2d','9')">9</button>
                   <button class="calc-key c2d-key-red" data-calc="c2d" data-key="suppr" onclick="pressKey('c2d','suppr')">
-                    <span class="top-lbl" style="color:#92400e;">INS</span>SUPPR
+                    <span class="top-lbl" style="color:#92400e;">SUPPR</span>EFF
                   </button>
                   <button class="calc-key c2d-key-red" data-calc="c2d" data-key="ac" onclick="pressKey('c2d','ac')">
                     <span class="top-lbl" style="color:#92400e;">OFF</span>AC
@@ -3328,13 +3328,13 @@
                     <span class="top-lbl" style="color:#92400e;">Rnd Arond</span>0
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="comma" onclick="pressKey('c2d','comma')">
-                    <span class="top-lbl" style="color:#92400e;">Ran# RanInt</span>,
+                    <span class="top-lbl" style="color:#92400e;">Ran# RanInt</span>.
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="sci" onclick="pressKey('c2d','sci')" style="font-size:10px;">
                     <span class="top-lbl" style="color:#92400e;">π</span>×10<sup>x</sup>
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="rep" onclick="pressKey('c2d','rep')" style="font-size:10px;">
-                    <span class="top-lbl" style="color:#92400e;">DRG►</span>Rép
+                    <span class="top-lbl" style="color:#92400e;">DRG►</span>Ans
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="exe" onclick="pressKey('c2d','exe')" style="font-size:10px;">
                     <span class="top-lbl" style="color:#92400e;">≈</span>EXE
@@ -3892,7 +3892,8 @@
        - nw  : manuel de la calculatrice graphique NumWorks (numworks.com)
        - c2d : notice non retrouvée — libellés repris de la Spéciale Collège, à vérifier (verified: false)
        Les claviers TI, Spéciale Collège, ClassWiz, HP et NumWorks ont été contrôlés sur photos
-       (décembre 2026). Celui de la fx-92 Collège 2D+ reste à vérifier.
+       (décembre 2026). Pour la fx-92 Collège 2D+, seules les touches principales sont lisibles sur la photo :
+       ses fonctions secondes et ses menus restent à vérifier.
        ============================================================================ */
     const CASIO_ERRORS = { syntax: 'ERREUR de syntaxe', div0: 'ERREUR maths', domain: 'ERREUR maths', overflow: 'ERREUR maths', arg: "ERREUR d'argument" };
     const MODEL_SPECS = {
@@ -3911,7 +3912,7 @@
         table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
       },
       c2d: {
-        verified: false, decimalSep: ',', argSep: ';',
+        verified: false, decimalSep: '.', argSep: ';',
         vars: ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y'],
         errors: { syntax: 'ERREUR Syntaxe', div0: 'ERREUR Math', domain: 'ERREUR Math', overflow: 'ERREUR Math', arg: 'ERREUR Argument' },
         funcLabels: { Arrond: 'Arond', arcsin: 'Arcsin', arccos: 'Arccos', arctan: 'Arctan' },
@@ -5228,7 +5229,7 @@
         } else if (t.type === 'sep') {
           html += `<span>${spec.argSep}</span>`;
         } else if (t.type === 'const' && t.val === 'Rép') {
-          html += `<span>${calcId === 'hp' || calcId === 'nw' ? 'Ans' : (calcId === 'ti' ? 'rép' : 'Rép')}</span>`;
+          html += `<span>${calcId === 'hp' || calcId === 'nw' || calcId === 'c2d' ? 'Ans' : (calcId === 'ti' ? 'rép' : 'Rép')}</span>`;
         } else if (t.type === 'var' || t.type === 'const' || t.type === 'paren') {
           html += `<span>${escapeHtml(String(t.val))}</span>`;
         } else if (t.type === 'op') {
@@ -5285,10 +5286,10 @@
       if (!Number.isFinite(num)) return 'Erreur';
       if (forceSci || Math.abs(num) >= 1e10 || (num !== 0 && Math.abs(num) < 1e-6)) {
         const [mantRaw, exp] = num.toExponential(9).split('e');
-        const mant = String(Number(Number(mantRaw).toPrecision(forceSci ? 10 : 6))).replace('.', sep);
+        const mant = String(Number(Number(mantRaw).toPrecision(forceSci ? 10 : 6))).replace('.', sep).replace('-', '−');
         return `<span class="math-sci-ten"><span>${mant}×10</span><span class="math-sup">${parseInt(exp, 10)}</span></span>`;
       }
-      return String(Number(num.toPrecision(10))).replace('.', sep);
+      return String(Number(num.toPrecision(10))).replace('.', sep).replace('-', '−');
     }
 
     function renderResultHtml(res, calcId) {
@@ -5614,7 +5615,9 @@
     /* Lettre obtenue avec ALPHA + touche, selon la sérigraphie de chaque clavier */
     function alphaLetterOf(id, key) {
       const casio = { simp: 'A', euclid: 'B', frac: 'C', sin: 'D', cos: 'E', tan: 'F', mplus: 'M' };
-      if (id === 'sp' || id === 'c2d') return casio[key] || null;
+      if (id === 'sp') return casio[key] || null;
+      // fx-92 Collège 2D+ (photo) : touche (−) à la place de Simp
+      if (id === 'c2d') return ({ neg: 'A', euclid: 'B', frac: 'C', sin: 'D', cos: 'E', tan: 'F', mplus: 'M' })[key] || null;
       if (id === 'hp') return ({ pow: 'A', euclid: 'B', frac: 'C', sd: 'D', dms: 'X', eng: 'Y', mplus: 'M' })[key] || null;
       if (id === 'nw') return NW_ALPHA[key] || null;
       return null;
