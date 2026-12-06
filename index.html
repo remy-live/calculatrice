@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f3f5f9" />
@@ -3974,6 +3974,7 @@
       state.activeMenu = null;
       if (!item || !item.action) return;
       const act = item.action;
+      if (act.startsWith('insert_')) prepareForInput(state, 'insert');
       if (act === 'mode_calculs') {
         state.appMode = 'Calculs';
       } else if (act === 'mode_func') {
@@ -4033,6 +4034,7 @@
         const cell = colL + state.sheetRow;
         state.sheet[cell] = '=MOYENNE(A1:A4)';
       } else if (act === 'reset_calc') {
+        state.justEvaluated = false;
         state.tokens = [];
         state.cursorPos = 0;
         state.lastResult = { type: 'number', value: 0 };
@@ -4479,6 +4481,87 @@
       return (rad * 180) / Math.PI;
     }
 
+    /* Petit évaluateur d'expressions arithmétiques (nombres, + − × ÷, puissances, parenthèses, fonctions).
+       Remplace new Function : rien n'est exécuté comme du code, et la page fonctionne aussi
+       là où l'évaluation dynamique est interdite. « scope » fournit constantes et fonctions autorisées. */
+    function safeEvalExpr(src, scope) {
+      src = String(src);
+      const re = /\s*(?:(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|([A-Za-z_][A-Za-z0-9_.]*)|(\*\*|[-+*/(),]))/y;
+      const toks = [];
+      let i = 0;
+      while (i < src.length) {
+        if (/^\s*$/.test(src.slice(i))) break;
+        re.lastIndex = i;
+        const m = re.exec(src);
+        if (!m) throw new SyntaxError('Caractère inattendu');
+        if (m[1] !== undefined) toks.push({ t: 'n', v: parseFloat(m[1]) });
+        else if (m[2] !== undefined) toks.push({ t: 'id', v: m[2] });
+        else toks.push({ t: 'op', v: m[3] });
+        i = re.lastIndex;
+      }
+      let p = 0;
+      const isOp = (v) => p < toks.length && toks[p].t === 'op' && toks[p].v === v;
+      const expect = (v) => {
+        if (!isOp(v)) throw new SyntaxError('Attendu ' + v);
+        p++;
+      };
+      const additive = () => {
+        let left = multiplicative();
+        while (isOp('+') || isOp('-')) {
+          const op = toks[p++].v;
+          const right = multiplicative();
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      };
+      const multiplicative = () => {
+        let left = unary();
+        while (isOp('*') || isOp('/')) {
+          const op = toks[p++].v;
+          const right = unary();
+          left = op === '*' ? left * right : left / right;
+        }
+        return left;
+      };
+      const unary = () => {
+        if (isOp('-')) { p++; return -unary(); }
+        if (isOp('+')) { p++; return unary(); }
+        return power();
+      };
+      const power = () => {
+        const base = primary();
+        if (isOp('**')) { p++; return Math.pow(base, unary()); }
+        return base;
+      };
+      const primary = () => {
+        const t = toks[p++];
+        if (!t) throw new SyntaxError('Expression incomplète');
+        if (t.t === 'n') return t.v;
+        if (t.t === 'op' && t.v === '(') {
+          const v = additive();
+          expect(')');
+          return v;
+        }
+        if (t.t === 'id') {
+          if (!Object.prototype.hasOwnProperty.call(scope, t.v)) throw new SyntaxError('Nom inconnu : ' + t.v);
+          const val = scope[t.v];
+          if (typeof val !== 'function') return val;
+          expect('(');
+          const args = [];
+          if (!isOp(')')) {
+            args.push(additive());
+            while (isOp(',')) { p++; args.push(additive()); }
+          }
+          expect(')');
+          return val(...args);
+        }
+        throw new SyntaxError('Symbole inattendu');
+      };
+      const value = additive();
+      if (p < toks.length) throw new SyntaxError('Symbole en trop');
+      return value;
+    }
+
     function tokensToJsString(tokens, state) {
       if (!Array.isArray(tokens) || tokens.length === 0) return '0';
       // Liste de morceaux typés : permet de retrouver l'opérande d'une puissance, d'un % ou d'un !
@@ -4640,12 +4723,14 @@
           return Math.pow(x, 1 / n);
         };
 
-        const fn = new Function(
-          'trigSin', 'trigCos', 'trigTan', 'trigAsin', 'trigAcos', 'trigAtan',
-          'fnArrond', 'fnRanInt', 'fact', 'fnPgcd', 'fnPpcm', 'nthRoot',
-          `"use strict"; return (${expr});`
-        );
-        const raw = fn(trigSin, trigCos, trigTan, trigAsin, trigAcos, trigAtan, fnArrond, fnRanInt, fact, fnPgcd, fnPpcm, nthRoot);
+        const raw = safeEvalExpr(expr, {
+          'Math.PI': Math.PI, 'Math.E': Math.E,
+          'Math.sqrt': Math.sqrt, 'Math.random': Math.random,
+          'Math.log10': Math.log10, 'Math.log': Math.log,
+          'Math.abs': Math.abs, 'Math.floor': Math.floor,
+          trigSin, trigCos, trigTan, trigAsin, trigAcos, trigAtan,
+          fnArrond, fnRanInt, fact, fnPgcd, fnPpcm, nthRoot
+        });
         if (!Number.isFinite(raw)) return { type: 'error', msg: 'Erreur Math' };
 
         const rounded = Math.abs(raw - Math.round(raw)) < 1e-11 ? Math.round(raw) : Number(raw.toPrecision(12));
@@ -4677,6 +4762,7 @@
       state.lastResult = res;
       state.lastExactResult = res;
       state.displayFormat = 'standard';
+      state.justEvaluated = state.tokens.length > 0;
       if (res && res.type !== 'error') {
         state.ans = res.approx ?? res.value ?? 0;
       }
@@ -4883,7 +4969,7 @@
         return String(Number(v) || 0);
       });
       try {
-        const res = new Function(`return (${formula});`)();
+        const res = safeEvalExpr(formula, {});
         return Number.isFinite(res) ? Number(res.toPrecision(8)) : '#ERR';
       } catch (e) {
         return '#ERR';
@@ -4908,8 +4994,7 @@
     function evalFunctionAt(expr, xVal) {
       try {
         const clean = expr.replace(/,/g, '.').replace(/\^/g, '**').replace(/(\d)(x)/gi, '$1*$2');
-        const fn = new Function('x', `return (${clean});`);
-        const res = fn(xVal);
+        const res = safeEvalExpr(clean, { x: xVal, X: xVal });
         return Number.isFinite(res) ? Number(res.toPrecision(8)) : 'Err';
       } catch (e) {
         return 'Err';
@@ -5086,6 +5171,33 @@
       return null;
     }
 
+    /* Après EXE / entrer, la saisie suivante ne doit pas se coller à l'ancien calcul :
+       - un opérateur (+ − × ÷, puissance, ├…) enchaîne sur le résultat : Rép + …
+       - toute autre saisie commence un nouveau calcul
+       - les touches qui transforment le résultat (◄►, Simp, Décomp…) ne touchent à rien */
+    function inputKindOf(key, sem, shift) {
+      if (sem) {
+        if (sem === 'decomp' || sem === 'toggle') return 'passive';
+        if (sem === 'euclid' || sem === 'fact' || sem === 'inv') return 'continue';
+        return 'insert';
+      }
+      if (['enter', 'exe', 'ok', 'toggle', 'sd', 'format', 'simp', 'dms', 'mplus', 'sto', 'rcl', 'var', 'op', 'stats', 'eq', 'imag'].includes(key)) return 'passive';
+      if (!shift && ['add', 'sub', 'mul', 'div', 'sq', 'cube', 'pow', 'pct'].includes(key)) return 'continue';
+      return 'insert';
+    }
+
+    function prepareForInput(state, kind) {
+      if (!state.justEvaluated || kind === 'passive') return;
+      state.justEvaluated = false;
+      if (kind === 'continue') {
+        state.tokens = [{ type: 'const', val: 'Rép' }];
+        state.cursorPos = 1;
+      } else {
+        state.tokens = [];
+        state.cursorPos = 0;
+      }
+    }
+
     function applySemanticAction(state, name) {
       switch (name) {
         case 'sqrt': insertStructured(state, 'sqrt'); break;
@@ -5218,6 +5330,7 @@
           state.shift = false;
           state.alpha = false;
           recordKeyBadge(id, key);
+          prepareForInput(state, inputKindOf(key, key.slice(7), false));
           applySemanticAction(state, key.slice(7));
         }
         renderCalculator(id);
@@ -5382,6 +5495,7 @@
 
       // 6. Touches de contrôle et navigation
       if (key === 'annul' || key === 'ac' || key === 'on') {
+        state.justEvaluated = false;
         state.tokens = [];
         state.cursorPos = 0;
         state.lastResult = { type: 'number', value: 0 };
@@ -5390,12 +5504,14 @@
         return;
       }
       if (key === 'suppr') {
+        state.justEvaluated = false;
         backspaceAtCursor(state);
         renderCalculator(id);
         return;
       }
-      if (key === 'left') { moveCursorHorizontal(state, -1); renderCalculator(id); return; }
-      if (key === 'right') { moveCursorHorizontal(state, 1); renderCalculator(id); return; }
+      // Flèche après un résultat : on reprend l'expression pour la corriger
+      if (key === 'left') { state.justEvaluated = false; moveCursorHorizontal(state, -1); renderCalculator(id); return; }
+      if (key === 'right') { state.justEvaluated = false; moveCursorHorizontal(state, 1); renderCalculator(id); return; }
       if (key === 'up') { moveCursorVertical(state, -1); renderCalculator(id); return; }
       if (key === 'down') { moveCursorVertical(state, 1); renderCalculator(id); return; }
 
@@ -5435,6 +5551,8 @@
         renderCalculator(id);
         return;
       }
+
+      prepareForInput(state, inputKindOf(key, semanticOf(id, key, wasShift), wasShift));
 
       // 7. Saisie ALPHA (Variables A..F, M, x, y)
       if (wasAlpha) {
@@ -5623,6 +5741,7 @@
         st.keyHistory = [];
         st.shift = false;
         st.alpha = false;
+        st.justEvaluated = false;
         st.lastResult = { type: 'number', value: 0 };
         st.lastExactResult = null;
         clearBadgesForCalc(id);
@@ -5760,6 +5879,7 @@
       state.activeMenu = null;
       state.shift = false;
       state.alpha = false;
+      state.justEvaluated = false;
       state.keyHistory = [];
       clearBadgesForCalc(id);
       renderCalculator(id);
