@@ -734,7 +734,9 @@
       display: inline-flex;
       align-items: center;
       border-top: 1.35px solid currentColor;
-      padding: 1px 2px 0 1px;
+      /* Espace au-dessus du contenu : une racine dans une racine est dessinée plus petite,
+         et la barre de la racine extérieure passe nettement au-dessus de celle de l'intérieure */
+      padding: 2.5px 3px 0 1px;
       min-width: 8px;
     }
 
@@ -5871,15 +5873,80 @@
 
     /* Touches à presser sur CE modèle pour obtenir l'effet « sem » (√, ├, PGCD…) :
        d'abord une touche directe, sinon 2nde/SECONDE/SHIFT + touche, sinon ALPHA + touche */
+    /* Fonctions rangées dans un menu (pas de touche directe) : chemin réel dans le menu */
+    const down = (n) => Array(n).fill('down');
+    const MENU_PATHS = {
+      ti: { pgcd: ['maths', '1'], ppcm: ['maths', '2'], abs: ['maths', '3'], ent: ['maths', 'right', '4'] },
+      cw: { pgcd: ['catalog', 'ok', 'ok'], ppcm: ['catalog', 'ok', 'down', 'ok'], abs: ['catalog', 'ok', ...down(2), 'ok'], ent: ['catalog', 'ok', ...down(3), 'ok'] },
+      nw: { abs: ['toolbox', 'ok'], pgcd: ['toolbox', ...down(9), 'ok', 'ok'], ppcm: ['toolbox', ...down(9), 'ok', 'down', 'ok'], ent: ['toolbox', ...down(11), 'ok', 'ok'] }
+    };
+
+    /* ---- Noms de variables : chaque modèle a les siens (A…F sur Casio, x y z t a b c sur TI, minuscules sur NumWorks) ---- */
+    function varNamesOf(id) {
+      return id === 'nw' ? 'abcdefghijklmnopqrstuvwxyz'.split('') : MODEL_SPECS[id].vars;
+    }
+    /* Nom local → nom commun. Toutes les calculatrices partagent ainsi les mêmes cases mémoire :
+       A…F (Casio, HP), a…f (NumWorks), a b c + t pour D (TI-Collège), X/Y (HP) = x/y. */
+    const LOCAL_TO_CANON = {
+      ti: { a: 'A', b: 'B', c: 'C', t: 'D' },
+      hp: { X: 'x', Y: 'y' },
+      nw: { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E', f: 'F' }
+    };
+    function toCanonVar(id, name) {
+      return (LOCAL_TO_CANON[id] && LOCAL_TO_CANON[id][name]) || name;
+    }
+    function fromCanonVar(id, canon) {
+      const table = LOCAL_TO_CANON[id] || {};
+      const local = Object.keys(table).find(k => table[k] === canon);
+      return local || canon;
+    }
+    function mapVarName(name, srcId, tgtId) {
+      if (srcId === tgtId || name === 'M') return name;
+      return fromCanonVar(tgtId, toCanonVar(srcId, name));
+    }
+    function translateSemForModel(sem, srcId, tgtId) {
+      const m = /^(var_|storeto_|varset_|insert_var_|store_var_|ask_var_)(.+)$/.exec(sem || '');
+      return m ? m[1] + mapVarName(m[2], srcId, tgtId) : sem;
+    }
+
+    function letterKeyOf(id, name) {
+      const keys = keyboardKeysOf(id);
+      const k = keys.find(x => semanticOf(id, x, false, true) === 'var_' + name);
+      if (k) return ['alpha', k];
+      const ks = keys.find(x => semanticOf(id, x, true, false) === 'var_' + name);
+      if (ks) return [MODIFIER_OF[id], ks];
+      return null;
+    }
+
     function realKeysFor(id, sem) {
       const keys = keyboardKeysOf(id);
+      // Variables
+      const vm = /^(var_|varset_|storeto_)(.+)$/.exec(sem);
+      if (vm) {
+        const name = vm[2];
+        const tiIdx = id === 'ti' ? MODEL_SPECS.ti.vars.indexOf(name) : -1;
+        const tiKeys = tiIdx >= 0 ? Array(tiIdx + 1).fill('var') : null;
+        if (vm[1] !== 'storeto_') return id === 'ti' ? tiKeys : letterKeyOf(id, name);
+        if (id === 'ti') return tiKeys ? ['sto', ...tiKeys] : null;
+        if (id === 'cw') {
+          const i = MODEL_SPECS.cw.vars.indexOf(name);
+          return i >= 0 ? ['var', ...down(i), 'ok', 'down', 'ok'] : null;
+        }
+        if (id === 'nw') {
+          const lk = letterKeyOf('nw', name);
+          return lk ? ['seconde', 'pow', ...lk] : null;
+        }
+        const lk = keys.find(x => storeLetterOf(id, x) === name);
+        if (!lk) return null;
+        return id === 'sp' ? ['sto', lk] : ['seconde', 'rcl', lk];
+      }
       let k = keys.find(x => semanticOf(id, x, false, false) === sem);
       if (k) return [k];
       k = keys.find(x => semanticOf(id, x, true, false) === sem);
       if (k) return [MODIFIER_OF[id], k];
       k = keys.find(x => semanticOf(id, x, false, true) === sem);
       if (k) return ['alpha', k];
-      return null;
+      return (MENU_PATHS[id] && MENU_PATHS[id][sem]) || null;
     }
 
     // Libellés propres à chaque clavier, pour le ruban de séquence
@@ -5915,6 +5982,21 @@
         }
         badge.textContent = String(step);
       }
+    }
+
+    function redrawBadges(id) {
+      const st = appState.calcs[id];
+      st.keyHistory.forEach((h, i) => { h.step = i + 1; });
+      clearBadgesForCalc(id);
+      const shown = appState.persistBadges ? st.keyHistory : st.keyHistory.slice(-1);
+      shown.forEach((h, i) => {
+        const btn = document.querySelector(`button[data-calc="${id}"][data-key="${h.key}"]`);
+        if (!btn) return;
+        btn.classList.add('key-highlighted');
+        const badge = btn.querySelector('.key-step-badge') || btn.appendChild(document.createElement('span'));
+        badge.className = 'key-step-badge';
+        badge.textContent = String(h.step);
+      });
     }
 
     function clearBadgesForCalc(id) {
@@ -5977,10 +6059,20 @@
               tgt.pendingSto = false;
               tgt.pendingRcl = false;
               if (tgt.appMode === 'NW_HOME' || tgt.appMode === 'NOTICE') tgt.appMode = 'Calculs';
-              executeMenuItem(tgt, { action: act });
+              const tAct = translateSemForModel(act, sourceId, targetId);
+              const vmm = /^(insert_var_|store_var_)(.+)$/.exec(tAct);
+              if (vmm) {
+                const real = realKeysFor(targetId, (vmm[1] === 'store_var_' ? 'storeto_' : 'var_') + vmm[2]);
+                if (real) real.forEach(k => recordKeyBadge(targetId, k));
+              }
+              executeMenuItem(tgt, { action: tAct });
               renderCalculator(targetId);
             });
           }
+          return;
+        }
+        if (sem === 'stopending' || sem === 'rclpending') {
+          targets.forEach(t => renderCalculator(t));
           return;
         }
         if (sem === 'varcycle') {
@@ -5997,7 +6089,7 @@
             // car leur séquence n'a pas forcément besoin de cette touche (√ direct sur ClassWiz, HP, NumWorks)
             renderCalculator(targetId);
           } else if (sem) {
-            applySingleKeyAction(targetId, '__sem__' + sem);
+            applySingleKeyAction(targetId, '__sem__' + translateSemForModel(sem, sourceId, targetId));
           } else {
             if (plain && isPlainCalcState(tgt)) {
               tgt.shift = srcShift && GENERIC_SHIFT_KEYS.includes(key);
@@ -6033,9 +6125,14 @@
           state.pendingSto = false;
           state.pendingRcl = false;
           const sem = key.slice(7);
-          const real = sem.startsWith('storeto_') || sem.startsWith('varset_') ? null : realKeysFor(id, sem);
+          if (sem.startsWith('varset_') && String(state.prevActionKey).startsWith('__sem__varset_') && state.lastSemBadgeCount) {
+            state.keyHistory.splice(-state.lastSemBadgeCount);
+            redrawBadges(id);
+          }
+          const real = realKeysFor(id, sem);
           if (real) real.forEach(k => recordKeyBadge(id, k));
           else recordKeyBadge(id, key);
+          state.lastSemBadgeCount = real ? real.length : 1;
           prepareForInput(state, inputKindOf(key, key.slice(7), false));
           applySemanticAction(state, key.slice(7));
         }
