@@ -1017,6 +1017,18 @@
       outline-offset: 1px;
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.34), 0 4px 10px rgba(245, 158, 11, 0.45) !important;
       z-index: 25 !important;
+      transition: outline-color 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    /* Effacement automatique : chaque repère s'estompe en fondu à la fin de son propre délai */
+    button[data-key].key-highlighted.badge-fading {
+      outline-color: transparent !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0), 0 4px 10px rgba(245, 158, 11, 0) !important;
+    }
+
+    .badge-fading > .key-step-badge {
+      opacity: 0;
+      transform: scale(0.55);
     }
 
     .key-step-badge {
@@ -1039,6 +1051,7 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
       z-index: 40;
       pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     .top-lbl {
@@ -2678,7 +2691,7 @@
               <span>Persistance badges 1·2·3</span>
               <span id="optPersistState" class="text-[10.5px] font-extrabold text-amber-600">ON</span>
             </button>
-            <button class="popover-item" onclick="cycleBadgeFade()" title="Les repères 1·2·3 s'effacent seuls après un délai sans appui ; le ruban garde la séquence">
+            <button class="popover-item" onclick="cycleBadgeFade()" title="Chaque repère 1·2·3 s'efface en fondu, un délai après son propre appui ; le ruban garde la séquence">
               <span>Effacement auto des badges</span>
               <span id="optBadgeFadeState" class="text-[10.5px] font-extrabold text-sky-600">Jamais</span>
             </button>
@@ -5982,22 +5995,38 @@
         label = key.slice(7).replace(/^storeto_/, '→').replace(/^(varset_|var_)/, '');
       }
       state.keyHistory.push({ key, label, step });
-      scheduleBadgeFade(id);
-
       if (!appState.persistBadges) {
         clearBadgesForCalc(id);
       }
       const btn = document.querySelector(`button[data-calc="${id}"][data-key="${key}"]`);
-      if (btn) {
-        btn.classList.add('key-highlighted');
-        let badge = btn.querySelector('.key-step-badge');
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.className = 'key-step-badge';
-          btn.appendChild(badge);
-        }
-        badge.textContent = String(step);
+      if (btn) placeBadge(btn, step);
+    }
+
+    /* Pose (ou renumérote) le repère d'une touche et lance son propre compte à rebours */
+    const badgeTimers = new Map();
+    const BADGE_FADE_MS = 800;
+    function placeBadge(btn, step) {
+      clearTimeout(badgeTimers.get(btn));
+      btn.classList.remove('badge-fading');
+      btn.classList.add('key-highlighted');
+      let badge = btn.querySelector('.key-step-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'key-step-badge';
+        btn.appendChild(badge);
       }
+      badge.textContent = String(step);
+      if (!appState.badgeFadeSec) return;
+      badgeTimers.set(btn, setTimeout(() => {
+        btn.classList.add('badge-fading');
+        badgeTimers.set(btn, setTimeout(() => {
+          if (!btn.classList.contains('badge-fading')) return;
+          btn.classList.remove('badge-fading', 'key-highlighted');
+          const b = btn.querySelector('.key-step-badge');
+          if (b) b.remove();
+          badgeTimers.delete(btn);
+        }, BADGE_FADE_MS));
+      }, appState.badgeFadeSec * 1000));
     }
 
     function redrawBadges(id) {
@@ -6007,17 +6036,15 @@
       const shown = appState.persistBadges ? st.keyHistory : st.keyHistory.slice(-1);
       shown.forEach((h, i) => {
         const btn = document.querySelector(`button[data-calc="${id}"][data-key="${h.key}"]`);
-        if (!btn) return;
-        btn.classList.add('key-highlighted');
-        const badge = btn.querySelector('.key-step-badge') || btn.appendChild(document.createElement('span'));
-        badge.className = 'key-step-badge';
-        badge.textContent = String(h.step);
+        if (btn) placeBadge(btn, h.step);
       });
     }
 
     function clearBadgesForCalc(id) {
       document.querySelectorAll(`button[data-calc="${id}"][data-key]`).forEach(btn => {
-        btn.classList.remove('key-highlighted');
+        clearTimeout(badgeTimers.get(btn));
+        badgeTimers.delete(btn);
+        btn.classList.remove('key-highlighted', 'badge-fading');
         const b = btn.querySelector('.key-step-badge');
         if (b) b.remove();
       });
@@ -7265,28 +7292,18 @@
     }
 
     const BADGE_FADE_CHOICES = [0, 3, 5, 10];
-    const badgeFadeTimers = {};
 
     function cycleBadgeFade() {
       const i = BADGE_FADE_CHOICES.indexOf(appState.badgeFadeSec);
       appState.badgeFadeSec = BADGE_FADE_CHOICES[(i + 1) % BADGE_FADE_CHOICES.length];
       try { localStorage.setItem('studio_calc_badge_fade', String(appState.badgeFadeSec)); } catch (e) { /* stockage indisponible */ }
       updateBadgeFadeLabel();
-      showToast(appState.badgeFadeSec ? `Les badges s'effacent après ${appState.badgeFadeSec} s sans appui` : 'Les badges restent affichés');
-      if (!appState.badgeFadeSec) Object.keys(badgeFadeTimers).forEach(id => clearTimeout(badgeFadeTimers[id]));
+      showToast(appState.badgeFadeSec ? `Chaque badge s'efface en fondu ${appState.badgeFadeSec} s après son appui` : 'Les badges restent affichés');
     }
 
     function updateBadgeFadeLabel() {
       const lbl = document.getElementById('optBadgeFadeState');
       if (lbl) lbl.textContent = appState.badgeFadeSec ? `${appState.badgeFadeSec} s` : 'Jamais';
-    }
-
-    /* Relance le compte à rebours de la calculatrice : les repères disparaissent après le délai
-       sans appui ; le ruban et le rejeu gardent toute la séquence */
-    function scheduleBadgeFade(id) {
-      if (!appState.badgeFadeSec) return;
-      clearTimeout(badgeFadeTimers[id]);
-      badgeFadeTimers[id] = setTimeout(() => clearBadgesForCalc(id), appState.badgeFadeSec * 1000);
     }
 
     function togglePersist() {
