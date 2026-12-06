@@ -3640,10 +3640,10 @@
 
                 <div class="sp-row-6">
                   <button class="calc-key hp-key-sci" data-calc="hp" data-key="neg" onclick="pressKey('hp','neg')">
-                    <span class="top-lbl" style="color:#fdba74;">Décomp</span>(−)
+                    <span class="top-lbl" style="color:#fdba74;"></span>(−)
                   </button>
                   <button class="calc-key hp-key-sci" data-calc="hp" data-key="euclid" onclick="pressKey('hp','euclid')">
-                    <span class="top-lbl" style="color:#fdba74;">PGCD</span>÷R
+                    <span class="top-lbl" style="color:#fdba74;">GCD</span>÷R
                   </button>
                   <button class="calc-key hp-key-sci" data-calc="hp" data-key="pct" onclick="pressKey('hp','pct')">
                     <span class="top-lbl" style="color:#fdba74;">Abs</span>%
@@ -3664,7 +3664,7 @@
                     <span class="top-lbl" style="color:#fdba74;">e</span><i>π</i>
                   </button>
                   <button class="calc-key hp-key-sci" data-calc="hp" data-key="simp" onclick="pressKey('hp','simp')">
-                    <span class="top-lbl" style="color:#fdba74;">FACT</span>Simp
+                    <span class="top-lbl" style="color:#fdba74;">LCM</span>Simp
                   </button>
                   <button class="calc-key hp-key-sci" data-calc="hp" data-key="lparen" onclick="pressKey('hp','lparen')">(</button>
                   <button class="calc-key hp-key-sci" data-calc="hp" data-key="rparen" onclick="pressKey('hp','rparen')">)</button>
@@ -3919,9 +3919,80 @@
       sp:  { hasFuncTable: true,  hasSpreadsheet: true  },
       c2d: { hasFuncTable: true,  hasSpreadsheet: false },
       cw:  { hasFuncTable: true,  hasSpreadsheet: true  },
-      hp:  { hasFuncTable: false, hasSpreadsheet: false },
+      hp:  { hasFuncTable: true,  hasSpreadsheet: false },
       nw:  { hasFuncTable: true,  hasSpreadsheet: false }
     };
+
+    /* ============================================================================
+       FICHE DE CHAQUE MODÈLE, RELEVÉE DANS LES NOTICES OFFICIELLES
+       - ti  : guide TI-Collège Plus Solaire (education.ti.com)
+       - sp  : mode d'emploi et guide « Utiliser sa calculatrice » fx-92+ Spéciale Collège (casio-education.fr)
+       - cw  : guide utilisateur fx-92 Collège ClassWiz (casio-education.fr)
+       - hp  : HP 300s+ User Guide (2012, en anglais)
+       - nw  : manuel de la calculatrice graphique NumWorks (numworks.com)
+       - c2d : notice non retrouvée — libellés repris de la Spéciale Collège, à vérifier (verified: false)
+       Les notices sont des PDF dont les dessins de touches ne sont pas lisibles en texte :
+       l'emplacement des touches sur les claviers n'a donc pas pu être contrôlé, seuls les menus,
+       noms de fonctions, variables, séparateurs et messages le sont.
+       ============================================================================ */
+    const CASIO_ERRORS = { syntax: 'ERREUR de syntaxe', div0: 'ERREUR maths', domain: 'ERREUR maths', overflow: 'ERREUR maths', arg: "ERREUR d'argument" };
+    const MODEL_SPECS = {
+      ti: {
+        verified: true, decimalSep: ',', argSep: ';',
+        vars: ['x', 'y', 'z', 't', 'a', 'b', 'c'],
+        errors: { syntax: 'SYNTAXE', div0: 'DIVISER PAR 0', domain: 'DOMAINE INVALIDE', overflow: 'DÉPASSEMENT', arg: 'ARGUMENT' },
+        funcLabels: { Abs: 'abs', Ent: 'ent', Arrond: 'arrondi', RanInt: 'randn', Reste: 'reste', PartEnt: 'partEnt', Max: 'max', Min: 'min' },
+        table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
+      },
+      sp: {
+        verified: true, decimalSep: ',', argSep: ';',
+        vars: ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y'],
+        errors: CASIO_ERRORS,
+        funcLabels: { Arrond: 'Arond', arcsin: 'Arcsin', arccos: 'Arccos', arctan: 'Arctan' },
+        table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
+      },
+      c2d: {
+        verified: false, decimalSep: ',', argSep: ';',
+        vars: ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y'],
+        errors: { syntax: 'ERREUR Syntaxe', div0: 'ERREUR Math', domain: 'ERREUR Math', overflow: 'ERREUR Math', arg: 'ERREUR Argument' },
+        funcLabels: { Arrond: 'Arond', arcsin: 'Arcsin', arccos: 'Arccos', arctan: 'Arctan' },
+        table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
+      },
+      cw: {
+        verified: true, decimalSep: ',', argSep: ';',
+        vars: ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'],
+        errors: CASIO_ERRORS,
+        funcLabels: { Arrond: 'Arond', arcsin: 'sin⁻¹', arccos: 'cos⁻¹', arctan: 'tan⁻¹' },
+        table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
+      },
+      hp: {
+        verified: true, decimalSep: '.', argSep: ',',
+        vars: ['A', 'B', 'C', 'D', 'E', 'F', 'X', 'Y'],
+        errors: { syntax: 'Syntax ERROR', div0: 'Math ERROR', domain: 'Math ERROR', overflow: 'Math ERROR', arg: 'Math ERROR' },
+        funcLabels: { PGCD: 'GCD', PPCM: 'LCM', Ent: 'Int', Arrond: 'Rnd', arcsin: 'sin⁻¹', arccos: 'cos⁻¹', arctan: 'tan⁻¹', RanInt: 'RanInt#' },
+        table: { fx: 'f(X)', start: 'Start', step: 'Step' }
+      },
+      nw: {
+        verified: true, decimalSep: '.', argSep: ',',
+        vars: ['a', 'b', 'c', 'x', 'y'],
+        errors: { syntax: 'Attention à la syntaxe', div0: 'undef', domain: 'unreal', overflow: 'undef', arg: 'undef' },
+        funcLabels: {
+          PGCD: 'gcd', PPCM: 'lcm', Abs: 'abs', Ent: 'floor', Arrond: 'round', Reste: 'rem', Quo: 'quo', Factor: 'factor',
+          Plafond: 'ceil', FracPart: 'frac', Racine: 'root', LogBase: 'log', arcsin: 'asin', arccos: 'acos', arctan: 'atan', RanInt: 'randint'
+        },
+        table: { fx: 'f(x)', start: 'X début', step: 'Pas' }
+      }
+    };
+
+    function funcLabel(id, name) {
+      const spec = MODEL_SPECS[id];
+      return (spec && spec.funcLabels && spec.funcLabels[name]) || name;
+    }
+
+    function makeError(state, code) {
+      const spec = MODEL_SPECS[state.id] || MODEL_SPECS.sp;
+      return { type: 'error', code, msg: spec.errors[code] || spec.errors.domain };
+    }
 
     const CHALLENGES = [
       { prompt: 'Simplifier la fraction 84/126', check: r => r && r.type === 'fraction' && r.num === 2 && r.den === 3 },
@@ -3980,7 +4051,12 @@
         displayFormat: 'standard',
         ans: 0,
         memoryM: 0,
-        vars: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0 },
+        vars: {},
+        pendingSto: false,
+        pendingRcl: false,
+        nwResultSelected: false,
+        lastActionKey: null,
+        prevActionKey: null,
         activeMenu: null,
         keyHistory: [],
         badgeMap: {},
@@ -4010,22 +4086,237 @@
        ============================================================================ */
     const NW_APPS = [
       { id: 'Calculs', title: 'Calculs', icon: '±×' },
-      { id: 'FUNC_DEF', title: 'Fonctions', icon: 'f(x)' },
+      { id: 'FUNC_DEF', title: 'Grapheur', icon: 'f(x)' },
       { id: 'PYTHON', title: 'Python', icon: '🐍' },
       { id: 'STATS', title: 'Statistiques', icon: '📊' },
       { id: 'PROBA', title: 'Probabilités', icon: '🔔' },
-      { id: 'EQUA', title: 'Équations', icon: 'x=' }
+      { id: 'EQUA', title: 'Équations', icon: 'x=' },
+      { id: 'SUITES', title: 'Suites', icon: 'uₙ' },
+      { id: 'REGR', title: 'Régressions', icon: '📈' },
+      { id: 'ELEM', title: 'Éléments', icon: '⚛' },
+      { id: 'INFER', title: 'Inférence', icon: 'p̂' },
+      { id: 'FIN', title: 'Finance', icon: '€' },
+      { id: 'SETTINGS', title: 'Paramètres', icon: '⚙' }
     ];
 
-    function openLcdMenu(state, title, items) {
-      state.activeMenu = { title, items, index: 0 };
+    /* opts.numbered : « 1: … » ajouté et choix au chiffre ; opts.tabs : onglets parcourus avec ◄ ► ;
+       opts.digits === false : pas de choix au chiffre (menus à icônes ClassWiz et NumWorks) */
+    function openLcdMenu(state, title, items, opts = {}) {
+      const tabs = opts.tabs || null;
+      state.activeMenu = {
+        title,
+        items: tabs ? tabs[0].items : items,
+        index: 0,
+        numbered: !!opts.numbered,
+        digits: opts.digits !== false,
+        tabs,
+        tab: 0
+      };
     }
+
+    /* Menus propres à chaque modèle, d'après les notices (voir MODEL_SPECS) */
+    function buildModelMenu(state, menuId) {
+      const ns = (label) => ({ label, action: 'ns:' + label });
+      const fn = (label, name) => ({ label, action: 'fn:' + name });
+      const sub = (label, id) => ({ label: label + ' ▸', action: 'menu:' + id });
+      const angle = (mode, label) => ({ label: (state.angleMode === mode ? '● ' : '○ ') + label, action: 'angle_' + mode.toLowerCase() });
+      const vars = MODEL_SPECS[state.id].vars;
+      switch (menuId) {
+        // ---- TI-Collège Plus Solaire ----
+        case 'ti_mode':
+          return { title: 'MODE', items: [
+            angle('DEG', 'DEG'), angle('RAD', 'RAD'), angle('GRAD', 'GRAD'),
+            ns('NORM  SCI  ING'), ns('FLOTT  0123456789'), ns('SIMPMAN  SIMPAUTO'), ns('AFFNATUREL  AFFLIGNE')
+          ] };
+        case 'ti_maths':
+          return { title: 'MATHS', numbered: true, tabs: [
+            { title: 'MATH', items: [fn('PGCD(', 'PGCD'), fn('PPCM(', 'PPCM'), fn('abs(', 'Abs')] },
+            { title: 'NUM', items: [fn('arrondi(', 'Arrond'), fn('reste(', 'Reste'), fn('partEnt(', 'PartEnt'), fn('ent(', 'Ent'), fn('max(', 'Max'), fn('min(', 'Min')] },
+            { title: 'RND', items: [{ label: 'rand', action: 'const:Ran#' }, fn('randn(', 'RanInt')] },
+            { title: 'POL', items: [ns('R►Pr('), ns('R►Pθ('), ns('P►Rx('), ns('P►Ry(')] }
+          ] };
+        case 'ti_rapvar':
+          return { title: 'Rappel Variable', numbered: true, items: vars.map(n => ({ label: `${n}=${formatVarValue(state.vars[n])}`, action: 'insert_num_' + (Number(state.vars[n]) || 0) })) };
+        case 'ti_effvar':
+          return { title: 'Effacer Variable', numbered: true, items: [{ label: 'Oui', action: 'var_clear_yes' }, { label: 'Non', action: 'noop' }] };
+        case 'ti_reinit':
+          return { title: 'Réinitialiser ?', numbered: true, items: [{ label: 'Non', action: 'noop' }, { label: 'Oui', action: 'reset_all' }] };
+
+        // ---- Casio fx-92+ Spéciale Collège ----
+        case 'sp_menu':
+          return { title: 'MENU', numbered: true, items: [
+            { label: 'Calcul', action: 'mode_calculs' }, ns('Statistiques'), { label: 'Tableur', action: 'mode_sheet' },
+            { label: 'Tableau', action: 'mode_func' }, ns('Équation'), ns('Vérification'), ns('Quotient'), ns('Algorithmique')
+          ] };
+        case 'sp_config':
+          return { title: 'CONFIG', numbered: true, items: [
+            ns('Saisie/Résultat'), sub("Unité d'angle", 'casio_angle'), ns('Arrondi'), ns('Résultat fract'),
+            ns('Statistiques'), ns('Tableur'), ns('Tableau'), ns('Algorithmique'), ns('Simplifier'),
+            ns('Sépart chiffres'), ns('Pol multiligne'), ns('QR Code'), ns('Extinct auto')
+          ] };
+        case 'casio_angle':
+          return { title: "Unité d'angle", numbered: state.id !== 'cw', digits: state.id !== 'cw', items: [angle('DEG', 'Degré'), angle('RAD', 'Radian'), angle('GRAD', 'Grade')] };
+
+        // ---- Casio fx-92 Collège ClassWiz ----
+        case 'cw_accueil':
+          return { title: 'ACCUEIL', digits: false, items: [
+            { label: 'Calcul', action: 'mode_calculs' }, ns('Stats'), { label: 'Tableur', action: 'mode_sheet' },
+            { label: 'Tabl fonct', action: 'mode_func' }, ns('Équation'), ns('Prod. croix'), ns('Algo'), ns('Math Box')
+          ] };
+        case 'cw_config':
+          return { title: 'CONFIG', digits: false, items: [
+            sub('Paramètre calcul', 'cw_param_calcul'), ns('Paramètre système'), { label: 'Réinitialiser', action: 'reset_all' }, ns("Mode d'emploi")
+          ] };
+        case 'cw_param_calcul':
+          return { title: 'Paramètre calcul', digits: false, items: [ns('Saisie/Résultat'), sub("Unité d'angle", 'casio_angle'), ns('Sépart chiffres')] };
+        case 'cw_format':
+          return { title: 'FORMAT', digits: false, items: [
+            { label: 'Décimal', action: 'fmt:decimal' }, { label: 'Fractionnaire', action: 'fmt:fraction' },
+            { label: 'Notations scient.', action: 'fmt:sci' }, { label: 'Standard', action: 'fmt:standard' },
+            { label: 'Facteur premier', action: 'fmt:decomp' }, { label: 'Sexagésimal', action: 'fmt:dms' }
+          ] };
+        case 'cw_catalog':
+          return { title: 'CATALOGUE', digits: false, items: [sub('Calcul numérique', 'cw_cat_num'), ns('Algo')] };
+        case 'cw_cat_num':
+          return { title: 'Calcul numérique', digits: false, items: [
+            fn('PGCD', 'PGCD'), fn('PPCM', 'PPCM'), fn('Valeur absolue', 'Abs'), fn('Partie entière', 'Ent'),
+            fn('Arrondi', 'Arrond'), fn('Entier aléatoire', 'RanInt')
+          ] };
+        case 'cw_outils_table':
+          return { title: 'OUTILS', digits: false, items: [{ label: 'Défin f(x)', action: 'func_def' }, { label: 'Plage du tableau', action: 'func_range' }] };
+
+        // ---- HP 300s+ ----
+        case 'hp_mode':
+          return { title: 'MODE', numbered: true, items: [
+            { label: 'COMP', action: 'mode_calculs' }, ns('STAT'), ns('EQN'), { label: 'TABLE', action: 'mode_func' }, ns('VERIF'), ns('PROP')
+          ] };
+        case 'hp_setup':
+          return { title: 'SET UP', numbered: true, items: [
+            ns('MthIO'), ns('LineIO'), angle('DEG', 'Deg'), angle('RAD', 'Rad'), angle('GRAD', 'Gra'), ns('Fix'), ns('Sci'), ns('Norm')
+          ] };
+
+        // ---- NumWorks (graphique) ----
+        case 'nw_toolbox':
+          return { title: 'Boîte à outils', digits: false, items: [
+            fn('abs(x)', 'Abs'), fn('root(x,n)', 'Racine'), fn('log(x,a)', 'LogBase'),
+            ns('Analyse'), ns('Nombres complexes'), ns('Probabilités'), ns('Unités et constantes'),
+            ns('Matrices et vecteurs'), ns('Listes'), sub('Arithmétique', 'nw_arith'), ns('Trigonométrie'),
+            sub('Nombres décimaux', 'nw_decimaux'), ns('Logique')
+          ] };
+        case 'nw_arith':
+          return { title: 'Arithmétique', digits: false, items: [
+            fn('gcd(p,q)', 'PGCD'), fn('lcm(p,q)', 'PPCM'), fn('factor(n)', 'Factor'), fn('rem(p,q)', 'Reste'), fn('quo(p,q)', 'Quo')
+          ] };
+        case 'nw_decimaux':
+          return { title: 'Nombres décimaux', digits: false, items: [
+            fn('floor(x)', 'Ent'), fn('frac(x)', 'FracPart'), fn('ceil(x)', 'Plafond'), fn('round(x,n)', 'Arrond')
+          ] };
+        case 'nw_vars':
+          return { title: 'Variables', digits: false, items: vars.map(n => ({ label: `${n} = ${formatVarValue(state.vars[n])}`, action: 'insert_var_' + n })) };
+        case 'nw_settings':
+          return { title: 'Paramètres', digits: false, items: [sub("Unité d'angle", 'nw_angle'), ns('Format résultat'), ns('Luminosité'), ns('Langue')] };
+        case 'nw_angle':
+          return { title: "Unité d'angle", digits: false, items: [angle('DEG', 'Degrés'), angle('RAD', 'Radians'), angle('GRAD', 'Grades')] };
+        case 'nw_additional': {
+          // « Résultats complémentaires » : dépend de la nature du résultat
+          const ex = state.lastExactResult;
+          if (!ex) return null;
+          if (ex.type === 'number' && Number.isInteger(ex.value) && Math.abs(ex.value) >= 2) {
+            return { title: 'Résultats complémentaires', digits: false, items: [
+              { label: 'Notation scientifique', action: 'fmt:sci' }, ns('Hexadécimal'), ns('Binaire'),
+              { label: 'Facteurs premiers', action: 'fmt:decomp' }
+            ] };
+          }
+          if (ex.type === 'fraction') {
+            return { title: 'Résultats complémentaires', digits: false, items: [
+              { label: 'Forme mixte', action: 'fmt:mixed' }, { label: 'Division euclidienne', action: 'fmt:euclid' }
+            ] };
+          }
+          return null;
+        }
+      }
+      return null;
+    }
+
+    function openModelMenu(state, menuId) {
+      const def = buildModelMenu(state, menuId);
+      if (!def) return false;
+      openLcdMenu(state, def.title, def.items || [], def);
+      return true;
+    }
+
+    /* Clic ou appui tactile sur une ligne de menu : équivaut à la sélectionner puis valider */
+    function clickMenuItem(id, idx) {
+      const st = appState.calcs[id];
+      if (!st || !st.activeMenu) return;
+      st.activeMenu.index = idx;
+      pressKey(id, 'ok');
+    }
+
+    function insertNumberLiteral(state, value) {
+      const v = Number(value) || 0;
+      if (v < 0) insertTextOrToken(state, { type: 'op', val: '−' });
+      String(Math.abs(Number(v.toPrecision(10)))).split('').forEach(ch => insertDigitOrDot(state, ch));
+    }
+
+    /* Changement d'écriture du résultat (FORMAT ClassWiz, résultats complémentaires NumWorks…) */
+    function applyResultFormat(state, kind) {
+      const ex = state.lastExactResult;
+      if (!ex || ex.type === 'error') return;
+      const approx = ex.approx ?? ex.value ?? 0;
+      const notApplicable = () => showToast('Écriture non disponible pour ce résultat');
+      if (kind === 'standard') {
+        state.lastResult = ex;
+      } else if (kind === 'decimal') {
+        state.lastResult = { type: 'number', value: Number(approx.toPrecision(10)) };
+      } else if (kind === 'fraction') {
+        const fr = ex.type === 'fraction' ? ex : decimalToFraction(approx, 10000);
+        if (fr && fr.den > 1) state.lastResult = { type: 'fraction', num: fr.num, den: fr.den, approx };
+        else notApplicable();
+      } else if (kind === 'mixed') {
+        if (ex.type === 'fraction' && Math.abs(ex.num) > ex.den) {
+          state.lastResult = { type: 'mixed', whole: Math.trunc(ex.num / ex.den), num: Math.abs(ex.num % ex.den), den: ex.den };
+        } else notApplicable();
+      } else if (kind === 'euclid') {
+        if (ex.type === 'fraction') {
+          const q = Math.trunc(ex.num / ex.den);
+          state.lastResult = { type: 'euclid', q, r: ex.num - q * ex.den, approx: q };
+        } else notApplicable();
+      } else if (kind === 'sci') {
+        state.lastResult = { type: 'sci', value: approx };
+      } else if (kind === 'dms') {
+        const deg = Math.trunc(approx);
+        const remMin = Math.abs(approx - deg) * 60;
+        const min = Math.trunc(remMin);
+        state.lastResult = { type: 'dms', d: deg, m: min, s: Math.round((remMin - min) * 60) };
+      } else if (kind === 'decomp') {
+        const val = Math.abs(Math.round(approx));
+        if (Number.isInteger(approx) && val >= 2 && val <= 1e12) {
+          state.lastResult = { type: 'decomp', value: val, factors: factorizeInteger(val) };
+        } else notApplicable();
+      }
+      checkChallengeCompletion(state);
+    }
+
+    // Actions de menu dont l'effet a un sens sur n'importe quel modèle (recopiées en synchro)
+    const PORTABLE_MENU_ACTION = /^(fn:|const:|angle_|mode_|fmt:|do_|insert_|reset_|store_var_|var_clear_yes)/;
 
     function executeMenuItem(state, item) {
       state.activeMenu = null;
       if (!item || !item.action) return;
       const act = item.action;
-      if (act.startsWith('insert_')) prepareForInput(state, 'insert');
+      if (PORTABLE_MENU_ACTION.test(act)) appState.lastMenuAction = act;
+      if (act === 'noop') return;
+      if (act.startsWith('menu:')) { openModelMenu(state, act.slice(5)); return; }
+      if (act.startsWith('ns:')) { showToast(`« ${act.slice(3)} » : non simulé`); return; }
+      if (act.startsWith('fmt:')) { applyResultFormat(state, act.slice(4)); return; }
+      if (act.startsWith('insert_') || act.startsWith('fn:') || act.startsWith('const:')) {
+        if (state.appMode !== 'Calculs') state.appMode = 'Calculs';
+        prepareForInput(state, 'insert');
+      }
+      if (act.startsWith('fn:')) { insertTextOrToken(state, { type: 'func', name: act.slice(3) }); return; }
+      if (act.startsWith('const:')) { insertTextOrToken(state, { type: 'const', val: act.slice(6) }); return; }
+      if (act.startsWith('insert_num_')) { insertNumberLiteral(state, parseFloat(act.slice(11))); return; }
       if (act.startsWith('insert_var_')) {
         insertTextOrToken(state, { type: 'var', val: act.slice(11) });
         return;
@@ -4039,13 +4330,32 @@
       }
       if (act.startsWith('ask_var_')) {
         const name = act.slice(8);
-        openLcdMenu(state, `VARIABLE ${name} = ${formatVarValue(state.vars[name])}`, [
-          { label: `1: Insérer ${name} dans le calcul`, action: 'insert_var_' + name },
-          { label: `2: Stocker le résultat dans ${name}`, action: 'store_var_' + name }
-        ]);
+        openLcdMenu(state, `${name} = ${formatVarValue(state.vars[name])}`, [
+          { label: `Insérer ${name} dans le calcul`, action: 'insert_var_' + name },
+          { label: `Stocker le résultat dans ${name}`, action: 'store_var_' + name }
+        ], { digits: false });
         return;
       }
-      if (act === 'mode_calculs') {
+      if (act === 'var_clear_yes') {
+        state.vars = {};
+        showToast('Variables effacées');
+      } else if (act === 'reset_all') {
+        state.vars = {};
+        state.memoryM = 0;
+        state.ans = 0;
+        state.angleMode = 'DEG';
+        state.justEvaluated = false;
+        state.tokens = [];
+        state.cursorPos = 0;
+        state.lastResult = { type: 'number', value: 0 };
+        state.lastExactResult = null;
+        state.appMode = 'Calculs';
+        showToast('Calculatrice réinitialisée');
+      } else if (act === 'func_def') {
+        state.appMode = 'FUNC_DEF'; state.funcField = 0; state.funcBuf = null;
+      } else if (act === 'func_range') {
+        state.appMode = 'FUNC_DEF'; state.funcField = 1; state.funcBuf = null;
+      } else if (act === 'mode_calculs') {
         state.appMode = 'Calculs';
       } else if (act === 'mode_func') {
         if (!MODEL_CAPABILITIES[state.id].hasFuncTable) {
@@ -4122,7 +4432,7 @@
         { label: '5: Unité angle : Radian (RAD)', action: 'angle_rad' },
         { label: '6: Réinitialiser écran', action: 'reset_calc' }
       ];
-      openLcdMenu(state, 'MODE / APPLICATIONS', items);
+      openLcdMenu(state, 'MODE (menu simplifié)', items);
     }
 
     function openToolsOrMathMenu(state) {
@@ -4136,7 +4446,7 @@
         { label: '7: Valeur absolue Abs(', action: 'insert_abs' },
         { label: '8: Partie entière Ent(', action: 'insert_ent' }
       ];
-      openLcdMenu(state, 'ARITHMÉTIQUE & OUTILS', items);
+      openLcdMenu(state, 'OUTILS DU SIMULATEUR', items);
     }
 
     function openCatalogMenu(state) {
@@ -4270,14 +4580,15 @@
       if (r.type === 'fraction') return r.num / r.den;
       if (r.type === 'radical') return r.out * Math.sqrt(r.inside);
       if (r.type === 'pi_multiple') return (r.num / r.den) * Math.PI;
-      if (r.type === 'decomp' || r.type === 'prime_test') return r.value;
+      if (r.type === 'decomp' || r.type === 'prime_test' || r.type === 'sci') return r.value;
+      if (r.type === 'mixed') return r.whole + Math.sign(r.whole || 1) * r.num / r.den;
       return 0;
     }
 
     function runPrimeDecomposition(state) {
       const val = Math.abs(Math.round(getScalarValue(state)));
       if (val < 2 || val > 1e12) {
-        state.lastResult = { type: 'error', msg: 'Entier ≥ 2 requis' };
+        state.lastResult = makeError(state, 'arg');
         return;
       }
       const factors = factorizeInteger(val);
@@ -4290,7 +4601,7 @@
     function runDivisorsList(state) {
       const val = Math.abs(Math.round(getScalarValue(state)));
       if (val < 1 || val > 100000) {
-        state.lastResult = { type: 'error', msg: 'Entier 1..100000' };
+        state.lastResult = makeError(state, 'arg');
         return;
       }
       const divs = getDivisors(val);
@@ -4589,6 +4900,11 @@
         while (isOp('*') || isOp('/')) {
           const op = toks[p++].v;
           const right = unary();
+          if (op === '/' && right === 0) {
+            const err = new Error('Division par zéro');
+            err.calcCode = 'div0';
+            throw err;
+          }
           left = op === '*' ? left * right : left / right;
         }
         return left;
@@ -4681,6 +4997,7 @@
           else if (t.val === '÷') parts.push({ s: '/', k: 'op' });
           else if (t.val === '!') parts.push({ s: `fact(${needOperand()})`, k: 'atom' });
           else if (t.val === '%') parts.push({ s: `((${needOperand()})/100)`, k: 'atom' });
+          else if (t.val === '→') throw new SyntaxError('Flèche de stockage mal placée');
         } else if (t.type === 'paren') {
           if (t.val === '(') {
             if (endsWithValue()) parts.push({ s: '*', k: 'op' });
@@ -4714,7 +5031,9 @@
             arcsin: 'trigAsin', arccos: 'trigAcos', arctan: 'trigAtan',
             log: 'Math.log10', ln: 'Math.log',
             Abs: 'Math.abs', Ent: 'Math.floor',
-            Arrond: 'fnArrond', PGCD: 'fnPgcd', PPCM: 'fnPpcm', RanInt: 'fnRanInt'
+            Arrond: 'fnArrond', PGCD: 'fnPgcd', PPCM: 'fnPpcm', RanInt: 'fnRanInt',
+            Reste: 'fnReste', Quo: 'fnQuo', PartEnt: 'Math.trunc', Max: 'Math.max', Min: 'Math.min',
+            Plafond: 'Math.ceil', FracPart: 'fnFracPart', Racine: 'nthRoot', LogBase: 'fnLogBase'
           };
           if (endsWithValue()) parts.push({ s: '*', k: 'op' });
           parts.push({ s: `${map[t.name] || t.name}(`, k: 'open' });
@@ -4730,7 +5049,7 @@
 
     /* Ce que contient une expression : π, fonctions réciproques, éléments pouvant donner un irrationnel */
     function expressionTraits(tokens, acc = { pi: false, arc: false, irrational: false }) {
-      const rationalFuncs = ['Abs', 'Ent', 'Arrond', 'PGCD', 'PPCM', 'RanInt'];
+      const rationalFuncs = ['Abs', 'Ent', 'Arrond', 'PGCD', 'PPCM', 'RanInt', 'Reste', 'Quo', 'PartEnt', 'Max', 'Min', 'Plafond', 'FracPart'];
       for (const t of tokens || []) {
         if (!t) continue;
         if (t.type === 'sqrt' || t.type === 'nthroot' || t.type === 'var') acc.irrational = true;
@@ -4757,10 +5076,23 @@
         const right = evaluateTokens(tokens.slice(euclidIdx + 1), state);
         const a = Math.round(left.approx ?? left.value ?? 0);
         const b = Math.round(right.approx ?? right.value ?? 0);
-        if (b === 0) return { type: 'error', msg: 'Division par 0' };
+        if (left.type === 'error') return left;
+        if (right.type === 'error') return right;
+        if (b === 0) return makeError(state, 'div0');
         const q = Math.trunc(a / b);
         const r = a - q * b;
         return { type: 'euclid', q, r, approx: q };
+      }
+
+      // factor(n) (NumWorks) : décomposition en facteurs premiers
+      if (tokens[0].type === 'func' && tokens[0].name === 'Factor') {
+        let argTokens = tokens.slice(1);
+        if (argTokens.length && argTokens[argTokens.length - 1].type === 'paren' && argTokens[argTokens.length - 1].val === ')') argTokens = argTokens.slice(0, -1);
+        const inner = evaluateTokens(argTokens, state);
+        if (inner.type === 'error') return inner;
+        const n = inner.approx ?? inner.value;
+        if (!Number.isInteger(n) || Math.abs(n) < 2 || Math.abs(n) > 1e12) return makeError(state, 'arg');
+        return { type: 'decomp', value: Math.abs(n), factors: factorizeInteger(n), approx: Math.abs(n) };
       }
 
       // Cas racine simple √n -> simplification exacte a√b
@@ -4805,8 +5137,19 @@
         };
         const fact = (x) => factorial(x);
         // PGCD / PPCM exigent exactement deux arguments numériques (sinon « Erreur Math »)
-        const fnPgcd = (...args) => (args.length === 2 ? gcd(args[0], args[1]) : NaN);
-        const fnPpcm = (...args) => (args.length === 2 ? lcm(args[0], args[1]) : NaN);
+        const needArgs = (args, n) => {
+          if (args.length !== n || !args.every(Number.isFinite)) {
+            const err = new Error('Arguments');
+            err.calcCode = 'arg';
+            throw err;
+          }
+        };
+        const fnPgcd = (...args) => { needArgs(args, 2); return gcd(args[0], args[1]); };
+        const fnPpcm = (...args) => { needArgs(args, 2); return lcm(args[0], args[1]); };
+        const fnReste = (...args) => { needArgs(args, 2); if (args[1] === 0) { const e = new Error('div0'); e.calcCode = 'div0'; throw e; } return args[0] - args[1] * Math.floor(args[0] / args[1]); };
+        const fnQuo = (...args) => { needArgs(args, 2); if (args[1] === 0) { const e = new Error('div0'); e.calcCode = 'div0'; throw e; } return Math.floor(args[0] / args[1]); };
+        const fnFracPart = (x) => Number((x - Math.trunc(x)).toPrecision(12));
+        const fnLogBase = (x, a = 10) => Math.log(x) / Math.log(a);
         const nthRoot = (x, n) => {
           if (x < 0 && Number.isInteger(n) && Math.abs(n % 2) === 1) return -Math.pow(-x, 1 / n);
           return Math.pow(x, 1 / n);
@@ -4818,9 +5161,11 @@
           'Math.log10': Math.log10, 'Math.log': Math.log,
           'Math.abs': Math.abs, 'Math.floor': Math.floor,
           trigSin, trigCos, trigTan, trigAsin, trigAcos, trigAtan,
-          fnArrond, fnRanInt, fact, fnPgcd, fnPpcm, nthRoot
+          'Math.trunc': Math.trunc, 'Math.max': Math.max, 'Math.min': Math.min, 'Math.ceil': Math.ceil,
+          fnArrond, fnRanInt, fact, fnPgcd, fnPpcm, nthRoot, fnReste, fnQuo, fnFracPart, fnLogBase
         });
-        if (!Number.isFinite(raw)) return { type: 'error', msg: 'Erreur Math' };
+        if (Number.isNaN(raw)) return makeError(state, 'domain');
+        if (!Number.isFinite(raw)) return makeError(state, 'overflow');
 
         const rounded = Math.abs(raw - Math.round(raw)) < 1e-11 ? Math.round(raw) : Number(raw.toPrecision(12));
 
@@ -4846,13 +5191,29 @@
 
         return { type: 'number', value: rounded, approx: rounded };
       } catch (err) {
-        return { type: 'error', msg: 'Erreur Syntaxe' };
+        return makeError(state, err && err.calcCode ? err.calcCode : 'syntax');
       }
+    }
+
+    /* « valeur → variable » (sto► TI, sto→ NumWorks, STO Casio) : calcule la valeur puis la range */
+    function evaluateWithStore(state) {
+      const arrowIdx = state.tokens.findIndex(t => t.type === 'op' && t.val === '→');
+      if (arrowIdx === -1) return evaluateTokens(state.tokens, state);
+      const left = state.tokens.slice(0, arrowIdx);
+      const target = state.tokens.slice(arrowIdx + 1);
+      if (left.length === 0 || target.length !== 1 || target[0].type !== 'var') return makeError(state, 'syntax');
+      const res = evaluateTokens(left, state);
+      if (res.type !== 'error') {
+        const v = res.approx ?? res.value ?? 0;
+        if (target[0].val === 'M') state.memoryM = v;
+        else state.vars[target[0].val] = v;
+      }
+      return res;
     }
 
     function evaluateCurrentExpression(state) {
       clearAllActiveSlots(state.tokens);
-      const res = evaluateTokens(state.tokens, state);
+      const res = evaluateWithStore(state);
       state.lastResult = res;
       state.lastExactResult = res;
       state.displayFormat = 'standard';
@@ -4902,14 +5263,21 @@
         }
         if (i === tokens.length) break;
         const t = tokens[i];
-        if (t.type === 'num' || t.type === 'var' || t.type === 'const' || t.type === 'paren' || t.type === 'sep') {
+        const spec = MODEL_SPECS[calcId] || MODEL_SPECS.sp;
+        if (t.type === 'num') {
+          html += `<span>${t.val === '.' ? spec.decimalSep : escapeHtml(String(t.val))}</span>`;
+        } else if (t.type === 'sep') {
+          html += `<span>${spec.argSep}</span>`;
+        } else if (t.type === 'const' && t.val === 'Rép') {
+          html += `<span>${calcId === 'hp' || calcId === 'nw' ? 'Ans' : (calcId === 'ti' ? 'rép' : 'Rép')}</span>`;
+        } else if (t.type === 'var' || t.type === 'const' || t.type === 'paren') {
           html += `<span>${escapeHtml(String(t.val))}</span>`;
         } else if (t.type === 'op') {
           html += `<span class="math-op">${escapeHtml(String(t.val))}</span>`;
         } else if (t.type === 'euclid') {
           html += `<span class="math-op">├</span>`;
         } else if (t.type === 'func') {
-          html += `<span>${escapeHtml(String(t.name))}(</span>`;
+          html += `<span>${escapeHtml(funcLabel(calcId, t.name))}(</span>`;
         } else if (t.type === 'frac') {
           const inNum = t.activeSlot === 'num';
           const inDen = t.activeSlot === 'den';
@@ -4954,26 +5322,28 @@
       return html;
     }
 
-    function formatFrenchNumber(num) {
+    function formatFrenchNumber(num, sep = ',', forceSci = false) {
       if (!Number.isFinite(num)) return 'Erreur';
-      if (Math.abs(num) >= 1e10 || (num !== 0 && Math.abs(num) < 1e-6)) {
-        const expStr = num.toExponential(5).replace('.', ',');
-        const [mant, exp] = expStr.split('e');
+      if (forceSci || Math.abs(num) >= 1e10 || (num !== 0 && Math.abs(num) < 1e-6)) {
+        const [mantRaw, exp] = num.toExponential(9).split('e');
+        const mant = String(Number(Number(mantRaw).toPrecision(forceSci ? 10 : 6))).replace('.', sep);
         return `<span class="math-sci-ten"><span>${mant}×10</span><span class="math-sup">${parseInt(exp, 10)}</span></span>`;
       }
-      return String(Number(num.toPrecision(10))).replace('.', ',');
+      return String(Number(num.toPrecision(10))).replace('.', sep);
     }
 
-    function renderResultHtml(res) {
+    function renderResultHtml(res, calcId) {
+      const sep = (MODEL_SPECS[calcId] || MODEL_SPECS.sp).decimalSep;
       if (!res) return '0';
+      if (res.type === 'sci') return formatFrenchNumber(res.value, sep, true);
       if (res.type === 'error') {
         return `<span style="font-size:12px;color:#991b1b;">${escapeHtml(res.msg)}</span>`;
       }
       if (res.type === 'number') {
-        return formatFrenchNumber(res.value);
+        return formatFrenchNumber(res.value, sep);
       }
       if (res.type === 'fraction') {
-        if (res.den === 1) return formatFrenchNumber(res.num);
+        if (res.den === 1) return formatFrenchNumber(res.num, sep);
         const sign = res.num < 0 ? '−' : '';
         return `<span class="math-expr">${sign}<span class="math-frac"><span class="math-frac-num">${Math.abs(res.num)}</span><span class="math-frac-den">${res.den}</span></span></span>`;
       }
@@ -5123,9 +5493,12 @@
       if (!statusLeftEl || !inputEl || !resultEl) return;
 
       // Barre d'état LCD
-      const modeTag = id === 'nw' ? `${state.angleMode.toLowerCase()} &nbsp;${state.appMode.toUpperCase()}` : `${state.angleMode} &nbsp;MATH`;
+      const nwTitles = { Calculs: 'CALCULS', NW_HOME: 'APPLICATIONS', FUNC_DEF: 'GRAPHEUR', FUNC_TABLE: 'GRAPHEUR', NOTICE: '' };
+      const modeTag = id === 'nw' ? `${state.angleMode.toLowerCase()} &nbsp;${nwTitles[state.appMode] ?? state.appMode.toUpperCase()}` : `${state.angleMode} &nbsp;MATH`;
       statusLeftEl.innerHTML = modeTag;
       const flags = [];
+      if (state.pendingSto) flags.push('STO');
+      if (state.pendingRcl) flags.push('RCL');
       if (state.shift) flags.push(id === 'ti' ? '2nde' : (id === 'nw' ? 'shift' : 'S'));
       if (state.alpha) flags.push('A');
       if (state.memoryM !== 0) flags.push('M');
@@ -5133,7 +5506,8 @@
 
       // Gestion des modes spéciaux sur l'écran LCD
       if (state.appMode === 'NW_HOME' && id === 'nw') {
-        inputEl.innerHTML = `<div class="nw-home-grid">${NW_APPS.map((app, idx) => `
+        const firstRow = Math.min(Math.floor(state.nwHomeIndex / 3), Math.ceil(NW_APPS.length / 3) - 2);
+        inputEl.innerHTML = `<div class="nw-home-grid">${NW_APPS.map((app, idx) => ({ app, idx })).slice(firstRow * 3, firstRow * 3 + 6).map(({ app, idx }) => `
           <div class="nw-app-tile ${idx === state.nwHomeIndex ? 'selected' : ''}" onclick="event.stopPropagation(); appState.calcs.nw.nwHomeIndex=${idx}; pressKey('nw','ok');">
             <div class="nw-app-icon">${app.icon}</div>
             <div class="nw-app-label">${app.title}</div>
@@ -5144,14 +5518,16 @@
         resultEl.innerHTML = `<span style="font-size:9px;opacity:0.7;">Appuyer sur une touche</span>`;
       } else if (state.appMode === 'FUNC_DEF') {
         const cursorHtml = '<span class="lcd-cursor"></span>';
+        const tbl = MODEL_SPECS[id].table;
+        const showFx = (e) => (id === 'hp' ? prettyFuncExpr(e).replace(/x/g, 'X') : prettyFuncExpr(e));
         const numField = (idx, value) => {
           const editing = state.funcField === idx;
           const txt = editing && typeof state.funcBuf === 'string' ? state.funcBuf : String(value);
           return `<span class="${editing ? 'font-extrabold underline' : ''}">${escapeHtml(txt.replace('.', ',').replace('-', '−'))}${editing ? cursorHtml : ''}</span>`;
         };
         inputEl.innerHTML = `<div style="font-size:11px;width:100%;">
-          <div class="${state.funcField === 0 ? 'font-extrabold' : ''}">f(x) = ${escapeHtml(prettyFuncExpr(state.funcExpr))}${state.funcField === 0 ? cursorHtml : ''}</div>
-          <div class="text-[9.5px] mt-1">Début : ${numField(1, state.funcStart)} &nbsp; Pas : ${numField(2, state.funcStep)}</div>
+          <div class="${state.funcField === 0 ? 'font-extrabold' : ''}">${tbl.fx} = ${escapeHtml(showFx(state.funcExpr))}${state.funcField === 0 ? cursorHtml : ''}</div>
+          <div class="text-[9.5px] mt-1">${tbl.start} : ${numField(1, state.funcStart)} &nbsp; ${tbl.step} : ${numField(2, state.funcStep)}</div>
         </div>`;
         resultEl.innerHTML = `<span style="font-size:9px;opacity:0.8;">▲▼ champ &nbsp; EXE / OK ➔ Table</span>`;
       } else if (state.appMode === 'FUNC_TABLE') {
@@ -5162,7 +5538,7 @@
           const show = (v) => escapeHtml(String(v).replace('.', ',').replace('-', '−'));
           rows.push(`<tr><td class="idx-cell" style="width:34%;">${show(xVal)}</td><td>${show(yVal)}</td></tr>`);
         }
-        inputEl.innerHTML = `<table class="lcd-table-grid"><thead><tr><th style="width:34%;">x</th><th>f(x)=${escapeHtml(prettyFuncExpr(state.funcExpr))}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+        inputEl.innerHTML = `<table class="lcd-table-grid"><thead><tr><th style="width:34%;">${id === 'hp' ? 'X' : 'x'}</th><th>${MODEL_SPECS[id].table.fx}=${escapeHtml(id === 'hp' ? prettyFuncExpr(state.funcExpr).replace(/x/g, 'X') : prettyFuncExpr(state.funcExpr))}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
         resultEl.innerHTML = '';
       } else if (state.appMode === 'SHEET') {
         const cols = ['A', 'B', 'C'];
@@ -5183,7 +5559,11 @@
       } else {
         // Mode Calculs standard 2D
         inputEl.innerHTML = renderTokensHtml(state.tokens, state.cursorPos, true, id);
-        resultEl.innerHTML = renderResultHtml(state.lastResult);
+        const resHtml = renderResultHtml(state.lastResult, id);
+        // NumWorks : ▲ sélectionne le résultat, OK ouvre les « résultats complémentaires »
+        resultEl.innerHTML = state.nwResultSelected
+          ? `<span style="outline:1.5px solid currentColor;outline-offset:2px;border-radius:3px;">${resHtml}</span>`
+          : resHtml;
 
         const cursorEl = document.getElementById(`cursor-${id}`);
         if (cursorEl) scrollCursorIntoView(inputEl, cursorEl);
@@ -5193,15 +5573,19 @@
       if (menuEl) {
         if (state.activeMenu) {
           menuEl.classList.remove('hidden');
+          const am = state.activeMenu;
+          const headHtml = am.tabs
+            ? am.tabs.map((t, ti) => `<span style="${ti === am.tab ? 'background:currentColor;' : 'opacity:0.6;'}padding:0 2px;"><span style="${ti === am.tab ? 'filter:invert(1);' : ''}">${escapeHtml(t.title)}</span></span>`).join(' ')
+            : `<span>${escapeHtml(am.title)}</span>`;
           menuEl.innerHTML = `
             <div class="lcd-menu-header">
-              <span>${escapeHtml(state.activeMenu.title)}</span>
-              <span>▲▼ OK</span>
+              <span>${headHtml}</span>
+              <span>${am.tabs ? '◄► ' : ''}▲▼ OK</span>
             </div>
             <div class="lcd-menu-list">
-              ${state.activeMenu.items.map((it, idx) => `
-                <div class="lcd-menu-item ${idx === state.activeMenu.index ? 'selected' : ''}" onclick="executeMenuItem(appState.calcs['${id}'], appState.calcs['${id}'].activeMenu.items[${idx}]); renderCalculator('${id}');">
-                  <span>${escapeHtml(it.label)}</span>
+              ${am.items.map((it, idx) => `
+                <div class="lcd-menu-item ${idx === am.index ? 'selected' : ''}" onclick="event.stopPropagation(); clickMenuItem('${id}', ${idx});">
+                  <span>${am.numbered ? (idx + 1) + ': ' : ''}${escapeHtml(it.label)}</span>
                 </div>
               `).join('')}
             </div>
@@ -5254,22 +5638,35 @@
       __sem__decomp: 'Décomp', __sem__pgcd: 'PGCD', __sem__ppcm: 'PPCM', __sem__abs: 'Abs', __sem__ent: 'Ent',
       __sem__ln: 'ln', __sem__pi: 'π', __sem__ans: 'Rép', __sem__fact: 'x!', __sem__inv: 'x⁻¹',
       __sem__sep: ';', __sem__toggle: '◄►', __sem__pct: '%',
-      __sem__varstore: 'STO', __sem__varinsert: 'RCL', __sem__varask: 'VAR', __sem__varclear: 'eff var',
+      __sem__stoarrow: '→', __sem__stopending: 'STO', __sem__rclpending: 'RCL', __sem__varinsert: 'RCL', __sem__varask: 'VAR',
       __sem__var_A: 'A', __sem__var_B: 'B', __sem__var_C: 'C', __sem__var_D: 'D', __sem__var_E: 'E', __sem__var_F: 'F',
       __sem__var_x: 'x', __sem__var_y: 'y', __sem__var_M: 'M', var: 'var', stats: 'stats', op: 'op', eq: '=', imag: 'i'
     };
 
     /* Ce que fait réellement une touche (éventuellement précédée de 2nde/SECONDE/shift) sur un modèle donné.
        Renvoie null quand la touche a le même effet partout : elle est alors simplement recopiée. */
-    const VAR_NAMES = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y'];
+    const NW_ALPHA = {
+      exp: 'a', ln: 'b', log: 'c', imag: 'd', comma: 'e', pow: 'f', sin: 'g', cos: 'h', tan: 'i', pi: 'j', sqrt: 'k', sq: 'l',
+      '7': 'm', '8': 'n', '9': 'o', lparen: 'p', rparen: 'q', '4': 'r', '5': 's', '6': 't', mul: 'u', div: 'v',
+      '1': 'w', '2': 'x', '3': 'y', add: 'z'
+    };
 
     /* Lettre obtenue avec ALPHA + touche, selon la sérigraphie de chaque clavier */
     function alphaLetterOf(id, key) {
       const casio = { simp: 'A', euclid: 'B', frac: 'C', sin: 'D', cos: 'E', tan: 'F', mplus: 'M' };
       if (id === 'sp' || id === 'c2d' || id === 'hp') return casio[key] || null;
-      if (id === 'nw') return ({ exp: 'A', ln: 'B', log: 'C', imag: 'D', comma: 'E', pow: 'F' })[key] || null;
+      if (id === 'nw') return NW_ALPHA[key] || null;
       return null;
     }
+
+    /* Lettre visée après STO / RCL sur une Casio : la touche de la lettre, sans ALPHA */
+    function storeLetterOf(id, key) {
+      if (key === 'x' || key === 'y') return key;
+      return alphaLetterOf(id, key);
+    }
+
+    // Effets qui ouvrent un écran propre au modèle : jamais recopiés tels quels en synchro
+    const LOCAL_SEMS = ['effvar', 'varrecall', 'reinit', 'varask', 'varinsert', 'nodecomp'];
 
     function semanticOf(id, key, shift, alpha) {
       const casioOld = id === 'sp' || id === 'c2d';
@@ -5278,15 +5675,22 @@
         if (letter) return 'var_' + letter;
       }
       // Mémoires : stocker / rappeler une variable
-      if (key === 'sto' && (id === 'sp' || id === 'ti')) return shift ? 'varinsert' : 'varstore';
-      if (key === 'rcl' && id === 'c2d') return shift ? 'varstore' : 'varinsert';
-      if (key === 'var') return (shift && id === 'ti') ? 'varclear' : 'varask';
-      if (key === 'pow' && shift && id === 'nw') return 'varstore';
+      if (key === 'sto' && id === 'ti') return shift ? 'varrecall' : 'stoarrow';
+      if (key === 'sto' && id === 'sp') return shift ? 'varinsert' : 'stopending';
+      if (key === 'rcl' && id === 'c2d') return shift ? 'stopending' : 'rclpending';
+      if (key === 'var') {
+        if (id === 'ti') return shift ? 'effvar' : 'varcycle';
+        return id === 'nw' ? 'varinsert' : 'varask';
+      }
+      if (key === 'pow' && shift && id === 'nw') return 'stoarrow';
       if (key === 'rep' && shift && (id === 'sp' || id === 'hp')) return 'pct';
+      if (key === 'toggle' || key === 'sd') return 'toggle';
+      if (key === '0' && shift && id === 'ti') return 'reinit';
       // ClassWiz : les lettres sont en SECONDE sur le pavé numérique
       if (shift && id === 'cw') {
-        const cwLetter = ({ '4': 'A', '5': 'B', '6': 'C', '1': 'D', '2': 'E', '3': 'F', '0': 'x', comma: 'y' })[key];
+        const cwLetter = ({ '4': 'A', '5': 'B', '6': 'C', '1': 'D', '2': 'E', '3': 'F', '0': 'x', comma: 'y', sci: 'z' })[key];
         if (cwLetter) return 'var_' + cwLetter;
+        if (key === 'mul') return 'ans';
       }
       if (key === 'sqrt') return shift ? 'nthroot' : 'sqrt';
       if (key === 'semi') return 'sep';
@@ -5301,8 +5705,9 @@
       if (key === 'sq' && (id === 'ti' || casioOld)) return 'sqrt';
       if (key === 'cube') return 'cbrt';
       if (key === 'div' && (id === 'ti' || id === 'cw')) return 'euclid';
-      if (key === 'neg') return id === 'ti' ? 'ans' : (id === 'hp' ? 'decomp' : null);
-      if (key === 'simp' && id === 'ti') return 'decomp';
+      // HP 300s+ : pas de décomposition en facteurs premiers dans la notice
+      if (key === 'neg') return id === 'ti' ? 'ans' : (id === 'hp' ? 'nodecomp' : null);
+      if (key === 'simp') return id === 'ti' ? 'decomp' : (id === 'hp' ? 'ppcm' : null);
       if (key === 'frac') return id === 'ti' ? 'toggle' : (id === 'sp' ? 'abs' : null);
       if (key === 'mul' && casioOld) return 'ent';
       if (key === 'lparen' && casioOld) return 'inv';
@@ -5323,8 +5728,8 @@
        - les touches qui transforment le résultat (◄►, Simp, Décomp…) ne touchent à rien */
     function inputKindOf(key, sem, shift) {
       if (sem) {
-        if (['decomp', 'toggle', 'varstore', 'varinsert', 'varask', 'varclear'].includes(sem)) return 'passive';
-        if (sem === 'euclid' || sem === 'fact' || sem === 'inv' || sem === 'pct') return 'continue';
+        if (['decomp', 'toggle', 'varinsert', 'varask', 'effvar', 'varrecall', 'reinit', 'nodecomp', 'stopending', 'rclpending'].includes(sem) || sem.startsWith('storeto_')) return 'passive';
+        if (sem === 'euclid' || sem === 'fact' || sem === 'inv' || sem === 'pct' || sem === 'stoarrow') return 'continue';
         return 'insert';
       }
       if (['enter', 'exe', 'ok', 'toggle', 'sd', 'format', 'simp', 'dms', 'mplus', 'sto', 'rcl', 'var', 'op', 'stats', 'eq', 'imag'].includes(key)) return 'passive';
@@ -5348,14 +5753,26 @@
       return String(Number((Number(v) || 0).toPrecision(10))).replace('.', ',').replace('-', '−');
     }
 
-    /* Menu des variables A..F, x, y. mode : 'insert' (rappeler), 'store' (stocker), 'ask' (demander) */
+    /* Liste des variables du modèle. mode : 'insert' (rappeler) ou 'ask' (insérer ou stocker) */
     function openVarMenu(state, mode) {
-      const prefix = mode === 'store' ? 'store_var_' : (mode === 'insert' ? 'insert_var_' : 'ask_var_');
-      const title = mode === 'store' ? 'STOCKER DANS…' : (mode === 'insert' ? 'RAPPELER…' : 'VARIABLES');
-      openLcdMenu(state, title, VAR_NAMES.map((n, i) => ({
-        label: `${i + 1}: ${n} = ${formatVarValue(state.vars[n])}`,
+      const prefix = mode === 'insert' ? 'insert_var_' : 'ask_var_';
+      const title = mode === 'insert' ? (state.id === 'sp' ? 'RECALL' : 'Variables') : 'VARIABLE';
+      const numbered = state.id !== 'cw' && state.id !== 'nw';
+      openLcdMenu(state, title, MODEL_SPECS[state.id].vars.map(n => ({
+        label: `${n} = ${formatVarValue(state.vars[n])}`,
         action: prefix + n
-      })));
+      })), { numbered, digits: numbered });
+    }
+
+    /* Range la valeur courante dans une variable et l'affiche comme la machine : « Rép→A » */
+    function storeIntoVariable(state, name) {
+      if (state.tokens.length === 0 || state.justEvaluated || state.tokens.some(t => t.type === 'op' && t.val === '→')) {
+        state.tokens = [{ type: 'const', val: 'Rép' }];
+      }
+      clearAllActiveSlots(state.tokens);
+      state.tokens.push({ type: 'op', val: '→' }, { type: 'var', val: name });
+      state.cursorPos = state.tokens.length;
+      evaluateCurrentExpression(state);
     }
 
     function applySemanticAction(state, name) {
@@ -5363,14 +5780,37 @@
         insertTextOrToken(state, { type: 'var', val: name.slice(4) });
         return;
       }
+      if (name.startsWith('storeto_')) {
+        storeIntoVariable(state, name.slice(8));
+        return;
+      }
+      if (name === 'varcycle' || name.startsWith('varset_')) {
+        // Touche des variables TI : appuis successifs = x, y, z, t, a, b, c
+        const loc = getActiveEditLocation(state);
+        const prev = loc.pos > 0 ? loc.arr[loc.pos - 1] : null;
+        const repeating = prev && prev.type === 'var' &&
+          (state.prevActionKey === 'var' || String(state.prevActionKey).startsWith('__sem__varset_'));
+        if (name === 'varcycle') {
+          const names = MODEL_SPECS[state.id].vars;
+          if (repeating && names.includes(prev.val)) prev.val = names[(names.indexOf(prev.val) + 1) % names.length];
+          else insertTextOrToken(state, { type: 'var', val: names[0] });
+        } else if (repeating) {
+          prev.val = name.slice(7);
+        } else {
+          insertTextOrToken(state, { type: 'var', val: name.slice(7) });
+        }
+        return;
+      }
       switch (name) {
-        case 'varstore': openVarMenu(state, 'store'); break;
-        case 'varinsert': openVarMenu(state, 'insert'); break;
+        case 'stoarrow': insertTextOrToken(state, { type: 'op', val: '→' }); break;
+        case 'stopending': state.pendingSto = true; state.pendingRcl = false; break;
+        case 'rclpending': state.pendingRcl = true; state.pendingSto = false; break;
+        case 'varinsert': if (state.id === 'nw') openModelMenu(state, 'nw_vars'); else openVarMenu(state, 'insert'); break;
         case 'varask': openVarMenu(state, 'ask'); break;
-        case 'varclear':
-          VAR_NAMES.forEach(n => { state.vars[n] = 0; });
-          showToast('Variables remises à 0');
-          break;
+        case 'varrecall': openModelMenu(state, 'ti_rapvar'); break;
+        case 'effvar': openModelMenu(state, 'ti_effvar'); break;
+        case 'reinit': openModelMenu(state, 'ti_reinit'); break;
+        case 'nodecomp': showToast('HP 300s+ : pas de décomposition en facteurs premiers (absente de la notice)'); break;
         case 'pct': insertTextOrToken(state, { type: 'op', val: '%' }); break;
         case 'sqrt': insertStructured(state, 'sqrt'); break;
         case 'nthroot': insertStructured(state, 'nthroot'); break;
@@ -5396,7 +5836,7 @@
           insertDigitOrDot(state, '1');
           moveCursorHorizontal(state, 1);
           break;
-        case 'sep': insertTextOrToken(state, { type: 'sep', val: state.id === 'nw' ? ',' : ';' }); break;
+        case 'sep': insertTextOrToken(state, { type: 'sep', val: MODEL_SPECS[state.id].argSep }); break;
         case 'toggle': toggleResultFormat(state); break;
       }
     }
@@ -5433,7 +5873,10 @@
     function recordKeyBadge(id, key) {
       const state = appState.calcs[id];
       const step = state.keyHistory.length + 1;
-      const label = KEY_LABELS[key] || key;
+      let label = KEY_LABELS[key] || key;
+      if (!KEY_LABELS[key] && key.startsWith('__sem__')) {
+        label = key.slice(7).replace(/^storeto_/, '→').replace(/^(varset_|var_)/, '');
+      }
       state.keyHistory.push({ key, label, step });
 
       if (!appState.persistBadges) {
@@ -5477,17 +5920,52 @@
     const GENERIC_SHIFT_KEYS = ['sin', 'cos', 'tan', 'pow', 'mplus'];
     const MODIFIER_KEYS = ['2nde', 'seconde', 'alpha'];
 
+    // Touches qui ouvrent un menu ou un écran propre au modèle
+    const MENU_KEYS = ['mode', 'config', 'menu', 'maths', 'optn', 'outils', 'toolbox', 'catalog', 'home', 'accueil', 'format', 'calc'];
+    const isLocalScreen = (st) => !!st.activeMenu || st.appMode === 'NW_HOME';
+
     function pressKey(sourceId, key, isMirrored = false) {
       const src = appState.calcs[sourceId];
       if (src) src.stepQueue = null;
       if (!isMirrored && appState.syncEnabled) {
         // En synchro, on recopie l'EFFET de la touche (√, ├, Décomp, variable…) et non la touche brute :
-        // les fonctions secondes et les lettres ne sont pas placées au même endroit selon les modèles.
+        // les fonctions secondes, les lettres et les menus ne sont pas les mêmes d'un modèle à l'autre.
         const plain = isPlainCalcState(src);
         const srcShift = src.shift;
-        const sem = plain ? semanticOf(sourceId, key, src.shift, src.alpha) : null;
+        const wasLocal = isLocalScreen(src) || (src.nwResultSelected && (key === 'ok' || key === 'exe'));
+        let sem = plain ? semanticOf(sourceId, key, src.shift, src.alpha) : null;
+        if (plain && (src.pendingSto || src.pendingRcl)) {
+          const letter = storeLetterOf(sourceId, key);
+          if (letter) sem = (src.pendingSto ? 'storeto_' : 'var_') + letter;
+        }
         const targets = [...appState.selectedModels].filter(t => t !== sourceId);
+        appState.lastMenuAction = null;
         applySingleKeyAction(sourceId, key);
+
+        // Menus et écrans d'accueil : la navigation reste locale, seul le choix final est recopié
+        if (wasLocal || isLocalScreen(src) || (plain && MENU_KEYS.includes(key) && !(key === 'calc' && srcShift)) || LOCAL_SEMS.includes(sem)) {
+          const act = appState.lastMenuAction;
+          if (act) {
+            targets.forEach(targetId => {
+              const tgt = appState.calcs[targetId];
+              tgt.stepQueue = null;
+              tgt.activeMenu = null;
+              tgt.shift = false;
+              tgt.alpha = false;
+              tgt.pendingSto = false;
+              tgt.pendingRcl = false;
+              if (tgt.appMode === 'NW_HOME' || tgt.appMode === 'NOTICE') tgt.appMode = 'Calculs';
+              executeMenuItem(tgt, { action: act });
+              renderCalculator(targetId);
+            });
+          }
+          return;
+        }
+        if (sem === 'varcycle') {
+          const loc = getActiveEditLocation(src);
+          const tok = loc.pos > 0 ? loc.arr[loc.pos - 1] : null;
+          sem = tok && tok.type === 'var' ? 'varset_' + tok.val : null;
+        }
         targets.forEach(targetId => {
           const tgt = appState.calcs[targetId];
           tgt.stepQueue = null;
@@ -5506,6 +5984,8 @@
             if (plain && isPlainCalcState(tgt)) {
               tgt.shift = srcShift && GENERIC_SHIFT_KEYS.includes(key);
               tgt.alpha = false;
+              tgt.pendingSto = false;
+              tgt.pendingRcl = false;
               applySingleKeyAction(targetId, mapped, true);
             } else {
               applySingleKeyAction(targetId, mapped);
@@ -5521,12 +6001,18 @@
     function applySingleKeyAction(id, key, genericOnly = false) {
       const state = appState.calcs[id];
       if (!state) return;
+      state.prevActionKey = state.lastActionKey;
+      state.lastActionKey = key;
+      const resultWasSelected = state.nwResultSelected;
+      state.nwResultSelected = false;
 
       // Effet recopié depuis une autre calculatrice (synchro) ou rejoué depuis l'historique
       if (key.startsWith('__sem__')) {
         if (isPlainCalcState(state)) {
           state.shift = false;
           state.alpha = false;
+          state.pendingSto = false;
+          state.pendingRcl = false;
           recordKeyBadge(id, key);
           prepareForInput(state, inputKindOf(key, key.slice(7), false));
           applySemanticAction(state, key.slice(7));
@@ -5566,9 +6052,14 @@
           state.activeMenu.index = (state.activeMenu.index + 1) % state.activeMenu.items.length;
         } else if (key === 'enter' || key === 'exe' || key === 'ok') {
           executeMenuItem(state, state.activeMenu.items[state.activeMenu.index]);
-        } else if (key === 'annul' || key === 'ac' || key === 'retour') {
+        } else if ((key === 'left' || key === 'right') && state.activeMenu.tabs) {
+          const am = state.activeMenu;
+          am.tab = (am.tab + (key === 'right' ? 1 : am.tabs.length - 1)) % am.tabs.length;
+          am.items = am.tabs[am.tab].items;
+          am.index = 0;
+        } else if (key === 'annul' || key === 'ac' || key === 'retour' || key === 'on' || key === 'mode' || key === 'home' || key === 'accueil') {
           state.activeMenu = null;
-        } else if (/^[1-9]$/.test(key)) {
+        } else if (/^[1-9]$/.test(key) && state.activeMenu.digits) {
           const idx = parseInt(key, 10) - 1;
           if (state.activeMenu.items[idx]) executeMenuItem(state, state.activeMenu.items[idx]);
         }
@@ -5576,18 +6067,20 @@
         return;
       }
 
-      // 2. Écran d'accueil NumWorks
+      // 2. Écran d'accueil NumWorks (12 applications, 3 par rangée)
       if (state.appMode === 'NW_HOME' && id === 'nw') {
-        if (key === 'left') state.nwHomeIndex = (state.nwHomeIndex + 5) % 6;
-        else if (key === 'right') state.nwHomeIndex = (state.nwHomeIndex + 1) % 6;
-        else if (key === 'up') state.nwHomeIndex = (state.nwHomeIndex + 3) % 6;
-        else if (key === 'down') state.nwHomeIndex = (state.nwHomeIndex + 3) % 6;
+        const n = NW_APPS.length;
+        if (key === 'left') state.nwHomeIndex = (state.nwHomeIndex + n - 1) % n;
+        else if (key === 'right') state.nwHomeIndex = (state.nwHomeIndex + 1) % n;
+        else if (key === 'up') state.nwHomeIndex = (state.nwHomeIndex + n - 3) % n;
+        else if (key === 'down') state.nwHomeIndex = (state.nwHomeIndex + 3) % n;
         else if (key === 'ok' || key === 'exe') {
           const chosen = NW_APPS[state.nwHomeIndex];
-          if (chosen.id === 'Calculs') state.appMode = 'Calculs';
-          else if (chosen.id === 'FUNC_DEF') { state.appMode = 'FUNC_DEF'; state.funcField = 0; }
+          if (chosen.id === 'Calculs') { state.appMode = 'Calculs'; appState.lastMenuAction = 'mode_calculs'; }
+          else if (chosen.id === 'FUNC_DEF') { state.appMode = 'FUNC_DEF'; state.funcField = 0; state.funcBuf = null; appState.lastMenuAction = 'mode_func'; }
+          else if (chosen.id === 'SETTINGS') { state.appMode = 'Calculs'; openModelMenu(state, 'nw_settings'); }
           else { state.appMode = 'NOTICE'; state.noticeText = `${chosen.title} : application non simulée`; }
-        } else if (key === 'retour' || key === 'ac') {
+        } else if (key === 'retour' || key === 'ac' || key === 'home') {
           state.appMode = 'Calculs';
         }
         renderCalculator(id);
@@ -5620,6 +6113,9 @@
         } else if (key === 'down' || key === 'up') {
           commitNumber();
           state.funcField = (state.funcField + (key === 'down' ? 1 : 2)) % 3;
+        } else if (key === 'outils' && id === 'cw') {
+          commitNumber();
+          openModelMenu(state, 'cw_outils_table');
         } else if (key === 'enter' || key === 'exe' || key === 'ok') {
           commitNumber();
           if (!state.funcExpr) state.funcExpr = 'x';
@@ -5747,6 +6243,17 @@
       // Flèche après un résultat : on reprend l'expression pour la corriger
       if (key === 'left') { state.justEvaluated = false; moveCursorHorizontal(state, -1); renderCalculator(id); return; }
       if (key === 'right') { state.justEvaluated = false; moveCursorHorizontal(state, 1); renderCalculator(id); return; }
+      // NumWorks : ▲ après un calcul sélectionne le résultat, OK ouvre les résultats complémentaires
+      if (id === 'nw' && key === 'up' && state.justEvaluated) {
+        state.nwResultSelected = true;
+        renderCalculator(id);
+        return;
+      }
+      if (id === 'nw' && resultWasSelected && (key === 'ok' || key === 'exe')) {
+        if (!openModelMenu(state, 'nw_additional')) showToast('Pas de résultat complémentaire pour ce résultat');
+        renderCalculator(id);
+        return;
+      }
       if (key === 'up') { moveCursorVertical(state, -1); renderCalculator(id); return; }
       if (key === 'down') { moveCursorVertical(state, 1); renderCalculator(id); return; }
 
@@ -5754,6 +6261,8 @@
         if (id === 'nw') {
           state.appMode = 'NW_HOME';
           state.nwHomeIndex = 0;
+        } else if (id === 'cw') {
+          openModelMenu(state, 'cw_accueil');
         } else {
           openModeOrConfigMenu(state);
         }
@@ -5761,17 +6270,37 @@
         return;
       }
       if (key === 'mode' || key === 'config' || key === 'menu') {
-        openModeOrConfigMenu(state);
+        const menuId = id === 'ti' ? 'ti_mode'
+          : id === 'sp' ? (wasShift ? 'sp_config' : 'sp_menu')
+          : id === 'cw' ? 'cw_config'
+          : id === 'hp' ? (wasShift ? 'hp_setup' : 'hp_mode')
+          : null;
+        if (menuId) openModelMenu(state, menuId);
+        else openModeOrConfigMenu(state);   // fx-92 Collège 2D+ : notice non retrouvée
         renderCalculator(id);
         return;
       }
       if (key === 'maths' || key === 'optn' || key === 'outils' || key === 'toolbox') {
-        openToolsOrMathMenu(state);
+        if (id === 'ti') openModelMenu(state, 'ti_maths');
+        else if (id === 'nw') openModelMenu(state, 'nw_toolbox');
+        else if (id === 'cw') showToast('OUTILS : aucune option dans Calcul (voir Tabl fonct et Tableur)');
+        else openToolsOrMathMenu(state);    // OPTN Casio : contenu non décrit dans les notices
         renderCalculator(id);
         return;
       }
       if (key === 'catalog') {
-        openCatalogMenu(state);
+        if (id === 'cw') openModelMenu(state, 'cw_catalog');
+        else openCatalogMenu(state);
+        renderCalculator(id);
+        return;
+      }
+      if (key === 'format' && id === 'cw') {
+        openModelMenu(state, 'cw_format');
+        renderCalculator(id);
+        return;
+      }
+      if (key === 'calc' && !wasShift) {
+        showToast('CALC : fonction non simulée');
         renderCalculator(id);
         return;
       }
@@ -5779,12 +6308,27 @@
         if (MODEL_CAPABILITIES[id].hasFuncTable) {
           state.appMode = 'FUNC_DEF';
           state.funcField = 0;
+          state.funcBuf = null;
         } else {
           state.appMode = 'NOTICE';
           state.noticeText = 'Table f(x) non disponible';
         }
         renderCalculator(id);
         return;
+      }
+
+      // STO / RCL Casio : la touche suivante désigne la variable
+      if (state.pendingSto || state.pendingRcl) {
+        const wasSto = state.pendingSto;
+        state.pendingSto = false;
+        state.pendingRcl = false;
+        const letter = storeLetterOf(id, key);
+        if (letter) {
+          if (wasSto) storeIntoVariable(state, letter);
+          else { prepareForInput(state, 'insert'); insertTextOrToken(state, { type: 'var', val: letter }); }
+          renderCalculator(id);
+          return;
+        }
       }
 
       // 7. Touches dont l'effet dépend du modèle, de 2nde/SECONDE ou d'ALPHA (voir semanticOf)
@@ -5812,7 +6356,7 @@
       }
       if (key === 'comma' || key === 'dot') {
         if (wasShift && id === 'ti') {
-          insertTextOrToken(state, { type: 'sep', val: ';' });
+          insertTextOrToken(state, { type: 'sep', val: MODEL_SPECS[id].argSep });
         } else {
           insertDigitOrDot(state, '.');
         }
@@ -5965,6 +6509,9 @@
         st.shift = false;
         st.alpha = false;
         st.justEvaluated = false;
+        st.pendingSto = false;
+        st.pendingRcl = false;
+        st.nwResultSelected = false;
         st.lastResult = { type: 'number', value: 0 };
         st.lastExactResult = null;
         clearBadgesForCalc(id);
@@ -6001,32 +6548,33 @@
           c2d: ['4', '7', 'euclid', '5', 'exe'],
           cw: ['4', '7', 'seconde', 'div', '5', 'exe'],
           hp: ['4', '7', 'euclid', '5', 'exe'],
-          nw: ['4', '7', '__sem__euclid', '5', 'exe']
+          // NumWorks : 47÷5, puis résultats complémentaires → Division euclidienne
+          nw: ['4', '7', 'div', '5', 'exe', 'up', 'ok', 'down', 'ok']
         },
         decomp: {
           ti: ['3', '6', '0', 'enter', '2nde', 'simp'],
           sp: ['3', '6', '0', 'exe', 'seconde', 'euclid'],
           c2d: ['3', '6', '0', 'exe', 'seconde', 'euclid'],
-          cw: ['3', '6', '0', 'exe', 'outils', '3'],
-          hp: ['3', '6', '0', 'exe', 'seconde', 'neg'],
-          nw: ['3', '6', '0', 'exe', 'toolbox', '3']
+          // ClassWiz : FORMAT → Facteur premier ; HP : fonction absente ; NumWorks : résultats complémentaires
+          cw: ['3', '6', '0', 'exe', 'format', 'down', 'down', 'down', 'down', 'ok'],
+          hp: ['3', '6', '0', 'exe'],
+          nw: ['3', '6', '0', 'exe', 'up', 'ok', 'down', 'down', 'down', 'ok']
         },
         pgcd: {
           ti: ['maths', '1', '8', '4', '2nde', 'comma', '1', '2', '6', 'rparen', 'enter'],
           sp: ['seconde', 'calc', '8', '4', 'semi', '1', '2', '6', 'rparen', 'exe'],
           c2d: ['seconde', 'calc', '8', '4', 'semi', '1', '2', '6', 'rparen', 'exe'],
-          cw: ['catalog', '4', '8', '4', 'semi', '1', '2', '6', 'rparen', 'exe'],
+          cw: ['catalog', 'ok', 'ok', '8', '4', 'semi', '1', '2', '6', 'rparen', 'exe'],
           hp: ['seconde', 'euclid', '8', '4', 'seconde', 'rparen', '1', '2', '6', 'rparen', 'exe'],
-          nw: ['toolbox', '1', '8', '4', 'comma', '1', '2', '6', 'rparen', 'exe']
+          nw: ['toolbox', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'ok', 'ok', '8', '4', 'comma', '1', '2', '6', 'rparen', 'exe']
         },
         ppcm: {
           ti: ['maths', '2', '1', '2', '2nde', 'comma', '1', '8', 'rparen', 'enter'],
           sp: ['seconde', 'y', '1', '2', 'semi', '1', '8', 'rparen', 'exe'],
           c2d: ['seconde', 'y', '1', '2', 'semi', '1', '8', 'rparen', 'exe'],
-          cw: ['catalog', '5', '1', '2', 'semi', '1', '8', 'rparen', 'exe'],
-          // Pas de touche PPCM sur ce clavier : PPCM(a;b) = a × b ÷ PGCD(a;b)
-          hp: ['1', '2', 'mul', '1', '8', 'div', 'seconde', 'euclid', '1', '2', 'seconde', 'rparen', '1', '8', 'rparen', 'exe'],
-          nw: ['toolbox', '2', '1', '2', 'comma', '1', '8', 'rparen', 'exe']
+          cw: ['catalog', 'ok', 'down', 'ok', '1', '2', 'semi', '1', '8', 'rparen', 'exe'],
+          hp: ['seconde', 'simp', '1', '2', 'seconde', 'rparen', '1', '8', 'rparen', 'exe'],
+          nw: ['toolbox', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'ok', 'down', 'ok', '1', '2', 'comma', '1', '8', 'rparen', 'exe']
         },
         pow: {
           ti: ['2', 'pow', '3', 'right', 'mul', '5', 'sq', 'enter'],
@@ -6085,6 +6633,9 @@
       DEFAULT_ORDER.forEach(id => {
         (plan[id] || []).forEach(k => applySingleKeyAction(id, k));
       });
+      if (presetName === 'decomp') {
+        showToast('HP 300s+ : pas de décomposition en facteurs premiers sur ce modèle');
+      }
     }
 
     function resetCalcForReplay(id) {
@@ -6098,6 +6649,9 @@
       state.shift = false;
       state.alpha = false;
       state.justEvaluated = false;
+      state.pendingSto = false;
+      state.pendingRcl = false;
+      state.nwResultSelected = false;
       state.keyHistory = [];
       clearBadgesForCalc(id);
       renderCalculator(id);
