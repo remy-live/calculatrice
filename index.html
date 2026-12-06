@@ -1171,6 +1171,15 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
+    /* Nom en petites capitales, comme la sérigraphie de la façade */
+    .ti-brand {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-variant: small-caps;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
     .ti-lcd {
       width: 100%;
       height: 104px;
@@ -2669,6 +2678,10 @@
               <span>Persistance badges 1·2·3</span>
               <span id="optPersistState" class="text-[10.5px] font-extrabold text-amber-600">ON</span>
             </button>
+            <button class="popover-item" onclick="cycleBadgeFade()" title="Les repères 1·2·3 s'effacent seuls après un délai sans appui ; le ruban garde la séquence">
+              <span>Effacement auto des badges</span>
+              <span id="optBadgeFadeState" class="text-[10.5px] font-extrabold text-sky-600">Jamais</span>
+            </button>
             <button class="popover-item" onclick="clearAllBadges(); closeAllPopovers();">
               <span>Effacer les badges</span>
               <span class="text-[10px] text-slate-400">🧹</span>
@@ -2780,8 +2793,7 @@
               <div class="ti-inner-face">
                 <div class="ti-solar"><div></div><div></div><div></div><div></div></div>
                 <div class="ti-logo-row">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16v4h-6v14h-4V7H4V3z"/></svg>
-                  <span>TEXAS INSTRUMENTS</span>
+                  <span class="ti-brand">Texas Instruments</span>
                 </div>
                 <div class="ti-lcd lcd-screen" id="lcd-ti" onclick="openLcdZoom('ti')" title="Cliquer pour agrandir l'écran LCD">
                   <div class="lcd-status-bar">
@@ -3975,6 +3987,7 @@
       projectorMode: false,
       syncEnabled: true,
       persistBadges: true,
+      badgeFadeSec: 0,
       showRibbons: true,
       menuCollapsed: false,
       challengeOpen: false,
@@ -3991,6 +4004,8 @@
 
     try {
       const savedModels = JSON.parse(localStorage.getItem('studio_calc_selected_models') || 'null');
+      const savedFade = Number(localStorage.getItem('studio_calc_badge_fade'));
+      if ([3, 5, 10].includes(savedFade)) appState.badgeFadeSec = savedFade;
       if (Array.isArray(savedModels)) {
         const valid = savedModels.filter(id => DEFAULT_ORDER.includes(id));
         if (valid.length > 0) appState.selectedModels = new Set(valid);
@@ -5967,6 +5982,7 @@
         label = key.slice(7).replace(/^storeto_/, '→').replace(/^(varset_|var_)/, '');
       }
       state.keyHistory.push({ key, label, step });
+      scheduleBadgeFade(id);
 
       if (!appState.persistBadges) {
         clearBadgesForCalc(id);
@@ -7248,6 +7264,31 @@
       showToast(appState.syncEnabled ? 'Synchronisation activée' : 'Calculatrices indépendantes');
     }
 
+    const BADGE_FADE_CHOICES = [0, 3, 5, 10];
+    const badgeFadeTimers = {};
+
+    function cycleBadgeFade() {
+      const i = BADGE_FADE_CHOICES.indexOf(appState.badgeFadeSec);
+      appState.badgeFadeSec = BADGE_FADE_CHOICES[(i + 1) % BADGE_FADE_CHOICES.length];
+      try { localStorage.setItem('studio_calc_badge_fade', String(appState.badgeFadeSec)); } catch (e) { /* stockage indisponible */ }
+      updateBadgeFadeLabel();
+      showToast(appState.badgeFadeSec ? `Les badges s'effacent après ${appState.badgeFadeSec} s sans appui` : 'Les badges restent affichés');
+      if (!appState.badgeFadeSec) Object.keys(badgeFadeTimers).forEach(id => clearTimeout(badgeFadeTimers[id]));
+    }
+
+    function updateBadgeFadeLabel() {
+      const lbl = document.getElementById('optBadgeFadeState');
+      if (lbl) lbl.textContent = appState.badgeFadeSec ? `${appState.badgeFadeSec} s` : 'Jamais';
+    }
+
+    /* Relance le compte à rebours de la calculatrice : les repères disparaissent après le délai
+       sans appui ; le ruban et le rejeu gardent toute la séquence */
+    function scheduleBadgeFade(id) {
+      if (!appState.badgeFadeSec) return;
+      clearTimeout(badgeFadeTimers[id]);
+      badgeFadeTimers[id] = setTimeout(() => clearBadgesForCalc(id), appState.badgeFadeSec * 1000);
+    }
+
     function togglePersist() {
       appState.persistBadges = !appState.persistBadges;
       const lbl = document.getElementById('optPersistState');
@@ -7349,7 +7390,12 @@
       const zRes = document.getElementById('zoomResultArea');
       if (zL && sL) zL.innerHTML = sL.innerHTML;
       if (zR && sR) zR.innerHTML = sR.innerHTML;
-      if (zIn && inSrc) zIn.innerHTML = inSrc.innerHTML;
+      if (zIn && inSrc) {
+        // Copie sans identifiants en double, puis défilement jusqu'au curseur
+        zIn.innerHTML = inSrc.innerHTML.replace(/\sid="cursor-[a-z0-9]+"/g, ' data-zoom-cursor="1"');
+        const zCursor = zIn.querySelector('[data-zoom-cursor]');
+        if (zCursor) scrollCursorIntoView(zIn, zCursor);
+      }
       if (zRes && resSrc) zRes.innerHTML = resSrc.innerHTML;
     }
 
@@ -7590,6 +7636,7 @@
         if (fsBtn) fsBtn.style.display = 'none';
       }
       window.addEventListener('orientationchange', () => setTimeout(updateResponsiveScale, 250));
+      updateBadgeFadeLabel();
       // Les flèches reçoivent aussi leurs repères : elles apparaissent dans les badges 1·2·3
       document.querySelectorAll('button[onclick^="pressKey("]:not([data-key])').forEach(btn => {
         const m = /pressKey\('(\w+)','(\w+)'\)/.exec(btn.getAttribute('onclick') || '');
