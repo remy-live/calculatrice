@@ -5859,10 +5859,43 @@
       return key;
     }
 
+    const MODIFIER_OF = { ti: '2nde', sp: 'seconde', c2d: 'seconde', cw: 'seconde', hp: 'seconde', nw: 'seconde' };
+    const keyboardCache = {};
+    function keyboardKeysOf(id) {
+      if (!keyboardCache[id]) {
+        keyboardCache[id] = [...new Set([...document.querySelectorAll(`button[data-calc="${id}"][data-key]`)].map(b => b.dataset.key))]
+          .filter(k => !MODIFIER_KEYS.includes(k));
+      }
+      return keyboardCache[id];
+    }
+
+    /* Touches à presser sur CE modèle pour obtenir l'effet « sem » (√, ├, PGCD…) :
+       d'abord une touche directe, sinon 2nde/SECONDE/SHIFT + touche, sinon ALPHA + touche */
+    function realKeysFor(id, sem) {
+      const keys = keyboardKeysOf(id);
+      let k = keys.find(x => semanticOf(id, x, false, false) === sem);
+      if (k) return [k];
+      k = keys.find(x => semanticOf(id, x, true, false) === sem);
+      if (k) return [MODIFIER_OF[id], k];
+      k = keys.find(x => semanticOf(id, x, false, true) === sem);
+      if (k) return ['alpha', k];
+      return null;
+    }
+
+    // Libellés propres à chaque clavier, pour le ruban de séquence
+    const MODEL_KEY_LABELS = {
+      ti: { '2nde': '2nde', rep: 'rép', comma: ',' },
+      sp: { seconde: 'SECONDE', comma: ',' },
+      c2d: { seconde: 'SECONDE', rep: 'Ans', comma: '.', suppr: 'EFF', euclid: '÷R' },
+      cw: { seconde: 'SECONDE', comma: ',' },
+      hp: { seconde: 'SHIFT', rep: 'Ans', comma: '.', exe: '=', suppr: 'DEL', euclid: '÷R' },
+      nw: { seconde: 'shift', rep: 'Ans', dot: '.', on: '⏻' }
+    };
+
     function recordKeyBadge(id, key) {
       const state = appState.calcs[id];
       const step = state.keyHistory.length + 1;
-      let label = KEY_LABELS[key] || key;
+      let label = (MODEL_KEY_LABELS[id] && MODEL_KEY_LABELS[id][key]) || KEY_LABELS[key] || key;
       if (!KEY_LABELS[key] && key.startsWith('__sem__')) {
         label = key.slice(7).replace(/^storeto_/, '→').replace(/^(varset_|var_)/, '');
       }
@@ -5960,12 +5993,8 @@
           tgt.stepQueue = null;
           const mapped = mapKeyForModel(targetId, sourceId, key);
           if (MODIFIER_KEYS.includes(key)) {
-            // 2nde / ALPHA : on recopie l'état, pas la bascule (évite tout décalage)
-            if (isPlainCalcState(tgt)) {
-              tgt.shift = src.shift;
-              tgt.alpha = src.alpha;
-              recordKeyBadge(targetId, mapped);
-            }
+            // 2nde / ALPHA : rien sur les autres modèles tant que l'effet n'est pas connu,
+            // car leur séquence n'a pas forcément besoin de cette touche (√ direct sur ClassWiz, HP, NumWorks)
             renderCalculator(targetId);
           } else if (sem) {
             applySingleKeyAction(targetId, '__sem__' + sem);
@@ -5975,6 +6004,7 @@
               tgt.alpha = false;
               tgt.pendingSto = false;
               tgt.pendingRcl = false;
+              if (tgt.shift) recordKeyBadge(targetId, MODIFIER_OF[targetId]);
               applySingleKeyAction(targetId, mapped, true);
             } else {
               applySingleKeyAction(targetId, mapped);
@@ -6002,7 +6032,10 @@
           state.alpha = false;
           state.pendingSto = false;
           state.pendingRcl = false;
-          recordKeyBadge(id, key);
+          const sem = key.slice(7);
+          const real = sem.startsWith('storeto_') || sem.startsWith('varset_') ? null : realKeysFor(id, sem);
+          if (real) real.forEach(k => recordKeyBadge(id, k));
+          else recordKeyBadge(id, key);
           prepareForInput(state, inputKindOf(key, key.slice(7), false));
           applySemanticAction(state, key.slice(7));
         }
