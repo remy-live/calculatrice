@@ -847,6 +847,17 @@
       flex-direction: column;
       gap: 1.5px;
       overflow-y: auto;
+      min-height: 0;
+      flex: 1;
+      scrollbar-width: none;
+    }
+
+    .lcd-menu-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lcd-menu-item {
+      flex-shrink: 0;
     }
 
     .lcd-menu-item {
@@ -998,7 +1009,8 @@
       filter: brightness(0.93);
     }
 
-    .calc-key.key-highlighted {
+    .calc-key.key-highlighted,
+    button[data-key].key-highlighted {
       outline: 2.5px solid #f59e0b !important;
       outline-offset: 1px;
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.34), 0 4px 10px rgba(245, 158, 11, 0.45) !important;
@@ -2352,11 +2364,38 @@
     body.compact-mode [id^="solo-btn-"],
     body.compact-mode .drag-handle { display: none; }
 
-    body.compact-mode .studio-header > div > div:first-child { width: 100%; }
+    /* Les deux groupes de la barre se fondent en une seule rangée de boutons */
+    body.compact-mode .studio-header > div { gap: 5px; padding: 0 8px; justify-content: flex-start; }
+    body.compact-mode .studio-header > div > div { display: contents; }
+    body.compact-mode .studio-header > div > div:first-child > div:first-child { display: none; }
+    body.compact-mode .tool-lbl { display: none; }
+    body.compact-mode .studio-header button[onclick="toggleMenuCollapsed()"] { display: none; }
+    body.compact-mode .tool-btn { padding: 0 9px; }
+
+    .compact-tabs { display: none; }
+
+    /* Sur téléphone la barre d'outils défile avec la page ; seuls les onglets restent collés en haut,
+       ce qui laisse l'écran LCD visible pendant la saisie */
+    body.compact-mode .studio-header { position: static; }
+
+    body.compact-mode .compact-tabs {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 39;
+      padding: 5px 8px;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    body.compact-mode.projector-mode .compact-tabs {
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom-color: rgba(148, 163, 184, 0.16);
+    }
 
     body.compact-mode #modelQuickChips {
       display: flex !important;
-      order: 10;
       width: 100%;
       padding: 3px;
       gap: 3px;
@@ -2506,7 +2545,7 @@
         </div>
 
         <!-- Menu déroulant libre Modèles ▾ -->
-        <div class="relative shrink-0">
+        <div id="modelsMenuWrap" class="relative shrink-0">
           <button id="btnModelsMenu" class="tool-btn active-sky" onclick="toggleDropdownMenu('popoverModels', event)" title="Choisir librement les calculatrices affichées">
             <span id="modelsCountLabel">Modèles (6/6) ▾</span>
           </button>
@@ -2667,12 +2706,12 @@
 
         <!-- Bouton Défi -->
         <button id="btnChallengeToggle" class="tool-btn" onclick="toggleChallengeBar()" title="Mode Défi / Quiz touches pour les élèves">
-          <span>🎯 Défi</span>
+          <span>🎯<span class="tool-lbl"> Défi</span></span>
         </button>
 
         <!-- Bouton Vidéoprojecteur -->
         <button id="btnProjectorToggle" class="tool-btn" onclick="toggleProjectorMode()" title="Mode Vidéoprojecteur haute lisibilité + halo laser">
-          <span>📽 Projecteur</span>
+          <span>📽<span class="tool-lbl"> Projecteur</span></span>
         </button>
 
         <!-- Bouton Plein écran -->
@@ -2688,6 +2727,9 @@
       </div>
     </div>
   </header>
+
+  <!-- ONGLETS DES MODÈLES (TÉLÉPHONE) : restent en haut de l'écran pendant qu'on tape -->
+  <div id="compactTabs" class="compact-tabs"></div>
 
   <!-- BARRE FINE DU MODE DÉFI ÉLÈVE -->
   <div id="challengeBar" class="challenge-bar">
@@ -2721,7 +2763,8 @@
             <button id="solo-btn-ti" onclick="toggleSoloModel('ti', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
             <button onclick="openExportModal('ti', 'calc', event)" class="slot-icon-btn" title="Exporter screenshot PNG HD ou Vectoriel SVG">📷</button>
             <button onclick="copySingleSequence('ti')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
-            <button onclick="replaySequence('ti')" class="slot-icon-btn" title="Rejouer la séquence pas à pas">▶</button>
+            <button onclick="replaySequence('ti')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
+            <button onclick="stepSequence('ti')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
           </div>
         </div>
 
@@ -2905,7 +2948,8 @@
             <button id="solo-btn-sp" onclick="toggleSoloModel('sp', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
             <button onclick="openExportModal('sp', 'calc', event)" class="slot-icon-btn" title="Exporter screenshot PNG HD ou Vectoriel SVG">📷</button>
             <button onclick="copySingleSequence('sp')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
-            <button onclick="replaySequence('sp')" class="slot-icon-btn" title="Rejouer la séquence pas à pas">▶</button>
+            <button onclick="replaySequence('sp')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
+            <button onclick="stepSequence('sp')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
           </div>
         </div>
 
@@ -3114,7 +3158,8 @@
             <button id="solo-btn-c2d" onclick="toggleSoloModel('c2d', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
             <button onclick="openExportModal('c2d', 'calc', event)" class="slot-icon-btn" title="Exporter screenshot PNG HD ou Vectoriel SVG">📷</button>
             <button onclick="copySingleSequence('c2d')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
-            <button onclick="replaySequence('c2d')" class="slot-icon-btn" title="Rejouer la séquence pas à pas">▶</button>
+            <button onclick="replaySequence('c2d')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
+            <button onclick="stepSequence('c2d')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
           </div>
         </div>
 
@@ -3318,7 +3363,8 @@
             <button id="solo-btn-cw" onclick="toggleSoloModel('cw', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
             <button onclick="openExportModal('cw', 'calc', event)" class="slot-icon-btn" title="Exporter screenshot PNG HD ou Vectoriel SVG">📷</button>
             <button onclick="copySingleSequence('cw')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
-            <button onclick="replaySequence('cw')" class="slot-icon-btn" title="Rejouer la séquence pas à pas">▶</button>
+            <button onclick="replaySequence('cw')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
+            <button onclick="stepSequence('cw')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
           </div>
         </div>
 
@@ -3523,7 +3569,8 @@
             <button id="solo-btn-hp" onclick="toggleSoloModel('hp', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
             <button onclick="openExportModal('hp', 'calc', event)" class="slot-icon-btn" title="Exporter screenshot PNG HD ou Vectoriel SVG">📷</button>
             <button onclick="copySingleSequence('hp')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
-            <button onclick="replaySequence('hp')" class="slot-icon-btn" title="Rejouer la séquence pas à pas">▶</button>
+            <button onclick="replaySequence('hp')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
+            <button onclick="stepSequence('hp')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
           </div>
         </div>
 
@@ -3697,7 +3744,8 @@
             <button id="solo-btn-nw" onclick="toggleSoloModel('nw', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
             <button onclick="openExportModal('nw', 'calc', event)" class="slot-icon-btn" title="Exporter screenshot PNG HD ou Vectoriel SVG">📷</button>
             <button onclick="copySingleSequence('nw')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
-            <button onclick="replaySequence('nw')" class="slot-icon-btn" title="Rejouer la séquence pas à pas">▶</button>
+            <button onclick="replaySequence('nw')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
+            <button onclick="stepSequence('nw')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
           </div>
         </div>
 
@@ -3942,6 +3990,9 @@
         funcStep: 1,
         funcField: 0,
         funcScroll: 0,
+        funcBuf: null,
+        justEvaluated: false,
+        stepQueue: null,
         sheet: {
           A1: '2', A2: '5', A3: '8', A4: '11',
           B1: '=A1*2+1', B2: '=A2*2+1', B3: '=A3*2+1', B4: '=A4*2+1',
@@ -3975,6 +4026,25 @@
       if (!item || !item.action) return;
       const act = item.action;
       if (act.startsWith('insert_')) prepareForInput(state, 'insert');
+      if (act.startsWith('insert_var_')) {
+        insertTextOrToken(state, { type: 'var', val: act.slice(11) });
+        return;
+      }
+      if (act.startsWith('store_var_')) {
+        const name = act.slice(10);
+        const value = getScalarValue(state);
+        state.vars[name] = Number.isFinite(value) ? value : 0;
+        showToast(`${name} = ${formatVarValue(state.vars[name])} (${MODEL_NAMES[state.id]})`);
+        return;
+      }
+      if (act.startsWith('ask_var_')) {
+        const name = act.slice(8);
+        openLcdMenu(state, `VARIABLE ${name} = ${formatVarValue(state.vars[name])}`, [
+          { label: `1: Insérer ${name} dans le calcul`, action: 'insert_var_' + name },
+          { label: `2: Stocker le résultat dans ${name}`, action: 'store_var_' + name }
+        ]);
+        return;
+      }
       if (act === 'mode_calculs') {
         state.appMode = 'Calculs';
       } else if (act === 'mode_func') {
@@ -4626,7 +4696,7 @@
           else if (t.val === 'Rép') pushValue(`(${Number(state.ans) || 0})`);
           else if (t.val === 'Ran#') pushValue('Math.random()');
         } else if (t.type === 'var') {
-          pushValue(`(${Number(state.vars[t.val]) || 0})`);
+          pushValue(`(${Number(t.val === 'M' ? state.memoryM : state.vars[t.val]) || 0})`);
         } else if (t.type === 'frac') {
           pushValue(`((${sub(t.num, '0')})/(${sub(t.den, '1')}))`);
         } else if (t.type === 'sqrt') {
@@ -4656,6 +4726,25 @@
       const closes = (out.match(/\)/g) || []).length;
       if (opens > closes) out += ')'.repeat(opens - closes);
       return out;
+    }
+
+    /* Ce que contient une expression : π, fonctions réciproques, éléments pouvant donner un irrationnel */
+    function expressionTraits(tokens, acc = { pi: false, arc: false, irrational: false }) {
+      const rationalFuncs = ['Abs', 'Ent', 'Arrond', 'PGCD', 'PPCM', 'RanInt'];
+      for (const t of tokens || []) {
+        if (!t) continue;
+        if (t.type === 'sqrt' || t.type === 'nthroot' || t.type === 'var') acc.irrational = true;
+        else if (t.type === 'const') { acc.irrational = true; if (t.val === 'π') acc.pi = true; }
+        else if (t.type === 'func' && !rationalFuncs.includes(t.name)) {
+          acc.irrational = true;
+          if (String(t.name).startsWith('arc')) acc.arc = true;
+        } else if (t.type === 'pow' && (t.body || []).some(b => b.type !== 'num' || b.val === '.')) {
+          // exposant négatif, fractionnaire ou décimal : résultat éventuellement irrationnel
+          if ((t.body || []).some(b => !(b.type === 'num' && b.val !== '.') && !(b.type === 'op' && (b.val === '−' || b.val === '-')))) acc.irrational = true;
+        }
+        ['num', 'den', 'body', 'index'].forEach(slot => { if (Array.isArray(t[slot])) expressionTraits(t[slot], acc); });
+      }
+      return acc;
     }
 
     function evaluateTokens(tokens, state) {
@@ -4735,17 +4824,22 @@
 
         const rounded = Math.abs(raw - Math.round(raw)) < 1e-11 ? Math.round(raw) : Number(raw.toPrecision(12));
 
-        // Vérifier si multiple exact de π
-        const piRatio = raw / Math.PI;
-        const piFrac = decimalToFraction(piRatio, 360);
-        if (piFrac && piFrac.num !== 0 && Math.abs((piFrac.num / piFrac.den) * Math.PI - raw) < 1e-10) {
-          return { type: 'pi_multiple', num: piFrac.num, den: piFrac.den, approx: raw };
+        // Forme exacte : on ne propose k·π ou une fraction que si l'expression peut réellement en donner une.
+        // (Sans ce filtre, 2^100 s'affichait « 4,03e+29π » et un irrationnel pouvait passer pour une fraction.)
+        const traits = expressionTraits(tokens);
+        const scaleTol = Math.max(1, Math.abs(raw));
+        if ((traits.pi || (state.angleMode === 'RAD' && traits.arc)) && Math.abs(raw) < 1e6) {
+          const piFrac = decimalToFraction(raw / Math.PI, 360);
+          if (piFrac && piFrac.num !== 0 && Math.abs(piFrac.num) <= 9999 &&
+              Math.abs((piFrac.num / piFrac.den) * Math.PI - raw) < 1e-12 * scaleTol) {
+            return { type: 'pi_multiple', num: piFrac.num, den: piFrac.den, approx: raw };
+          }
         }
 
-        // Vérifier si fraction rationnelle exacte (hors entier)
-        if (!Number.isInteger(rounded)) {
-          const frac = decimalToFraction(raw, 10000);
-          if (frac && frac.den > 1 && Math.abs(frac.num / frac.den - raw) < 1e-10) {
+        if (!Number.isInteger(rounded) && Math.abs(raw) < 1e9) {
+          const frac = decimalToFraction(raw, traits.irrational ? 1000 : 10000);
+          const tol = (traits.irrational ? 1e-13 : 1e-10) * scaleTol;
+          if (frac && frac.den > 1 && Math.abs(frac.num / frac.den - raw) < tol) {
             return { type: 'fraction', num: frac.num, den: frac.den, approx: raw };
           }
         }
@@ -4964,10 +5058,13 @@
         const vals = expandCellRange(start, end).map(r => Number(evalSheetCell(sheet, r, new Set(visited))) || 0);
         return vals.length ? String(vals.reduce((a, b) => a + b, 0) / vals.length) : '0';
       });
+      let refError = null;
       formula = formula.replace(/\b([A-C][1-8])\b/g, (_, ref) => {
         const v = evalSheetCell(sheet, ref, new Set(visited));
+        if (typeof v === 'string' && v.startsWith('#')) refError = v;
         return String(Number(v) || 0);
       });
+      if (refError) return refError;
       try {
         const res = safeEvalExpr(formula, {});
         return Number.isFinite(res) ? Number(res.toPrecision(8)) : '#ERR';
@@ -4991,9 +5088,17 @@
       return list;
     }
 
+    function prettyFuncExpr(expr) {
+      return String(expr).replace(/\^2(?!\d)/g, '²').replace(/\^3(?!\d)/g, '³').replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−').replace(/\./g, ',').replace(/(\d)×x/g, '$1x');
+    }
+
     function evalFunctionAt(expr, xVal) {
       try {
-        const clean = expr.replace(/,/g, '.').replace(/\^/g, '**').replace(/(\d)(x)/gi, '$1*$2');
+        // Multiplications implicites : 2x, 3(x+1), x(x+1), (x+1)(x−1), x2…
+        const clean = String(expr).replace(/,/g, '.')
+          .replace(/(\d|x|\))\s*(?=x|\()/gi, '$1*')
+          .replace(/(x|\))\s*(?=\d)/gi, '$1*')
+          .replace(/\^/g, '**');
         const res = safeEvalExpr(clean, { x: xVal, X: xVal });
         return Number.isFinite(res) ? Number(res.toPrecision(8)) : 'Err';
       } catch (e) {
@@ -5036,21 +5141,28 @@
         resultEl.innerHTML = '';
       } else if (state.appMode === 'NOTICE') {
         inputEl.innerHTML = `<span style="font-size:10.5px;color:#991b1b;">${escapeHtml(state.noticeText)}</span>`;
-        resultEl.innerHTML = `<span style="font-size:9px;opacity:0.7;">Appuyer sur AC / annul</span>`;
+        resultEl.innerHTML = `<span style="font-size:9px;opacity:0.7;">Appuyer sur une touche</span>`;
       } else if (state.appMode === 'FUNC_DEF') {
+        const cursorHtml = '<span class="lcd-cursor"></span>';
+        const numField = (idx, value) => {
+          const editing = state.funcField === idx;
+          const txt = editing && typeof state.funcBuf === 'string' ? state.funcBuf : String(value);
+          return `<span class="${editing ? 'font-extrabold underline' : ''}">${escapeHtml(txt.replace('.', ',').replace('-', '−'))}${editing ? cursorHtml : ''}</span>`;
+        };
         inputEl.innerHTML = `<div style="font-size:11px;width:100%;">
-          <div class="${state.funcField === 0 ? 'font-extrabold underline' : ''}">f(x) = ${escapeHtml(state.funcExpr)}</div>
-          <div class="text-[9.5px] mt-1 ${state.funcField === 1 ? 'font-extrabold underline' : ''}">Début: ${state.funcStart} &nbsp; Fin: ${state.funcEnd} &nbsp; Pas: ${state.funcStep}</div>
+          <div class="${state.funcField === 0 ? 'font-extrabold' : ''}">f(x) = ${escapeHtml(prettyFuncExpr(state.funcExpr))}${state.funcField === 0 ? cursorHtml : ''}</div>
+          <div class="text-[9.5px] mt-1">Début : ${numField(1, state.funcStart)} &nbsp; Pas : ${numField(2, state.funcStep)}</div>
         </div>`;
-        resultEl.innerHTML = `<span style="font-size:9.5px;opacity:0.8;">EXE / OK ➔ Table</span>`;
+        resultEl.innerHTML = `<span style="font-size:9px;opacity:0.8;">▲▼ champ &nbsp; EXE / OK ➔ Table</span>`;
       } else if (state.appMode === 'FUNC_TABLE') {
         const rows = [];
         for (let i = 0; i < 3; i++) {
-          const xVal = state.funcStart + (state.funcScroll + i) * state.funcStep;
+          const xVal = Number((state.funcStart + (state.funcScroll + i) * state.funcStep).toPrecision(10));
           const yVal = evalFunctionAt(state.funcExpr, xVal);
-          rows.push(`<tr><td class="idx-cell">${xVal}</td><td>${yVal}</td></tr>`);
+          const show = (v) => escapeHtml(String(v).replace('.', ',').replace('-', '−'));
+          rows.push(`<tr><td class="idx-cell" style="width:34%;">${show(xVal)}</td><td>${show(yVal)}</td></tr>`);
         }
-        inputEl.innerHTML = `<table class="lcd-table-grid"><thead><tr><th>x</th><th>f(x)=${escapeHtml(state.funcExpr)}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+        inputEl.innerHTML = `<table class="lcd-table-grid"><thead><tr><th style="width:34%;">x</th><th>f(x)=${escapeHtml(prettyFuncExpr(state.funcExpr))}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
         resultEl.innerHTML = '';
       } else if (state.appMode === 'SHEET') {
         const cols = ['A', 'B', 'C'];
@@ -5094,6 +5206,13 @@
               `).join('')}
             </div>
           `;
+          const listEl = menuEl.querySelector('.lcd-menu-list');
+          const selEl = menuEl.querySelector('.lcd-menu-item.selected');
+          if (listEl && selEl) {
+            const top = selEl.offsetTop - listEl.offsetTop;
+            if (top < listEl.scrollTop) listEl.scrollTop = top;
+            else if (top + selEl.offsetHeight > listEl.scrollTop + listEl.clientHeight) listEl.scrollTop = top + selEl.offsetHeight - listEl.clientHeight;
+          }
         } else {
           menuEl.classList.add('hidden');
         }
@@ -5134,13 +5253,41 @@
       __sem__sqrt: '√', __sem__nthroot: 'ⁿ√', __sem__cbrt: '³√', __sem__frac: 'a/b', __sem__euclid: '├',
       __sem__decomp: 'Décomp', __sem__pgcd: 'PGCD', __sem__ppcm: 'PPCM', __sem__abs: 'Abs', __sem__ent: 'Ent',
       __sem__ln: 'ln', __sem__pi: 'π', __sem__ans: 'Rép', __sem__fact: 'x!', __sem__inv: 'x⁻¹',
-      __sem__sep: ';', __sem__toggle: '◄►', __sem__varx: 'x'
+      __sem__sep: ';', __sem__toggle: '◄►', __sem__pct: '%',
+      __sem__varstore: 'STO', __sem__varinsert: 'RCL', __sem__varask: 'VAR', __sem__varclear: 'eff var',
+      __sem__var_A: 'A', __sem__var_B: 'B', __sem__var_C: 'C', __sem__var_D: 'D', __sem__var_E: 'E', __sem__var_F: 'F',
+      __sem__var_x: 'x', __sem__var_y: 'y', __sem__var_M: 'M', var: 'var', stats: 'stats', op: 'op', eq: '=', imag: 'i'
     };
 
     /* Ce que fait réellement une touche (éventuellement précédée de 2nde/SECONDE/shift) sur un modèle donné.
        Renvoie null quand la touche a le même effet partout : elle est alors simplement recopiée. */
-    function semanticOf(id, key, shift) {
+    const VAR_NAMES = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y'];
+
+    /* Lettre obtenue avec ALPHA + touche, selon la sérigraphie de chaque clavier */
+    function alphaLetterOf(id, key) {
+      const casio = { simp: 'A', euclid: 'B', frac: 'C', sin: 'D', cos: 'E', tan: 'F', mplus: 'M' };
+      if (id === 'sp' || id === 'c2d' || id === 'hp') return casio[key] || null;
+      if (id === 'nw') return ({ exp: 'A', ln: 'B', log: 'C', imag: 'D', comma: 'E', pow: 'F' })[key] || null;
+      return null;
+    }
+
+    function semanticOf(id, key, shift, alpha) {
       const casioOld = id === 'sp' || id === 'c2d';
+      if (alpha) {
+        const letter = alphaLetterOf(id, key);
+        if (letter) return 'var_' + letter;
+      }
+      // Mémoires : stocker / rappeler une variable
+      if (key === 'sto' && (id === 'sp' || id === 'ti')) return shift ? 'varinsert' : 'varstore';
+      if (key === 'rcl' && id === 'c2d') return shift ? 'varstore' : 'varinsert';
+      if (key === 'var') return (shift && id === 'ti') ? 'varclear' : 'varask';
+      if (key === 'pow' && shift && id === 'nw') return 'varstore';
+      if (key === 'rep' && shift && (id === 'sp' || id === 'hp')) return 'pct';
+      // ClassWiz : les lettres sont en SECONDE sur le pavé numérique
+      if (shift && id === 'cw') {
+        const cwLetter = ({ '4': 'A', '5': 'B', '6': 'C', '1': 'D', '2': 'E', '3': 'F', '0': 'x', comma: 'y' })[key];
+        if (cwLetter) return 'var_' + cwLetter;
+      }
       if (key === 'sqrt') return shift ? 'nthroot' : 'sqrt';
       if (key === 'semi') return 'sep';
       if (key === 'comma' && id === 'nw') return 'sep';
@@ -5162,7 +5309,6 @@
       if (key === 'rparen') return casioOld ? 'fact' : (id === 'hp' ? 'sep' : null);
       if (key === 'sci' && (casioOld || id === 'hp')) return 'pi';
       if (key === '7' && id === 'cw') return 'pi';
-      if (key === '0' && id === 'cw') return 'varx';
       if (key === 'comma' && id === 'ti') return 'sep';
       if (key === 'calc') return 'pgcd';
       if (key === 'y') return 'ppcm';
@@ -5177,8 +5323,8 @@
        - les touches qui transforment le résultat (◄►, Simp, Décomp…) ne touchent à rien */
     function inputKindOf(key, sem, shift) {
       if (sem) {
-        if (sem === 'decomp' || sem === 'toggle') return 'passive';
-        if (sem === 'euclid' || sem === 'fact' || sem === 'inv') return 'continue';
+        if (['decomp', 'toggle', 'varstore', 'varinsert', 'varask', 'varclear'].includes(sem)) return 'passive';
+        if (sem === 'euclid' || sem === 'fact' || sem === 'inv' || sem === 'pct') return 'continue';
         return 'insert';
       }
       if (['enter', 'exe', 'ok', 'toggle', 'sd', 'format', 'simp', 'dms', 'mplus', 'sto', 'rcl', 'var', 'op', 'stats', 'eq', 'imag'].includes(key)) return 'passive';
@@ -5198,8 +5344,34 @@
       }
     }
 
+    function formatVarValue(v) {
+      return String(Number((Number(v) || 0).toPrecision(10))).replace('.', ',').replace('-', '−');
+    }
+
+    /* Menu des variables A..F, x, y. mode : 'insert' (rappeler), 'store' (stocker), 'ask' (demander) */
+    function openVarMenu(state, mode) {
+      const prefix = mode === 'store' ? 'store_var_' : (mode === 'insert' ? 'insert_var_' : 'ask_var_');
+      const title = mode === 'store' ? 'STOCKER DANS…' : (mode === 'insert' ? 'RAPPELER…' : 'VARIABLES');
+      openLcdMenu(state, title, VAR_NAMES.map((n, i) => ({
+        label: `${i + 1}: ${n} = ${formatVarValue(state.vars[n])}`,
+        action: prefix + n
+      })));
+    }
+
     function applySemanticAction(state, name) {
+      if (name.startsWith('var_')) {
+        insertTextOrToken(state, { type: 'var', val: name.slice(4) });
+        return;
+      }
       switch (name) {
+        case 'varstore': openVarMenu(state, 'store'); break;
+        case 'varinsert': openVarMenu(state, 'insert'); break;
+        case 'varask': openVarMenu(state, 'ask'); break;
+        case 'varclear':
+          VAR_NAMES.forEach(n => { state.vars[n] = 0; });
+          showToast('Variables remises à 0');
+          break;
+        case 'pct': insertTextOrToken(state, { type: 'op', val: '%' }); break;
         case 'sqrt': insertStructured(state, 'sqrt'); break;
         case 'nthroot': insertStructured(state, 'nthroot'); break;
         case 'cbrt':
@@ -5226,7 +5398,6 @@
           break;
         case 'sep': insertTextOrToken(state, { type: 'sep', val: state.id === 'nw' ? ',' : ';' }); break;
         case 'toggle': toggleResultFormat(state); break;
-        case 'varx': insertTextOrToken(state, { type: 'var', val: 'x' }); break;
       }
     }
 
@@ -5268,7 +5439,7 @@
       if (!appState.persistBadges) {
         clearBadgesForCalc(id);
       }
-      const btn = document.querySelector(`.calc-key[data-calc="${id}"][data-key="${key}"]`);
+      const btn = document.querySelector(`button[data-calc="${id}"][data-key="${key}"]`);
       if (btn) {
         btn.classList.add('key-highlighted');
         let badge = btn.querySelector('.key-step-badge');
@@ -5282,7 +5453,7 @@
     }
 
     function clearBadgesForCalc(id) {
-      document.querySelectorAll(`.calc-key[data-calc="${id}"]`).forEach(btn => {
+      document.querySelectorAll(`button[data-calc="${id}"][data-key]`).forEach(btn => {
         btn.classList.remove('key-highlighted');
         const b = btn.querySelector('.key-step-badge');
         if (b) b.remove();
@@ -5302,25 +5473,52 @@
       return !!st && st.appMode === 'Calculs' && !st.activeMenu;
     }
 
+    // Seules ces touches ont une fonction seconde identique sur tous les claviers
+    const GENERIC_SHIFT_KEYS = ['sin', 'cos', 'tan', 'pow', 'mplus'];
+    const MODIFIER_KEYS = ['2nde', 'seconde', 'alpha'];
+
     function pressKey(sourceId, key, isMirrored = false) {
+      const src = appState.calcs[sourceId];
+      if (src) src.stepQueue = null;
       if (!isMirrored && appState.syncEnabled) {
-        const src = appState.calcs[sourceId];
-        // En synchro, on recopie l'EFFET de la touche (√, ├, Décomp…) et non la touche brute :
-        // les fonctions secondes ne sont pas placées au même endroit selon les modèles.
-        const sem = (isPlainCalcState(src) && !src.alpha) ? semanticOf(sourceId, key, src.shift) : null;
-        const targets = new Set(appState.selectedModels);
-        targets.add(sourceId);
+        // En synchro, on recopie l'EFFET de la touche (√, ├, Décomp, variable…) et non la touche brute :
+        // les fonctions secondes et les lettres ne sont pas placées au même endroit selon les modèles.
+        const plain = isPlainCalcState(src);
+        const srcShift = src.shift;
+        const sem = plain ? semanticOf(sourceId, key, src.shift, src.alpha) : null;
+        const targets = [...appState.selectedModels].filter(t => t !== sourceId);
+        applySingleKeyAction(sourceId, key);
         targets.forEach(targetId => {
-          if (targetId === sourceId) applySingleKeyAction(sourceId, key);
-          else if (sem) applySingleKeyAction(targetId, '__sem__' + sem);
-          else applySingleKeyAction(targetId, mapKeyForModel(targetId, sourceId, key));
+          const tgt = appState.calcs[targetId];
+          tgt.stepQueue = null;
+          const mapped = mapKeyForModel(targetId, sourceId, key);
+          if (MODIFIER_KEYS.includes(key)) {
+            // 2nde / ALPHA : on recopie l'état, pas la bascule (évite tout décalage)
+            if (isPlainCalcState(tgt)) {
+              tgt.shift = src.shift;
+              tgt.alpha = src.alpha;
+              recordKeyBadge(targetId, mapped);
+            }
+            renderCalculator(targetId);
+          } else if (sem) {
+            applySingleKeyAction(targetId, '__sem__' + sem);
+          } else {
+            if (plain && isPlainCalcState(tgt)) {
+              tgt.shift = srcShift && GENERIC_SHIFT_KEYS.includes(key);
+              tgt.alpha = false;
+              applySingleKeyAction(targetId, mapped, true);
+            } else {
+              applySingleKeyAction(targetId, mapped);
+            }
+          }
         });
         return;
       }
       applySingleKeyAction(sourceId, key);
     }
 
-    function applySingleKeyAction(id, key) {
+    /* genericOnly : touche recopiée depuis un autre modèle — on ignore les fonctions secondes propres à ce clavier */
+    function applySingleKeyAction(id, key, genericOnly = false) {
       const state = appState.calcs[id];
       if (!state) return;
 
@@ -5337,7 +5535,11 @@
         return;
       }
 
-      // Raccourcis internes de synchronisation inter-claviers
+      // Raccourcis internes de synchronisation inter-claviers (sans effet hors de l'écran de calcul)
+      if (key.startsWith('__direct_') && !isPlainCalcState(state)) {
+        renderCalculator(id);
+        return;
+      }
       if (key === '__direct_sqrt__') {
         insertStructured(state, 'sqrt');
         renderCalculator(id);
@@ -5384,7 +5586,7 @@
           const chosen = NW_APPS[state.nwHomeIndex];
           if (chosen.id === 'Calculs') state.appMode = 'Calculs';
           else if (chosen.id === 'FUNC_DEF') { state.appMode = 'FUNC_DEF'; state.funcField = 0; }
-          else { state.appMode = 'NOTICE'; state.noticeText = `Module ${chosen.title} prêt`; }
+          else { state.appMode = 'NOTICE'; state.noticeText = `${chosen.title} : application non simulée`; }
         } else if (key === 'retour' || key === 'ac') {
           state.appMode = 'Calculs';
         }
@@ -5392,20 +5594,52 @@
         return;
       }
 
-      // 3. Mode Définition & Table de valeurs f(x)
+      // 3. Mode Définition & Table de valeurs f(x) : trois champs (expression, Début, Pas)
       if (state.appMode === 'FUNC_DEF') {
-        if (key === 'annul' || key === 'ac' || key === 'retour') {
+        const commitNumber = () => {
+          if (state.funcField !== 0 && typeof state.funcBuf === 'string') {
+            const v = parseFloat(state.funcBuf);
+            if (Number.isFinite(v)) {
+              if (state.funcField === 1) state.funcStart = v;
+              else if (v !== 0) state.funcStep = Math.abs(v);
+            }
+          }
+          state.funcBuf = null;
+        };
+        if (key === 'retour' || key === 'on') {
+          commitNumber();
           state.appMode = 'Calculs';
+        } else if (key === 'annul' || key === 'ac') {
+          // Efface le champ ; sur un champ déjà vide, quitte
+          if (state.funcField === 0) {
+            if (state.funcExpr) state.funcExpr = '';
+            else state.appMode = 'Calculs';
+          } else {
+            state.funcBuf = '';
+          }
         } else if (key === 'down' || key === 'up') {
-          state.funcField = state.funcField === 0 ? 1 : 0;
+          commitNumber();
+          state.funcField = (state.funcField + (key === 'down' ? 1 : 2)) % 3;
         } else if (key === 'enter' || key === 'exe' || key === 'ok') {
+          commitNumber();
+          if (!state.funcExpr) state.funcExpr = 'x';
           state.appMode = 'FUNC_TABLE';
           state.funcScroll = 0;
-        } else if (key === 'suppr') {
-          state.funcExpr = state.funcExpr.slice(0, -1);
-        } else if (/^[0-9]$/.test(key) || ['x', 'add', 'sub', 'mul', 'div'].includes(key)) {
-          const mapChar = { add: '+', sub: '-', mul: '*', div: '/' };
-          state.funcExpr += mapChar[key] || key;
+        } else if (state.funcField === 0) {
+          const chars = {
+            add: '+', sub: '-', neg: '-', mul: '*', div: '/', frac: '/', lparen: '(', rparen: ')',
+            comma: '.', dot: '.', x: 'x', var: 'x', sq: '^2', cube: '^3', pow: '^'
+          };
+          if (key === 'suppr') state.funcExpr = state.funcExpr.slice(0, -1);
+          else if (/^[0-9]$/.test(key)) state.funcExpr += key;
+          else if (chars[key]) state.funcExpr += chars[key];
+        } else {
+          let buf = typeof state.funcBuf === 'string' ? state.funcBuf : '';
+          if (key === 'suppr') buf = buf.slice(0, -1);
+          else if (/^[0-9]$/.test(key)) buf += key;
+          else if ((key === 'comma' || key === 'dot') && !buf.includes('.')) buf += '.';
+          else if (key === 'sub' || key === 'neg') buf = buf.startsWith('-') ? buf.slice(1) : '-' + buf;
+          state.funcBuf = buf;
         }
         renderCalculator(id);
         return;
@@ -5414,7 +5648,8 @@
       if (state.appMode === 'FUNC_TABLE') {
         if (key === 'down') state.funcScroll++;
         else if (key === 'up') state.funcScroll--;
-        else if (key === 'annul' || key === 'ac' || key === 'retour') state.appMode = 'Calculs';
+        else if (key === 'retour' || key === 'left') { state.appMode = 'FUNC_DEF'; state.funcField = 0; state.funcBuf = null; }
+        else if (key === 'annul' || key === 'ac' || key === 'on') state.appMode = 'Calculs';
         renderCalculator(id);
         return;
       }
@@ -5467,11 +5702,11 @@
       }
 
       if (state.appMode === 'NOTICE') {
-        if (key === 'annul' || key === 'ac' || key === 'retour' || key === 'on') {
-          state.appMode = 'Calculs';
+        state.appMode = 'Calculs';
+        if (key === 'annul' || key === 'ac' || key === 'retour' || key === 'on' || key === 'ok') {
+          renderCalculator(id);
+          return;
         }
-        renderCalculator(id);
-        return;
       }
 
       // 5. Touches modificatrices (2nde / SHIFT / ALPHA)
@@ -5552,24 +5787,9 @@
         return;
       }
 
-      prepareForInput(state, inputKindOf(key, semanticOf(id, key, wasShift), wasShift));
-
-      // 7. Saisie ALPHA (Variables A..F, M, x, y)
-      if (wasAlpha) {
-        const alphaMap = {
-          simp: 'A', euclid: 'B', frac: 'C', sin: 'D', cos: 'E', tan: 'F', mplus: 'M',
-          '4': 'A', '5': 'B', '6': 'C', '1': 'D', '2': 'E', '3': 'F', '0': 'x', comma: 'y'
-        };
-        const v = alphaMap[key];
-        if (v) {
-          insertTextOrToken(state, { type: 'var', val: v });
-          renderCalculator(id);
-          return;
-        }
-      }
-
-      // 7 bis. Touches dont l'effet dépend du modèle (voir semanticOf)
-      const semAction = semanticOf(id, key, wasShift);
+      // 7. Touches dont l'effet dépend du modèle, de 2nde/SECONDE ou d'ALPHA (voir semanticOf)
+      const semAction = genericOnly ? semanticOf(id, key, false, false) : semanticOf(id, key, wasShift, wasAlpha);
+      prepareForInput(state, inputKindOf(key, semAction, wasShift));
       if (semAction) {
         applySemanticAction(state, semAction);
         renderCalculator(id);
@@ -5724,6 +5944,9 @@
       else if (key === 'enter' || key === 'exe' || key === 'ok') {
         evaluateCurrentExpression(state);
       }
+      else if (['stats', 'op', 'eq', 'imag'].includes(key)) {
+        showToast(`Touche « ${KEY_LABELS[key] || key} » non simulée dans cette version`);
+      }
 
       renderCalculator(id);
     }
@@ -5864,13 +6087,8 @@
       });
     }
 
-    function replaySequence(id) {
+    function resetCalcForReplay(id) {
       const state = appState.calcs[id];
-      const keys = state.keyHistory.map(h => h.key);
-      if (keys.length === 0) {
-        showToast('Aucune séquence enregistrée sur ce modèle');
-        return;
-      }
       state.tokens = [];
       state.cursorPos = 0;
       state.lastResult = { type: 'number', value: 0 };
@@ -5883,10 +6101,41 @@
       state.keyHistory = [];
       clearBadgesForCalc(id);
       renderCalculator(id);
+    }
 
+    function replaySequence(id) {
+      const state = appState.calcs[id];
+      const keys = state.keyHistory.map(h => h.key);
+      if (keys.length === 0) {
+        showToast('Aucune séquence enregistrée sur ce modèle');
+        return;
+      }
+      state.stepQueue = null;
+      resetCalcForReplay(id);
       keys.forEach((k, idx) => {
-        setTimeout(() => applySingleKeyAction(id, k), (idx + 1) * 260);
+        setTimeout(() => applySingleKeyAction(id, k), (idx + 1) * 450);
       });
+    }
+
+    /* Pas à pas : 1er clic = remise à zéro, puis une touche par clic (pour commenter au tableau) */
+    function stepSequence(id) {
+      const state = appState.calcs[id];
+      if (!state.stepQueue) {
+        const keys = state.keyHistory.map(h => h.key);
+        if (keys.length === 0) {
+          showToast('Aucune séquence enregistrée sur ce modèle');
+          return;
+        }
+        resetCalcForReplay(id);
+        state.stepQueue = { keys, i: 0 };
+        showToast(`Pas à pas : ${keys.length} touches — recliquer ⏭ pour avancer`);
+        return;
+      }
+      const q = state.stepQueue;
+      applySingleKeyAction(id, q.keys[q.i]);
+      q.i++;
+      showToast(`Touche ${q.i} / ${q.keys.length}`);
+      if (q.i >= q.keys.length) state.stepQueue = null;
     }
 
     function copySingleSequence(id) {
@@ -6009,7 +6258,6 @@
       appState.selectedModels.add(id);
       saveSelectedModels();
       applyVisibilityAndScale();
-      window.scrollTo({ top: 0 });
     }
 
     function leaveFreeWorkspace() {
@@ -6027,6 +6275,14 @@
       const stage = document.getElementById('stageGrid');
       appState.compact = isCompactViewport();
       document.body.classList.toggle('compact-mode', appState.compact);
+      // Les onglets vivent dans la barre collante sur téléphone, dans l'en-tête sinon
+      const chips = document.getElementById('modelQuickChips');
+      const tabsBar = document.getElementById('compactTabs');
+      const chipsHome = document.getElementById('modelsMenuWrap');
+      if (chips && tabsBar && chipsHome) {
+        if (appState.compact && chips.parentElement !== tabsBar) tabsBar.appendChild(chips);
+        else if (!appState.compact && chips.parentElement === tabsBar) chipsHome.parentElement.insertBefore(chips, chipsHome);
+      }
       if (appState.compact && appState.layoutMode === 'free') leaveFreeWorkspace();
       const visible = getVisibleIds();
       appState.calcOrder.forEach(id => {
@@ -6075,15 +6331,18 @@
       if (appState.compact) {
         // Largeur d'abord : touches assez grandes pour le doigt, quitte à faire défiler un peu la page
         const wScale = (rawW - 16) / NATIVE_WIDTHS[activeIds[0]];
-        const hScale = (availH - 70) / 540;
-        scale = rawH >= rawW
-          ? Math.min(wScale, 1.6)
-          : Math.min(wScale, Math.max(hScale, 1.2));
+        // … mais si possible la calculatrice entière (écran + touches + ruban) tient sous les onglets
+        const bodyEl = document.querySelector(`#scaler-${activeIds[0]} > div`);
+        const nativeH = (bodyEl && bodyEl.offsetHeight) || 540;
+        const chrome = measure('#compactTabs', 52) + 39 + (appState.showRibbons ? 40 : 0) + 14;
+        const fitH = (rawH - chrome) / nativeH;
+        scale = Math.min(wScale, Math.max(fitH, rawH >= rawW ? 1.05 : 1.2), 1.6);
       } else if (count <= 3) {
         scale = Math.min(1.04, fitRowScale(count, sumNativeW), availH / maxNativeH);
       } else {
         const singleRowScale = Math.min(fitRowScale(count, sumNativeW), availH / maxNativeH);
-        if (singleRowScale >= 0.66) {
+        const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (singleRowScale >= (coarse ? 0.85 : 0.66)) {
           scale = singleRowScale;
         } else {
           // 2 rangées propres si l'écran est étroit
@@ -6522,7 +6781,11 @@
       }
       const w = sourceEl.offsetWidth || 260;
       const h = sourceEl.offsetHeight || (target === 'lcd' ? 106 : 525);
-      const styleText = Array.from(document.querySelectorAll('style')).map(s => s.innerHTML).join('\n');
+      // CSS sans commentaires, puis échappé : un « & » ou un « < » brut rend le SVG illisible comme image
+      const styleText = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;');
       const serialized = new XMLSerializer().serializeToString(clone);
 
       return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -6614,9 +6877,42 @@
       updateResponsiveScale();
     });
 
+    /* Clavier de l'ordinateur ou de la tablette : chiffres, opérations, Entrée, Retour arrière, Échap, flèches */
+    function handlePhysicalKeyboard(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (document.querySelector('.lcd-zoom-backdrop.open')) {
+        if (e.key === 'Escape') { closeLcdZoom(); closeExportModal(); closeAboutModal(); }
+        return;
+      }
+      if (e.key === 'Escape' && document.querySelector('.popover-panel.open')) { closeAllPopovers(); return; }
+      const id = getVisibleIds()[0];
+      if (!id) return;
+      const map = {
+        '+': 'add', '-': 'sub', '*': 'mul', '/': 'div', '(': 'lparen', ')': 'rparen', '^': 'pow',
+        ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+        Backspace: 'suppr', Delete: 'suppr'
+      };
+      let key = null;
+      if (/^[0-9]$/.test(e.key)) key = e.key;
+      else if (e.key === 'Enter' || e.key === '=') key = id === 'ti' ? 'enter' : 'exe';
+      else if (e.key === 'Escape') key = id === 'ti' ? 'annul' : 'ac';
+      else if (e.key === ',' || e.key === '.') key = id === 'nw' ? 'dot' : 'comma';
+      else key = map[e.key] || null;
+      if (!key) return;
+      e.preventDefault();
+      pressKey(id, key);
+    }
+
     function initStudioApp() {
       if (window.__studioInitialized) return;
       window.__studioInitialized = true;
+      // Une « version autonome » est une copie de la page en cours : on repart d'un affichage neutre
+      document.body.classList.remove('projector-mode', 'menu-collapsed', 'ribbons-hidden', 'compact-mode');
+      document.querySelectorAll('.popover-panel.open, .lcd-zoom-backdrop.open, .challenge-bar.open, .toast-banner.show').forEach(el => el.classList.remove('open', 'show'));
+      document.querySelectorAll('.key-step-badge').forEach(el => el.remove());
+      document.querySelectorAll('.key-highlighted').forEach(el => el.classList.remove('key-highlighted'));
+      document.querySelectorAll('.tool-btn.active-amber, #btnProjectorToggle.active-sky').forEach(el => el.classList.remove('active-amber', 'active-sky'));
       DEFAULT_ORDER.forEach(id => renderCalculator(id));
       // Le plein écran n'existe pas sur iPhone : on masque le bouton plutôt que de le laisser inerte
       if (!document.documentElement.requestFullscreen) {
@@ -6624,6 +6920,12 @@
         if (fsBtn) fsBtn.style.display = 'none';
       }
       window.addEventListener('orientationchange', () => setTimeout(updateResponsiveScale, 250));
+      // Les flèches reçoivent aussi leurs repères : elles apparaissent dans les badges 1·2·3
+      document.querySelectorAll('button[onclick^="pressKey("]:not([data-key])').forEach(btn => {
+        const m = /pressKey\('(\w+)','(\w+)'\)/.exec(btn.getAttribute('onclick') || '');
+        if (m) { btn.dataset.calc = m[1]; btn.dataset.key = m[2]; }
+      });
+      document.addEventListener('keydown', handlePhysicalKeyboard);
       initDragAndDrop();
       applyVisibilityAndScale();
       requestAnimationFrame(() => updateResponsiveScale());
