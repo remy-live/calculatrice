@@ -2443,7 +2443,31 @@
     body.compact-mode .seq-pill { font-size: 12px; padding: 2px 7px; }
     body.compact-mode .seq-pill-num { width: 15px; height: 15px; font-size: 9.5px; }
     body.compact-mode .seq-ribbon { min-height: 26px; }
-  </style>
+  
+    /* Modes à saisie guidée (STAT, Équation, CALC…) */
+    .mini-app { width: 100%; font-size: 11px; line-height: 1.25; }
+    .mini-app-title { font-size: 9.5px; font-weight: 800; opacity: 0.75; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-app-row { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+    .mini-app-row.is-active { font-weight: 800; }
+    .mini-app-res { width: 100%; font-size: 12px; }
+    .mini-app-hint { font-size: 9px; opacity: 0.7; }
+    .math-drg { font-size: 0.75em; vertical-align: 0.45em; margin-left: 1px; }
+    /* Tableau des séquences */
+    .seq-layout { display: grid; grid-template-columns: 1fr 190px; gap: 12px; align-items: start; }
+    @media (max-width: 640px) { .seq-layout { grid-template-columns: 1fr; } }
+    .seq-table-wrap { max-height: 52vh; overflow: auto; border: 1px solid #334155; border-radius: 10px; }
+    .seq-table { width: 100%; border-collapse: collapse; font-size: 11px; color: #e2e8f0; }
+    .seq-table th { text-align: left; padding: 6px 8px; font-weight: 800; white-space: nowrap; vertical-align: top; color: #7dd3fc; border-bottom: 1px solid #1e293b; }
+    .seq-table td { padding: 6px 8px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+    .seq-count { color: #94a3b8; font-weight: 700; text-align: right; width: 24px; }
+    .seq-chips { display: flex; flex-wrap: wrap; gap: 3px; }
+    .seq-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 6px; background: #1e293b; border: 1px solid #334155; font-weight: 700; }
+    .seq-chip b { color: #fbbf24; font-size: 9px; }
+    .seq-empty { color: #64748b; font-style: italic; font-size: 11px; text-align: center; }
+    .seq-qr-box { background: #fff; border-radius: 10px; padding: 6px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+    .seq-qr-box svg { width: 100%; height: 100%; }
+    .seq-qr-link { font-size: 9px; color: #64748b; word-break: break-all; max-height: 4.5em; overflow: hidden; margin-top: 2px; }
+</style>
   <!-- Utilitaires Tailwind intégrés (générés à partir des classes utilisées) : aucun CDN requis, fonctionne hors ligne -->
   <style id="tw-inline">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-6{height:1.5rem}.h-full{height:100%}.w-1\.5{width:.375rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1640px\]{max-width:1640px}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-slate-200\/60{border-color:rgba(226,232,240,.6)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgba(14,165,233,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pr-1{padding-right:.25rem}.text-center{text-align:center}.text-right{text-align:right}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9\.5px\]{font-size:9.5px}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-amber-500\/30:hover{background-color:rgba(245,158,11,.3)}.hover\:bg-black\/10:hover{background-color:rgba(0,0,0,.1)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.hover\:text-sky-500:hover{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:text-\[13px\]{font-size:13px}}@media (min-width:1024px){.lg\:inline-flex{display:inline-flex}}</style>
 </head>
@@ -2457,6 +2481,31 @@
   <div id="laserHalo" class="laser-halo"></div>
 
   <!-- MODALE STUDIO D'EXPORT (SCREENSHOT PNG HD & VECTORIEL SVG) -->
+  <div id="seqTableBackdrop" class="lcd-zoom-backdrop" onclick="closeSequenceTable()">
+    <div class="lcd-zoom-modal" style="width:min(760px,96vw);" onclick="event.stopPropagation()">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="text-xs font-extrabold tracking-wide text-sky-300 uppercase">Tableau des séquences</span>
+          <p class="text-[11px] text-slate-400 mt-0.5">Les touches réellement pressées sur chaque modèle affiché</p>
+        </div>
+        <button onclick="closeSequenceTable()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200">Fermer</button>
+      </div>
+      <div class="seq-layout">
+        <div class="seq-table-wrap"><table class="seq-table"><tbody id="seqTableBody"></tbody></table></div>
+        <div class="seq-qr-col">
+          <div id="seqQrBox" class="seq-qr-box"></div>
+          <p class="text-[10px] text-slate-400 mt-1" style="line-height:1.3;">Le QR code rouvre le studio et rejoue ces séquences.</p>
+          <p id="seqQrLink" class="seq-qr-link"></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+        <button onclick="copySequenceTable()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-sm transition"><span>📋 Copier le tableau</span></button>
+        <button onclick="copySequenceLink()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition"><span>🔗 Copier le lien</span></button>
+        <button onclick="downloadSequenceQr()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold border border-slate-600 transition"><span>⬇ QR code (.svg)</span></button>
+      </div>
+    </div>
+  </div>
+
   <div id="exportModalBackdrop" class="lcd-zoom-backdrop" onclick="closeExportModal()">
     <div class="lcd-zoom-modal" style="width:min(620px,95vw);" onclick="event.stopPropagation()">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -2562,7 +2611,7 @@
         <div id="modelQuickChips" class="model-chip-group hidden lg:inline-flex shrink-0" role="group" aria-label="Sélection rapide des calculatrices">
           <button type="button" data-chip-calc="ti" class="model-chip-btn active" onclick="onChipClick('ti')" title="Afficher / masquer TI-Collège Plus">TI</button>
           <button type="button" data-chip-calc="sp" class="model-chip-btn active" onclick="onChipClick('sp')" title="Afficher / masquer CASIO fx-92+ Spéciale">fx-92+</button>
-          <button type="button" data-chip-calc="c2d" class="model-chip-btn active" onclick="onChipClick('c2d')" title="Afficher / masquer CASIO fx-92 2D+">2D+</button>
+          <button type="button" data-chip-calc="c2d" class="model-chip-btn active" onclick="onChipClick('c2d')" title="Afficher / masquer CASIO fx-92B Collège 2D+">2D+</button>
           <button type="button" data-chip-calc="cw" class="model-chip-btn active" onclick="onChipClick('cw')" title="Afficher / masquer CASIO fx-92+ ClassWiz">CW</button>
           <button type="button" data-chip-calc="hp" class="model-chip-btn active" onclick="onChipClick('hp')" title="Afficher / masquer HP 300s+">HP</button>
           <button type="button" data-chip-calc="nw" class="model-chip-btn active" onclick="onChipClick('nw')" title="Afficher / masquer NumWorks">NW</button>
@@ -2702,6 +2751,10 @@
             <button class="popover-item" onclick="toggleRibbons()">
               <span>Rubans d'historique</span>
               <span id="optRibbonsState" class="text-[10.5px] font-extrabold text-emerald-600">ON</span>
+            </button>
+            <button class="popover-item" onclick="openSequenceTable(); closeAllPopovers();">
+              <span>Tableau des séquences &amp; QR code</span>
+              <span class="text-[10px] text-slate-400">▦</span>
             </button>
             <button class="popover-item" onclick="copyAllSequences(); closeAllPopovers();">
               <span>Copier toutes les séquences</span>
@@ -3179,7 +3232,7 @@
         <div class="slot-top-bar" data-drag-calc="c2d">
           <div class="flex items-center gap-1 min-w-0">
             <span class="drag-handle" title="Glisser librement sur l'espace">⋮⋮</span>
-            <span class="slot-title-text">CASIO fx-92 2D+</span>
+            <span class="slot-title-text">CASIO fx-92B 2D+</span>
           </div>
           <div class="flex items-center gap-1 shrink-0 relative">
             <button id="solo-btn-c2d" onclick="toggleSoloModel('c2d', event)" class="slot-icon-btn" title="Afficher uniquement cette calculatrice (Solo)">1</button>
@@ -3195,7 +3248,7 @@
             <div class="c2d-body" data-calc="c2d">
               <div class="px-1 mb-1">
                 <div style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:0.04em;color:#114642;line-height:1;">CASIO</div>
-                <div style="font-family:'Georgia',serif;font-style:italic;font-weight:800;font-size:13px;color:#881337;margin-left:10px;line-height:1.1;">fx-92</div>
+                <div style="font-family:'Georgia',serif;font-style:italic;font-weight:800;font-size:13px;color:#881337;margin-left:10px;line-height:1.1;">fx-92B</div>
               </div>
 
               <div class="c2d-lcd-bezel">
@@ -3212,7 +3265,7 @@
 
               <div class="c2d-top-cluster">
                 <button class="calc-key c2d-pill-dark" data-calc="c2d" data-key="seconde" onclick="pressKey('c2d','seconde')">
-                  <span class="top-lbl" style="color:#92400e;">SECONDE</span>
+                  <span class="top-lbl" style="color:#92400e;">SHIFT</span>
                 </button>
                 <button class="calc-key c2d-pill-dark" data-calc="c2d" data-key="alpha" onclick="pressKey('c2d','alpha')">
                   <span class="top-lbl" style="color:#9f1239;">ALPHA</span>
@@ -3227,7 +3280,7 @@
                 </div>
 
                 <button class="calc-key c2d-pill-dark" data-calc="c2d" data-key="mode" onclick="pressKey('c2d','mode')">
-                  <span class="top-lbl" style="color:#0f3f3c;">MODE CONFIG</span>
+                  <span class="top-lbl" style="color:#0f3f3c;">MODE SETUP</span>
                 </button>
                 <button class="calc-key c2d-pill-dark" data-calc="c2d" data-key="on" onclick="pressKey('c2d','on')">
                   <span class="top-lbl" style="color:#0f3f3c;">ON</span>
@@ -3240,32 +3293,32 @@
                   <span class="top-lbl" style="color:#92400e;">√■</span><i>x</i><sup>2</sup>
                 </button>
                 <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="cube" onclick="pressKey('c2d','cube')">
-                  <span class="top-lbl" style="color:#92400e;">³√</span><i>x</i><sup>3</sup>
+                  <span class="top-lbl" style="color:#92400e;">∛■</span><i>x</i><sup>3</sup>
                 </button>
                 <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="pow" onclick="pressKey('c2d','pow')">
-                  <span class="top-lbl" style="color:#92400e;">ˣ√</span><i>x</i><sup>■</sup>
+                  <span class="top-lbl" style="color:#92400e;">■√□</span><i>x</i><sup>■</sup>
                 </button>
               </div>
 
               <div class="c2d-sci-grid">
                 <div class="c2d-row-6">
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="calc" onclick="pressKey('c2d','calc')">
-                    <span class="top-lbl" style="color:#92400e;">PGCD</span>CALC
+                    <span class="top-lbl">&nbsp;</span>CALC
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="y" onclick="pressKey('c2d','y')">
-                    <span class="top-lbl" style="color:#92400e;">PPCM</span><i>y</i>
+                    <span class="top-lbl">&nbsp;</span><i>Y</i>
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="eq" onclick="pressKey('c2d','eq')">
                     <span class="top-lbl" style="color:#92400e;">:</span>=
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="x" onclick="pressKey('c2d','x')">
-                    <span class="top-lbl" style="color:#92400e;">a·10ⁿ</span><i>x</i>
+                    <span class="top-lbl">&nbsp;</span><i>X</i>
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="log" onclick="pressKey('c2d','log')">
-                    <span class="top-lbl" style="color:#92400e;">10ˣ</span>log
+                    <span class="top-lbl" style="color:#92400e;">10<sup>■</sup></span>log
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="ln" onclick="pressKey('c2d','ln')">
-                    <span class="top-lbl" style="color:#92400e;">eˣ</span>ln
+                    <span class="top-lbl" style="color:#92400e;">e<sup>■</sup></span>ln
                   </button>
                 </div>
 
@@ -3274,20 +3327,20 @@
                     <span class="top-lbl"><span style="color:#9f1239;">A</span></span>(−)
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="euclid" onclick="pressKey('c2d','euclid')">
-                    <span class="top-lbl"><span style="color:#92400e;">Décomp</span> <span style="color:#9f1239;">B</span></span>÷R
+                    <span class="top-lbl"><span style="color:#9f1239;">B</span></span>÷R
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="frac" onclick="pressKey('c2d','frac')">
                     <span class="top-lbl" style="color:#9f1239;">C</span>
                     <span class="key-frac"><span>□</span><span>□</span></span>
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="sin" onclick="pressKey('c2d','sin')">
-                    <span class="top-lbl"><span style="color:#92400e;">Arcsin</span> <span style="color:#9f1239;">D</span></span>sin
+                    <span class="top-lbl"><span style="color:#92400e;">Asn</span> <span style="color:#9f1239;">D</span></span>sin
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="cos" onclick="pressKey('c2d','cos')">
-                    <span class="top-lbl"><span style="color:#92400e;">Arccos</span> <span style="color:#9f1239;">E</span></span>cos
+                    <span class="top-lbl"><span style="color:#92400e;">Acs</span> <span style="color:#9f1239;">E</span></span>cos
                   </button>
                   <button class="calc-key c2d-key-blue" data-calc="c2d" data-key="tan" onclick="pressKey('c2d','tan')">
-                    <span class="top-lbl"><span style="color:#92400e;">Arctan</span> <span style="color:#9f1239;">F</span></span>tan
+                    <span class="top-lbl"><span style="color:#92400e;">Atn</span> <span style="color:#9f1239;">F</span></span>tan
                   </button>
                 </div>
 
@@ -3317,9 +3370,9 @@
                 <div class="c2d-row-5">
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="7" onclick="pressKey('c2d','7')">7</button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="8" onclick="pressKey('c2d','8')">8</button>
-                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="9" onclick="pressKey('c2d','9')">9</button>
+                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="9" onclick="pressKey('c2d','9')"><span class="top-lbl" style="color:#92400e;">CLR</span>9</button>
                   <button class="calc-key c2d-key-red" data-calc="c2d" data-key="suppr" onclick="pressKey('c2d','suppr')">
-                    <span class="top-lbl" style="color:#92400e;">SUPPR</span>EFF
+                    <span class="top-lbl" style="color:#92400e;">INS</span>DEL
                   </button>
                   <button class="calc-key c2d-key-red" data-calc="c2d" data-key="ac" onclick="pressKey('c2d','ac')">
                     <span class="top-lbl" style="color:#92400e;">OFF</span>AC
@@ -3331,17 +3384,17 @@
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="5" onclick="pressKey('c2d','5')">5</button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="6" onclick="pressKey('c2d','6')">6</button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="mul" onclick="pressKey('c2d','mul')">
-                    <span class="top-lbl" style="color:#92400e;">Ent</span>×
+                    <span class="top-lbl">&nbsp;</span>×
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="div" onclick="pressKey('c2d','div')">
-                    <span class="top-lbl" style="color:#92400e;">EntEc</span>÷
+                    <span class="top-lbl">&nbsp;</span>÷
                   </button>
                 </div>
 
                 <div class="c2d-row-5">
-                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="1" onclick="pressKey('c2d','1')">1</button>
-                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="2" onclick="pressKey('c2d','2')">2</button>
-                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="3" onclick="pressKey('c2d','3')">3</button>
+                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="1" onclick="pressKey('c2d','1')"><span class="top-lbl" style="color:#92400e;">STAT</span>1</button>
+                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="2" onclick="pressKey('c2d','2')"><span class="top-lbl" style="color:#92400e;">VERIFY</span>2</button>
+                  <button class="calc-key c2d-key-num" data-calc="c2d" data-key="3" onclick="pressKey('c2d','3')"><span class="top-lbl" style="color:#92400e;">,</span>3</button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="add" onclick="pressKey('c2d','add')">
                     <span class="top-lbl" style="color:#92400e;">Pol</span>+
                   </button>
@@ -3352,10 +3405,10 @@
 
                 <div class="c2d-row-5">
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="0" onclick="pressKey('c2d','0')">
-                    <span class="top-lbl" style="color:#92400e;">Rnd Arond</span>0
+                    <span class="top-lbl" style="color:#92400e;">Rnd</span>0
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="comma" onclick="pressKey('c2d','comma')">
-                    <span class="top-lbl" style="color:#92400e;">Ran# RanInt</span>.
+                    <span class="top-lbl"><span style="color:#92400e;">Ran#</span> <span style="color:#9f1239;">RanInt</span></span>.
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="sci" onclick="pressKey('c2d','sci')" style="font-size:10px;">
                     <span class="top-lbl" style="color:#92400e;">π</span>×10<sup>x</sup>
@@ -3364,7 +3417,7 @@
                     <span class="top-lbl" style="color:#92400e;">DRG►</span>Ans
                   </button>
                   <button class="calc-key c2d-key-num" data-calc="c2d" data-key="exe" onclick="pressKey('c2d','exe')" style="font-size:10px;">
-                    <span class="top-lbl" style="color:#92400e;">≈</span>EXE
+                    <span class="top-lbl">&nbsp;</span>EXE
                   </button>
                 </div>
               </div>
@@ -3887,6 +3940,10 @@
   </footer>
 
   <script>
+/* QR Code Generator for JavaScript — Copyright (c) 2009 Kazuhiko Arase — licence MIT (qrcode-generator 2.0.4) */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+  <script>
     /* ============================================================================
        ÉTAT GLOBAL & ARCHITECTURE DES 6 CALCULATRICES
        ============================================================================ */
@@ -3895,7 +3952,7 @@
     const MODEL_NAMES = {
       ti: 'TI-Collège Plus Solaire',
       sp: 'CASIO fx-92+ Spéciale Collège',
-      c2d: 'CASIO fx-92 Collège 2D+',
+      c2d: 'CASIO fx-92B Collège 2D+',
       cw: 'CASIO fx-92 Collège ClassWiz',
       hp: 'HP 300s+ Scientific',
       nw: 'NumWorks'
@@ -3917,7 +3974,7 @@
        - cw  : guide utilisateur fx-92 Collège ClassWiz (casio-education.fr)
        - hp  : HP 300s+ User Guide (2012, en anglais) ; clavier d'après photo (FACT = SHIFT ÷R, GCD = SHIFT 4…)
        - nw  : manuel de la calculatrice graphique NumWorks (numworks.com)
-       - c2d : notice non retrouvée — libellés repris de la Spéciale Collège, à vérifier (verified: false)
+       - c2d : fx-92B Collège 2D+, clavier et fonctions secondes relevés sur photo nette (déc. 2026)
        Les claviers TI, Spéciale Collège, ClassWiz, HP et NumWorks ont été contrôlés sur photos
        (décembre 2026). Pour la fx-92 Collège 2D+, seules les touches principales sont lisibles sur la photo :
        ses fonctions secondes et ses menus restent à vérifier.
@@ -3928,7 +3985,7 @@
         verified: true, decimalSep: ',', argSep: ';',
         vars: ['x', 'y', 'z', 't', 'a', 'b', 'c'],
         errors: { syntax: 'SYNTAXE', div0: 'DIVISER PAR 0', domain: 'DOMAINE INVALIDE', overflow: 'DÉPASSEMENT', arg: 'ARGUMENT' },
-        funcLabels: { Abs: 'abs', Ent: 'ent', Arrond: 'arrondi', RanInt: 'randn', Reste: 'reste', PartEnt: 'partEnt', Max: 'max', Min: 'min' },
+        funcLabels: { Abs: 'abs', Ent: 'ent', Arrond: 'arrondi', RanInt: 'randn', Reste: 'reste', PartEnt: 'partEnt', Max: 'max', Min: 'min', RPr: 'R►Pr', RPt: 'R►Pθ', PRx: 'P►Rx', PRy: 'P►Ry' },
         table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
       },
       sp: {
@@ -3939,10 +3996,10 @@
         table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
       },
       c2d: {
-        verified: false, decimalSep: '.', argSep: ';',
+        verified: true, decimalSep: '.', argSep: ',',
         vars: ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y'],
         errors: { syntax: 'ERREUR Syntaxe', div0: 'ERREUR Math', domain: 'ERREUR Math', overflow: 'ERREUR Math', arg: 'ERREUR Argument' },
-        funcLabels: { Arrond: 'Arond', arcsin: 'Arcsin', arccos: 'Arccos', arctan: 'Arctan' },
+        funcLabels: { Arrond: 'Rnd', RanInt: 'RanInt#', arcsin: 'sin⁻¹', arccos: 'cos⁻¹', arctan: 'tan⁻¹' },
         table: { fx: 'f(x)', start: 'Début', step: 'Pas' }
       },
       cw: {
@@ -3956,7 +4013,7 @@
         verified: true, decimalSep: '.', argSep: ',',
         vars: ['A', 'B', 'C', 'D', 'E', 'F', 'X', 'Y'],
         errors: { syntax: 'Syntax ERROR', div0: 'Math ERROR', domain: 'Math ERROR', overflow: 'Math ERROR', arg: 'Math ERROR' },
-        funcLabels: { PGCD: 'GCD', PPCM: 'LCM', Ent: 'Int', Arrond: 'Rnd', arcsin: 'sin⁻¹', arccos: 'cos⁻¹', arctan: 'tan⁻¹', RanInt: 'RanInt#' },
+        funcLabels: { PGCD: 'GCD', PPCM: 'LCM', Ent: 'IntG', PartEnt: 'Int', LogAB: 'log', Arrond: 'Rnd', arcsin: 'sin⁻¹', arccos: 'cos⁻¹', arctan: 'tan⁻¹', RanInt: 'RanInt#' },
         table: { fx: 'f(X)', start: 'Start', step: 'Step' }
       },
       nw: {
@@ -4123,7 +4180,7 @@
             { title: 'MATH', items: [fn('PGCD(', 'PGCD'), fn('PPCM(', 'PPCM'), fn('abs(', 'Abs')] },
             { title: 'NUM', items: [fn('arrondi(', 'Arrond'), fn('reste(', 'Reste'), fn('partEnt(', 'PartEnt'), fn('ent(', 'Ent'), fn('max(', 'Max'), fn('min(', 'Min')] },
             { title: 'RND', items: [{ label: 'rand', action: 'const:Ran#' }, fn('randn(', 'RanInt')] },
-            { title: 'POL', items: [ns('R►Pr('), ns('R►Pθ('), ns('P►Rx('), ns('P►Ry(')] }
+            { title: 'POL', items: [fn('R►Pr(', 'RPr'), fn('R►Pθ(', 'RPt'), fn('P►Rx(', 'PRx'), fn('P►Ry(', 'PRy')] }
           ] };
         case 'ti_rapvar':
           return { title: 'Rappel Variable', numbered: true, items: vars.map(n => ({ label: `${n}=${formatVarValue(state.vars[n])}`, action: 'insert_num_' + (Number(state.vars[n]) || 0) })) };
@@ -4135,8 +4192,9 @@
         // ---- Casio fx-92+ Spéciale Collège ----
         case 'sp_menu':
           return { title: 'MENU', numbered: true, items: [
-            { label: 'Calcul', action: 'mode_calculs' }, ns('Statistiques'), { label: 'Tableur', action: 'mode_sheet' },
-            { label: 'Tableau', action: 'mode_func' }, ns('Équation'), ns('Vérification'), ns('Quotient'), ns('Algorithmique')
+            { label: 'Calcul', action: 'mode_calculs' }, { label: 'Statistiques', action: 'app:stat' }, { label: 'Tableur', action: 'mode_sheet' },
+            { label: 'Tableau', action: 'mode_func' }, { label: 'Équation', action: 'app:eqn' }, { label: 'Vérification', action: 'menu:verif' },
+            { label: 'Quotient', action: 'app:quot' }, ns('Algorithmique')
           ] };
         case 'sp_config':
           return { title: 'CONFIG', numbered: true, items: [
@@ -4150,8 +4208,8 @@
         // ---- Casio fx-92 Collège ClassWiz ----
         case 'cw_accueil':
           return { title: 'ACCUEIL', digits: false, items: [
-            { label: 'Calcul', action: 'mode_calculs' }, ns('Stats'), { label: 'Tableur', action: 'mode_sheet' },
-            { label: 'Tabl fonct', action: 'mode_func' }, ns('Équation'), ns('Prod. croix'), ns('Algo'), ns('Math Box')
+            { label: 'Calcul', action: 'mode_calculs' }, { label: 'Stats', action: 'app:stat' }, { label: 'Tableur', action: 'mode_sheet' },
+            { label: 'Tabl fonct', action: 'mode_func' }, { label: 'Équation', action: 'app:eqn' }, { label: 'Prod. croix', action: 'app:prop' }, ns('Algo'), ns('Math Box')
           ] };
         case 'cw_config':
           return { title: 'CONFIG', digits: false, items: [
@@ -4178,11 +4236,43 @@
         // ---- HP 300s+ ----
         case 'hp_mode':
           return { title: 'MODE', numbered: true, items: [
-            { label: 'COMP', action: 'mode_calculs' }, ns('STAT'), ns('EQN'), { label: 'TABLE', action: 'mode_func' }, ns('VERIF'), ns('PROP')
+            { label: 'COMP', action: 'mode_calculs' }, { label: 'STAT', action: 'app:stat' }, { label: 'EQN', action: 'app:eqn' },
+            { label: 'TABLE', action: 'mode_func' }, { label: 'VERIF', action: 'menu:verif' }, { label: 'PROP', action: 'app:prop' }
           ] };
         case 'hp_setup':
           return { title: 'SET UP', numbered: true, items: [
             ns('MthIO'), ns('LineIO'), angle('DEG', 'Deg'), angle('RAD', 'Rad'), angle('GRAD', 'Gra'), ns('Fix'), ns('Sci'), ns('Norm')
+          ] };
+
+        // ---- fx-92B Collège 2D+ ----
+        case 'c2d_mode':
+          return { title: 'MODE', numbered: true, items: [
+            { label: 'COMP', action: 'mode_calculs' }, { label: 'STAT', action: 'app:stat' }, { label: 'TABLE', action: 'mode_func' }, { label: 'VERIF', action: 'menu:verif' }
+          ] };
+        case 'c2d_setup':
+          return { title: 'SETUP', numbered: true, items: [
+            ns('MthIO'), ns('LineIO'), angle('DEG', 'Deg'), angle('RAD', 'Rad'), angle('GRAD', 'Gra'), ns('Fix'), ns('Sci'), ns('Norm')
+          ] };
+
+        // ---- Menus communs : vérification, effacement, conversions, unités d'angle, équations ----
+        case 'verif':
+          return { title: state.id === 'hp' ? 'VERIFY' : 'VERIF', numbered: true,
+            items: ['=', '≠', '>', '≥', '<', '≤'].map(r => ({ label: r, action: 'cmp:' + r })) };
+        case 'clr':
+          return { title: 'CLR', numbered: true, items: [
+            { label: 'Setup', action: 'clr_setup' }, { label: 'Memory', action: 'clr_mem' }, { label: 'All', action: 'reset_all' }
+          ] };
+        case 'drg':
+          return { title: 'DRG►', numbered: true, items: [
+            { label: '° (degrés)', action: 'drg:°' }, { label: 'r (radians)', action: 'drg:r' }, { label: 'g (grades)', action: 'drg:g' }
+          ] };
+        case 'conv':
+          return { title: 'CONV', numbered: true, items: CONVERSIONS.map((c, i) => ({ label: c[0], action: 'conv:' + i })) };
+        case 'eqn_type':
+          return { title: state.id === 'hp' ? 'EQN' : 'Équation', numbered: true, items: [
+            { label: 'ax + b = 0', action: 'app:eqn_lin' },
+            { label: 'Système 2 inconnues', action: 'app:eqn_sys' },
+            { label: 'ax² + bx + c = 0', action: 'app:eqn_quad' }
           ] };
 
         // ---- NumWorks (graphique) ----
@@ -4226,6 +4316,457 @@
         }
       }
       return null;
+    }
+
+
+    /* ============================================================================
+       MODES À SAISIE GUIDÉE : STAT, ÉQUATION, CALC, PROPORTION, QUOTIENT, op (TI)
+       ============================================================================ */
+    const APP_SUPPORT = {
+      stat: ['ti', 'sp', 'c2d', 'cw', 'hp', 'nw'],
+      eqn: ['sp', 'cw', 'hp', 'nw'],
+      calc: ['sp', 'c2d', 'hp'],
+      prop: ['cw', 'hp'],
+      quot: ['sp'],
+      opdef: ['ti']
+    };
+    const APP_TAGS = { stat: 'STAT', eqn: 'EQN', calc: 'CALC', prop: 'PROP', quot: 'QUOT', opdef: 'op' };
+    const APP_TITLES = { stat: 'Statistiques', eqn: 'Équations', calc: 'CALC', prop: 'Proportion', quot: 'Quotient', opdef: 'Définition de op' };
+    const CONVERSIONS = [
+      ['in ► cm', x => x * 2.54], ['cm ► in', x => x / 2.54],
+      ['ft ► m', x => x * 0.3048], ['m ► ft', x => x / 0.3048],
+      ['mile ► km', x => x * 1.609344], ['km ► mile', x => x / 1.609344],
+      ['lb ► kg', x => x * 0.45359237], ['kg ► lb', x => x / 0.45359237],
+      ['°F ► °C', x => (x - 32) * 5 / 9], ['°C ► °F', x => x * 9 / 5 + 32],
+      ['gal(US) ► L', x => x * 3.785411784], ['L ► gal(US)', x => x / 3.785411784],
+      ['km/h ► m/s', x => x / 3.6], ['m/s ► km/h', x => x * 3.6]
+    ];
+
+    function collectVarNames(tokens, acc = []) {
+      for (const t of tokens || []) {
+        if (!t) continue;
+        if (t.type === 'var' && !acc.includes(t.val)) acc.push(t.val);
+        ['num', 'den', 'body', 'index'].forEach(slot => { if (Array.isArray(t[slot])) collectVarNames(t[slot], acc); });
+      }
+      return acc;
+    }
+
+    function openMiniApp(state, kind) {
+      const base = kind.split('_')[0];
+      state.activeMenu = null;
+      if (!APP_SUPPORT[base] || !APP_SUPPORT[base].includes(state.id)) {
+        state.appMode = 'NOTICE';
+        state.noticeText = `${APP_TITLES[base] || kind} : absent de ce modèle`;
+        return;
+      }
+      if (kind === 'eqn') {
+        state.appMode = 'Calculs';
+        openModelMenu(state, 'eqn_type');
+        return;
+      }
+      const fields = (names) => names.map(name => ({ name, val: null }));
+      let app = null;
+      if (kind === 'stat') app = { kind, list: [], buf: '', view: 'list', scroll: 0 };
+      else if (kind === 'eqn_lin') app = { kind, fields: fields(['a', 'b']) };
+      else if (kind === 'eqn_sys') app = { kind, fields: fields(['a', 'b', 'c', 'd', 'e', 'f']) };
+      else if (kind === 'eqn_quad') app = { kind, fields: fields(['a', 'b', 'c']) };
+      else if (kind === 'prop') app = { kind, fields: fields(['a', 'b', 'c']) };
+      else if (kind === 'quot') app = { kind, fields: fields(['Dividende', 'Diviseur']) };
+      else if (kind === 'opdef') app = { kind, buf: state.opDef || '' };
+      else if (kind === 'calc') {
+        clearAllActiveSlots(state.tokens);
+        const toks = JSON.parse(JSON.stringify(state.tokens));
+        if (!toks.length) { showToast('CALC : saisir d’abord une expression avec des variables'); return; }
+        let target = null, expr = toks;
+        if (toks.length > 2 && toks[0].type === 'var' && toks[1].type === 'cmp' && toks[1].val === '=') {
+          target = toks[0].val;
+          expr = toks.slice(2);
+        }
+        const names = collectVarNames(expr).filter(n => n !== target);
+        app = { kind, target, expr, fields: names.map(name => ({ name, val: Number(name === 'M' ? state.memoryM : state.vars[name]) || 0 })) };
+      }
+      if (!app) return;
+      app.idx = 0;
+      if (app.buf === undefined) app.buf = '';
+      app.res = null;
+      state.app = app;
+      state.appMode = 'APP';
+      state.justEvaluated = false;
+      if (app.fields && app.fields.length === 0) computeMiniApp(state);
+    }
+
+    function closeMiniApp(state) {
+      state.app = null;
+      state.appMode = 'Calculs';
+    }
+
+    // Saisie d'un nombre dans un champ : chiffres, virgule, signe, effacement
+    function editNumberBuffer(buf, key) {
+      if (/^[0-9]$/.test(key)) return buf + key;
+      if (key === 'comma' || key === 'dot') return buf.includes('.') ? buf : (buf === '' || buf === '-' ? buf + '0.' : buf + '.');
+      if (key === 'neg' || key === 'sub') return buf.startsWith('-') ? buf.slice(1) : '-' + buf;
+      if (key === 'suppr') return buf.slice(0, -1);
+      return null;
+    }
+
+    function fmtExactHtml(v, calcId) {
+      if (!Number.isFinite(v)) return 'ERREUR';
+      const fr = decimalToFraction(v, 1000);
+      if (fr && Math.abs(fr.num / fr.den - v) < 1e-10 && fr.den > 1) return renderResultHtml({ type: 'fraction', num: fr.num, den: fr.den }, calcId);
+      return renderResultHtml({ type: 'number', value: Math.abs(v) < 1e-12 ? 0 : Number(v.toPrecision(10)) }, calcId);
+    }
+
+    function statSummary(list) {
+      const xs = [...list].sort((a, b) => a - b);
+      const n = xs.length;
+      const sum = xs.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const sum2 = xs.reduce((a, b) => a + b * b, 0);
+      const varPop = Math.max(0, sum2 / n - mean * mean);
+      const med = n % 2 ? xs[(n - 1) / 2] : (xs[n / 2 - 1] + xs[n / 2]) / 2;
+      // Quartiles « à la française » : plus petite valeur dont le rang atteint n/4 (resp. 3n/4)
+      const q1 = xs[Math.ceil(n / 4) - 1];
+      const q3 = xs[Math.ceil(3 * n / 4) - 1];
+      const rows = [['n', n], ['x̄', mean], ['Σx', sum], ['Σx²', sum2], ['σx', Math.sqrt(varPop)]];
+      if (n > 1) rows.push(['sx', Math.sqrt(varPop * n / (n - 1))]);
+      rows.push(['min', xs[0]], ['Q₁', q1], ['Méd', med], ['Q₃', q3], ['max', xs[n - 1]], ['Étendue', xs[n - 1] - xs[0]]);
+      return rows;
+    }
+
+    function computeMiniApp(state) {
+      const app = state.app;
+      const v = (i) => Number(app.fields[i].val) || 0;
+      const id = state.id;
+      const lines = [];
+      const msg = (t) => lines.push({ label: '', html: `<span style="font-size:11.5px;">${escapeHtml(t)}</span>` });
+      if (app.kind === 'eqn_lin') {
+        const [a, b] = [v(0), v(1)];
+        if (a === 0) msg(b === 0 ? 'Infinité de solutions' : 'Pas de solution');
+        else lines.push({ label: 'x', html: fmtExactHtml(-b / a, id) });
+      } else if (app.kind === 'eqn_sys') {
+        const [a, b, c, d, e, f] = [0, 1, 2, 3, 4, 5].map(v);
+        const det = a * e - b * d;
+        if (det === 0) msg('Pas de solution unique');
+        else {
+          lines.push({ label: 'x', html: fmtExactHtml((c * e - b * f) / det, id) });
+          lines.push({ label: 'y', html: fmtExactHtml((a * f - c * d) / det, id) });
+        }
+      } else if (app.kind === 'eqn_quad') {
+        const [a, b, c] = [v(0), v(1), v(2)];
+        if (a === 0) msg('a doit être non nul');
+        else {
+          const delta = b * b - 4 * a * c;
+          if (delta < 0) msg('Pas de solution réelle');
+          else if (delta === 0) lines.push({ label: 'x', html: fmtExactHtml(-b / (2 * a), id) });
+          else {
+            const r = Math.sqrt(delta);
+            const x1 = (-b - r) / (2 * a), x2 = (-b + r) / (2 * a);
+            lines.push({ label: 'x₁', html: fmtExactHtml(Math.min(x1, x2), id) });
+            lines.push({ label: 'x₂', html: fmtExactHtml(Math.max(x1, x2), id) });
+          }
+          lines.push({ label: 'Δ', html: fmtExactHtml(delta, id) });
+        }
+      } else if (app.kind === 'prop') {
+        const [a, b, c] = [v(0), v(1), v(2)];
+        if (a === 0) msg('a doit être non nul');
+        else lines.push({ label: id === 'hp' ? 'X' : 'x', html: fmtExactHtml(b * c / a, id) });
+      } else if (app.kind === 'quot') {
+        const [a, b] = [v(0), v(1)];
+        if (!Number.isInteger(a) || !Number.isInteger(b)) msg('Entiers seulement');
+        else if (b === 0) msg('Division par zéro');
+        else {
+          const q = Math.floor(a / b);
+          lines.push({ label: 'Q', html: String(q).replace('-', '−') }, { label: 'R', html: String(a - q * b).replace('-', '−') });
+        }
+      } else if (app.kind === 'calc') {
+        app.fields.forEach(f => {
+          if (f.name === 'M') state.memoryM = Number(f.val) || 0;
+          else state.vars[f.name] = Number(f.val) || 0;
+        });
+        const res = evaluateTokens(JSON.parse(JSON.stringify(app.expr)), state);
+        if (res && res.type !== 'error') {
+          const val = res.approx ?? res.value ?? 0;
+          state.ans = val;
+          if (app.target) state.vars[app.target] = val;
+        }
+        state.lastResult = res;
+        state.lastExactResult = res;
+        lines.push({ label: app.target || '', html: renderResultHtml(res, id) });
+      }
+      app.res = lines;
+      app.scroll = 0;
+    }
+
+    /* Renvoie true si la touche a été traitée par le mode ; false pour la laisser au traitement normal */
+    function handleMiniAppKey(state, key, wasShift) {
+      const app = state.app;
+      if (['ac', 'annul', 'on', 'retour'].includes(key) && !(app.kind === 'stat' && key === 'retour' && app.view === 'res')) {
+        closeMiniApp(state);
+        return true;
+      }
+      if (['mode', 'menu', 'config', 'home', 'accueil', 'fx'].includes(key)) {
+        closeMiniApp(state);
+        return false;
+      }
+      const isExe = ['exe', 'enter', 'ok', 'eq'].includes(key);
+
+      if (app.kind === 'opdef') {
+        const chars = { add: '+', sub: '−', mul: '×', div: '÷', neg: '−', comma: ',', dot: ',', lparen: '(', rparen: ')' };
+        if (/^[0-9]$/.test(key)) app.buf += key;
+        else if (chars[key]) app.buf += chars[key];
+        else if (key === 'suppr') app.buf = app.buf.slice(0, -1);
+        else if (isExe) {
+          state.opDef = app.buf;
+          closeMiniApp(state);
+          showToast(app.buf ? `op = ${app.buf}` : 'op effacé');
+        }
+        return true;
+      }
+
+      if (app.kind === 'stat') {
+        if (app.view === 'res') {
+          const total = statSummary(app.list).length;
+          if (key === 'down') app.scroll = Math.min(app.scroll + 1, Math.max(0, total - 3));
+          else if (key === 'up') app.scroll = Math.max(0, app.scroll - 1);
+          else if (key === 'suppr' || key === 'left' || key === 'retour' || isExe) app.view = 'list';
+          return true;
+        }
+        if (isExe) {
+          const x = parseFloat(app.buf);
+          if (app.buf !== '' && Number.isFinite(x)) { app.list.push(x); app.buf = ''; }
+          else if (app.list.length) { app.view = 'res'; app.scroll = 0; }
+          else showToast('Saisir au moins une valeur');
+          return true;
+        }
+        if (key === 'suppr' && app.buf === '') { app.list.pop(); return true; }
+        const nb = editNumberBuffer(app.buf, key);
+        if (nb !== null) app.buf = nb;
+        return true;
+      }
+
+      // Formulaires (équations, CALC, proportion, quotient)
+      if (app.res) {
+        if (key === 'down') app.scroll = Math.min((app.scroll || 0) + 1, Math.max(0, app.res.length - 2));
+        else if (key === 'up') app.scroll = Math.max(0, (app.scroll || 0) - 1);
+        else if (isExe || key === 'suppr' || key === 'left') {
+          // EXE relance la saisie des coefficients / variables (valeurs précédentes conservées)
+          app.res = null;
+          app.idx = 0;
+          app.buf = '';
+          if (app.fields.length === 0) computeMiniApp(state);
+        }
+        return true;
+      }
+      const field = app.fields[app.idx];
+      const commit = () => {
+        if (app.buf !== '' && app.buf !== '-') {
+          const x = parseFloat(app.buf);
+          if (Number.isFinite(x)) field.val = x;
+        }
+        if (field.val === null) field.val = 0;
+        app.buf = '';
+      };
+      if (isExe || key === 'down') {
+        commit();
+        app.idx++;
+        if (app.idx >= app.fields.length) { app.idx = app.fields.length - 1; computeMiniApp(state); }
+        return true;
+      }
+      if (key === 'up') {
+        commit();
+        app.idx = Math.max(0, app.idx - 1);
+        return true;
+      }
+      const nb = editNumberBuffer(app.buf, key);
+      if (nb !== null) app.buf = nb;
+      return true;
+    }
+
+    function renderMiniApp(state, inputEl, resultEl) {
+      const app = state.app;
+      const id = state.id;
+      const sep = MODEL_SPECS[id].decimalSep;
+      const cursor = '<span class="lcd-cursor"></span>';
+      const shownBuf = (b) => escapeHtml(b.replace('.', sep).replace('-', '−'));
+      const num = (x) => (x === null || x === undefined ? '' : String(Number(Number(x).toPrecision(10))).replace('.', sep).replace('-', '−'));
+      if (app.kind === 'opdef') {
+        inputEl.innerHTML = `<div class="mini-app"><div class="mini-app-title">Définir op</div><div>op : ${escapeHtml(app.buf)}${cursor}</div></div>`;
+        resultEl.innerHTML = '<span class="mini-app-hint">entrer ▸ valider</span>';
+        return;
+      }
+      if (app.kind === 'stat') {
+        if (app.view === 'res') {
+          const rows = statSummary(app.list).slice(app.scroll, app.scroll + 3);
+          inputEl.innerHTML = `<div class="mini-app"><div class="mini-app-title">Résultats ▲▼</div>${rows.map(([l, x]) => `<div class="mini-app-row"><span>${l}</span><span>${num(x)}</span></div>`).join('')}</div>`;
+          resultEl.innerHTML = '<span class="mini-app-hint">DEL ▸ retour aux données</span>';
+          return;
+        }
+        const n = app.list.length;
+        const shown = app.list.map((x, i) => ({ x, i })).slice(-1);
+        inputEl.innerHTML = `<div class="mini-app"><div class="mini-app-title">Données (n=${n})</div>${shown.map(({ x, i }) => `<div class="mini-app-row"><span>${i + 1}</span><span>${num(x)}</span></div>`).join('')}<div class="mini-app-row is-active"><span>${n + 1}</span><span>${shownBuf(app.buf)}${cursor}</span></div></div>`;
+        resultEl.innerHTML = `<span class="mini-app-hint">${n ? 'EXE sur ligne vide ▸ résultats' : 'Saisir une valeur, EXE'}</span>`;
+        return;
+      }
+      const titles = {
+        eqn_lin: 'a x + b = 0',
+        eqn_sys: 'ax + by = c ; dx + ey = f',
+        eqn_quad: 'a x² + b x + c = 0',
+        prop: id === 'hp' ? 'a : b = c : X' : 'a / b = c / x',
+        quot: 'Division euclidienne'
+      };
+      let head;
+      if (app.kind === 'calc') {
+        head = `${app.target ? escapeHtml(app.target) + '=' : ''}${renderTokensHtml(app.expr, -1, false, id)}`;
+      } else head = escapeHtml(titles[app.kind] || '');
+      if (app.res) {
+        const rows = app.res.slice(app.scroll || 0, (app.scroll || 0) + 2);
+        inputEl.innerHTML = `<div class="mini-app"><div class="mini-app-title">${head}</div></div>`;
+        const more = app.res.length > (app.scroll || 0) + 2 ? '<span class="mini-app-hint">▼ suite</span>' : '';
+        resultEl.innerHTML = `<div class="mini-app-res">${rows.map(r => `<div class="mini-app-row"><span>${r.label ? escapeHtml(r.label) + ' =' : ''}</span><span>${r.html}</span></div>`).join('')}${more}</div>`;
+        return;
+      }
+      const start = Math.max(0, Math.min(app.idx - 1, app.fields.length - 3));
+      const rows = app.fields.slice(start, start + 3).map((f, k) => {
+        const i = start + k;
+        const active = i === app.idx;
+        const val = active && app.buf !== '' ? shownBuf(app.buf) : num(f.val);
+        return `<div class="mini-app-row ${active ? 'is-active' : ''}"><span>${escapeHtml(f.name)}${app.kind === 'calc' ? '?' : ' ='}</span><span>${val}${active ? cursor : ''}</span></div>`;
+      }).join('');
+      inputEl.innerHTML = `<div class="mini-app"><div class="mini-app-title">${head}</div>${rows}</div>`;
+      resultEl.innerHTML = '<span class="mini-app-hint">EXE ▸ suivant</span>';
+    }
+
+    /* ENG : exposant multiple de 3 ; chaque appui suivant le diminue de 3 (←ENG l'augmente) */
+    function applyEng(state, dir) {
+      const cur = state.lastResult && state.lastResult.type === 'eng' ? state.lastResult : null;
+      const v = cur ? cur.value : getScalarValue(state);
+      if (!Number.isFinite(v)) return;
+      let exp;
+      if (cur) exp = cur.exp + (dir > 0 ? -3 : 3);
+      else exp = v === 0 ? 0 : Math.floor(Math.log10(Math.abs(v)) / 3) * 3;
+      state.lastResult = { type: 'eng', value: v, exp };
+      state.justEvaluated = true;
+    }
+
+    function applyConversion(state, idx) {
+      const c = CONVERSIONS[idx];
+      if (!c) return;
+      if (state.appMode !== 'Calculs') state.appMode = 'Calculs';
+      const v = getScalarValue(state);
+      const r = Number(c[1](v).toPrecision(10));
+      state.lastResult = { type: 'number', value: r, approx: r };
+      state.lastExactResult = state.lastResult;
+      state.ans = r;
+      state.justEvaluated = true;
+      showToast(`${String(v).replace('.', MODEL_SPECS[state.id].decimalSep)} ${c[0].split(' ► ')[0]} = ${String(r).replace('.', MODEL_SPECS[state.id].decimalSep)} ${c[0].split(' ► ')[1]}`);
+    }
+
+    /* ============================================================================
+       TABLEAU DES SÉQUENCES & QR CODE
+       ============================================================================ */
+    const SEQ_PUBLIC_URL = 'https://remy-live.github.io/calculatrice/';
+
+    function sequencePayload() {
+      const k = {};
+      appState.calcOrder.filter(id => appState.selectedModels.has(id)).forEach(id => {
+        const keys = appState.calcs[id].keyHistory.map(h => h.key);
+        if (keys.length) k[id] = keys.join('.');
+      });
+      return { v: 1, k };
+    }
+    function encodeSequence(payload) {
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decodeSequence(str) {
+      const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+      return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    }
+    function sequenceShareUrl() {
+      const here = location.protocol.startsWith('http') && !/claude|anthropic|usercontent/.test(location.hostname)
+        ? location.href.split('#')[0] : SEQ_PUBLIC_URL;
+      return `${here}#s=${encodeSequence(sequencePayload())}`;
+    }
+
+    function openSequenceTable() {
+      const ids = appState.calcOrder.filter(id => appState.selectedModels.has(id));
+      const body = document.getElementById('seqTableBody');
+      const maxLen = Math.max(0, ...ids.map(id => appState.calcs[id].keyHistory.length));
+      body.innerHTML = ids.map(id => {
+        const h = appState.calcs[id].keyHistory;
+        const chips = h.length ? h.map(x => `<span class="seq-chip"><b>${x.step}</b>${escapeHtml(x.label)}</span>`).join('') : '<span class="seq-empty">(vide)</span>';
+        return `<tr><th>${escapeHtml(MODEL_NAMES[id])}</th><td class="seq-count">${h.length}</td><td><div class="seq-chips">${chips}</div></td></tr>`;
+      }).join('');
+      const qrBox = document.getElementById('seqQrBox');
+      const linkEl = document.getElementById('seqQrLink');
+      if (maxLen === 0) {
+        qrBox.innerHTML = '<p class="seq-empty" style="padding:24px 8px;">Tapez une séquence sur les calculatrices : le QR code la rejouera.</p>';
+        linkEl.textContent = '';
+      } else {
+        const url = sequenceShareUrl();
+        try {
+          const qr = qrcode(0, 'L');
+          qr.addData(url, 'Byte');
+          qr.make();
+          qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+        } catch (e) {
+          qrBox.innerHTML = '<p class="seq-empty" style="padding:24px 8px;">Séquence trop longue pour un QR code : utilisez le lien.</p>';
+        }
+        linkEl.textContent = url;
+      }
+      document.getElementById('seqTableBackdrop').classList.add('open');
+    }
+    function closeSequenceTable() {
+      document.getElementById('seqTableBackdrop').classList.remove('open');
+    }
+    function copySequenceTable() {
+      const ids = appState.calcOrder.filter(id => appState.selectedModels.has(id));
+      const lines = ['Modèle\tNb\tSéquence', ...ids.map(id => {
+        const h = appState.calcs[id].keyHistory;
+        return `${MODEL_NAMES[id]}\t${h.length}\t${h.map(x => x.label).join(' ')}`;
+      })];
+      copyTextToClipboard(lines.join('\n'));
+      showToast('Tableau copié (collable dans un tableur)');
+    }
+    function copySequenceLink() {
+      copyTextToClipboard(sequenceShareUrl());
+      showToast('Lien de la séquence copié');
+    }
+    function downloadSequenceQr() {
+      const svg = document.querySelector('#seqQrBox svg');
+      if (!svg) return;
+      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sequence-calculatrices-qr.svg';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+    /* Ouverture avec #s=… : chaque modèle rejoue sa propre séquence */
+    function loadSequenceFromHash() {
+      const m = /[#&]s=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+      if (!m) return false;
+      let data;
+      try { data = decodeSequence(m[1]); } catch (e) { showToast('Lien de séquence illisible'); return false; }
+      if (!data || !data.k) return false;
+      const ids = Object.keys(data.k).filter(id => DEFAULT_ORDER.includes(id));
+      if (!ids.length) return false;
+      const wasSync = appState.syncEnabled;
+      appState.syncEnabled = false;
+      ids.forEach(id => {
+        appState.selectedModels.add(id);
+        resetCalcForReplay(id);
+        String(data.k[id]).split('.').filter(Boolean).forEach(k => applySingleKeyAction(id, k));
+      });
+      appState.syncEnabled = wasSync;
+      if (typeof applyVisibilityAndScale === 'function') applyVisibilityAndScale();
+      if (typeof renderModelsChecklist === 'function') renderModelsChecklist();
+      showToast('Séquence chargée depuis le lien / QR code');
+      return true;
     }
 
     function openModelMenu(state, menuId) {
@@ -4289,7 +4830,7 @@
     }
 
     // Actions de menu dont l'effet a un sens sur n'importe quel modèle (recopiées en synchro)
-    const PORTABLE_MENU_ACTION = /^(fn:|const:|angle_|mode_|fmt:|do_|insert_|reset_|store_var_|var_clear_yes)/;
+    const PORTABLE_MENU_ACTION = /^(fn:|const:|angle_|mode_|fmt:|do_|insert_|reset_|store_var_|var_clear_yes|app:|cmp:|drg:|clr_)/;
 
     function executeMenuItem(state, item) {
       state.activeMenu = null;
@@ -4300,6 +4841,22 @@
       if (act.startsWith('menu:')) { openModelMenu(state, act.slice(5)); return; }
       if (act.startsWith('ns:')) { showToast(`« ${act.slice(3)} » : non simulé`); return; }
       if (act.startsWith('fmt:')) { applyResultFormat(state, act.slice(4)); return; }
+      if (act.startsWith('app:')) { openMiniApp(state, act.slice(4)); return; }
+      if (act.startsWith('conv:')) { applyConversion(state, parseInt(act.slice(5), 10)); return; }
+      if (act === 'clr_setup') { state.angleMode = 'DEG'; showToast('Réglages effacés (DEG)'); return; }
+      if (act === 'clr_mem') {
+        Object.keys(state.vars).forEach(k => { state.vars[k] = 0; });
+        state.memoryM = 0;
+        state.ans = 0;
+        showToast('Mémoires effacées');
+        return;
+      }
+      if (act.startsWith('cmp:') || act.startsWith('drg:')) {
+        if (state.appMode !== 'Calculs') state.appMode = 'Calculs';
+        prepareForInput(state, 'continue');
+        insertTextOrToken(state, act.startsWith('cmp:') ? { type: 'cmp', val: act.slice(4) } : { type: 'drg', unit: act.slice(4) });
+        return;
+      }
       if (act.startsWith('insert_') || act.startsWith('fn:') || act.startsWith('const:')) {
         if (state.appMode !== 'Calculs') state.appMode = 'Calculs';
         prepareForInput(state, 'insert');
@@ -4572,6 +5129,9 @@
       if (r.type === 'pi_multiple') return (r.num / r.den) * Math.PI;
       if (r.type === 'decomp' || r.type === 'prime_test' || r.type === 'sci') return r.value;
       if (r.type === 'mixed') return r.whole + Math.sign(r.whole || 1) * r.num / r.den;
+      if (r.type === 'eng') return r.value;
+      if (r.type === 'pair') return r.values[0];
+      if (r.type === 'bool') return r.value ? 1 : 0;
       return 0;
     }
 
@@ -4855,9 +5415,23 @@
     /* Petit évaluateur d'expressions arithmétiques (nombres, + − × ÷, puissances, parenthèses, fonctions).
        Remplace new Function : rien n'est exécuté comme du code, et la page fonctionne aussi
        là où l'évaluation dynamique est interdite. « scope » fournit constantes et fonctions autorisées. */
+    function permutationsCount(n, r) {
+      if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n || n > 1000) return NaN;
+      let v = 1;
+      for (let i = 0; i < r; i++) v *= (n - i);
+      return v;
+    }
+    function combinationsCount(n, r) {
+      const p = permutationsCount(n, r);
+      if (Number.isNaN(p)) return NaN;
+      let v = 1;
+      for (let i = 1; i <= Math.min(r, n - r); i++) v = v * (n - Math.min(r, n - r) + i) / i;
+      return Math.round(v);
+    }
+
     function safeEvalExpr(src, scope) {
       src = String(src);
-      const re = /\s*(?:(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|([A-Za-z_][A-Za-z0-9_.]*)|(\*\*|[-+*/(),]))/y;
+      const re = /\s*(?:(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|([A-Za-z_][A-Za-z0-9_.]*)|(\*\*|#P|#C|[-+*/(),]))/y;
       const toks = [];
       let i = 0;
       while (i < src.length) {
@@ -4885,11 +5459,21 @@
         }
         return left;
       };
-      const multiplicative = () => {
+      // nPr / nCr : prioritaires sur × et ÷, comme sur les calculatrices
+      const perm = () => {
         let left = unary();
-        while (isOp('*') || isOp('/')) {
+        while (isOp('#P') || isOp('#C')) {
           const op = toks[p++].v;
           const right = unary();
+          left = op === '#P' ? permutationsCount(left, right) : combinationsCount(left, right);
+        }
+        return left;
+      };
+      const multiplicative = () => {
+        let left = perm();
+        while (isOp('*') || isOp('/')) {
+          const op = toks[p++].v;
+          const right = perm();
           if (op === '/' && right === 0) {
             const err = new Error('Division par zéro');
             err.calcCode = 'div0';
@@ -4986,6 +5570,8 @@
           else if (t.val === '×') parts.push({ s: '*', k: 'op' });
           else if (t.val === '÷') parts.push({ s: '/', k: 'op' });
           else if (t.val === '!') parts.push({ s: `fact(${needOperand()})`, k: 'atom' });
+          else if (t.val === 'P') parts.push({ s: ' #P ', k: 'op' });
+          else if (t.val === 'C') parts.push({ s: ' #C ', k: 'op' });
           else if (t.val === '%') parts.push({ s: `((${needOperand()})/100)`, k: 'atom' });
           else if (t.val === '→') throw new SyntaxError('Flèche de stockage mal placée');
         } else if (t.type === 'paren') {
@@ -4997,6 +5583,17 @@
           }
         } else if (t.type === 'sep') {
           parts.push({ s: ',', k: 'sep' });
+        } else if (t.type === 'cmp') {
+          throw new SyntaxError('Relation mal placée');
+        } else if (t.type === 'drg') {
+          // ° r g : l'angle saisi dans cette unité est converti dans l'unité courante
+          const toRad = { '°': Math.PI / 180, r: 1, g: Math.PI / 200 }[t.unit] || 1;
+          const factor = toRad / toRadians(1, state.angleMode);
+          parts.push({ s: `((${needOperand()})*${factor})`, k: 'atom' });
+        } else if (t.type === 'opcall') {
+          const def = String(state.opDef || '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/,/g, '.');
+          const operand = popOperand() ?? `(${Number(state.ans) || 0})`;
+          parts.push({ s: `((${operand})${def})`, k: 'atom' });
         } else if (t.type === 'const') {
           if (t.val === 'π') pushValue('Math.PI');
           else if (t.val === 'e') pushValue('Math.E');
@@ -5023,7 +5620,9 @@
             Abs: 'Math.abs', Ent: 'Math.floor',
             Arrond: 'fnArrond', PGCD: 'fnPgcd', PPCM: 'fnPpcm', RanInt: 'fnRanInt',
             Reste: 'fnReste', Quo: 'fnQuo', PartEnt: 'Math.trunc', Max: 'Math.max', Min: 'Math.min',
-            Plafond: 'Math.ceil', FracPart: 'fnFracPart', Racine: 'nthRoot', LogBase: 'fnLogBase'
+            Plafond: 'Math.ceil', FracPart: 'fnFracPart', Racine: 'nthRoot', LogBase: 'fnLogBase', LogAB: 'fnLogAB',
+            sinh: 'Math.sinh', cosh: 'Math.cosh', tanh: 'Math.tanh', asinh: 'Math.asinh', acosh: 'Math.acosh', atanh: 'Math.atanh',
+            RPr: 'fnRPr', RPt: 'fnRPt', PRx: 'fnPRx', PRy: 'fnPRy'
           };
           if (endsWithValue()) parts.push({ s: '*', k: 'op' });
           parts.push({ s: `${map[t.name] || t.name}(`, k: 'open' });
@@ -5042,7 +5641,7 @@
       const rationalFuncs = ['Abs', 'Ent', 'Arrond', 'PGCD', 'PPCM', 'RanInt', 'Reste', 'Quo', 'PartEnt', 'Max', 'Min', 'Plafond', 'FracPart'];
       for (const t of tokens || []) {
         if (!t) continue;
-        if (t.type === 'sqrt' || t.type === 'nthroot' || t.type === 'var') acc.irrational = true;
+        if (t.type === 'sqrt' || t.type === 'nthroot' || t.type === 'var' || t.type === 'drg' || t.type === 'opcall') acc.irrational = true;
         else if (t.type === 'const') { acc.irrational = true; if (t.val === 'π') acc.pi = true; }
         else if (t.type === 'func' && !rationalFuncs.includes(t.name)) {
           acc.irrational = true;
@@ -5058,6 +5657,46 @@
 
     function evaluateTokens(tokens, state) {
       if (!tokens || tokens.length === 0) return { type: 'number', value: 0, approx: 0 };
+
+      // Relation (=, ≠, <, >, ≤, ≥) : vérification VRAI / FAUX
+      const cmpIdx = tokens.findIndex(t => t.type === 'cmp');
+      if (cmpIdx !== -1) {
+        if (cmpIdx === 0 || cmpIdx === tokens.length - 1 || tokens.slice(cmpIdx + 1).some(t => t.type === 'cmp')) return makeError(state, 'syntax');
+        const L = evaluateTokens(tokens.slice(0, cmpIdx), state);
+        if (L.type === 'error') return L;
+        const R = evaluateTokens(tokens.slice(cmpIdx + 1), state);
+        if (R.type === 'error') return R;
+        const a = L.approx ?? L.value, b = R.approx ?? R.value;
+        const eq = Math.abs(a - b) <= 1e-10 * Math.max(1, Math.abs(a), Math.abs(b));
+        const v = ({ '=': eq, '≠': !eq, '<': a < b && !eq, '>': a > b && !eq, '≤': a < b || eq, '≥': a > b || eq })[tokens[cmpIdx].val];
+        return { type: 'bool', value: !!v, approx: v ? 1 : 0 };
+      }
+
+      // Pol( / Rec( : deux résultats (coordonnées polaires ↔ rectangulaires)
+      if (tokens[0].type === 'func' && (tokens[0].name === 'Pol' || tokens[0].name === 'Rec')) {
+        let args = tokens.slice(1);
+        if (args.length && args[args.length - 1].type === 'paren' && args[args.length - 1].val === ')') args = args.slice(0, -1);
+        let depth = 0, sepIdx = -1;
+        args.forEach((t, i) => {
+          if (t.type === 'paren') depth += t.val === '(' ? 1 : -1;
+          else if (t.type === 'func') depth++;
+          else if (t.type === 'sep' && depth === 0 && sepIdx < 0) sepIdx = i;
+        });
+        if (sepIdx < 0) return makeError(state, 'syntax');
+        const A = evaluateTokens(args.slice(0, sepIdx), state);
+        if (A.type === 'error') return A;
+        const B = evaluateTokens(args.slice(sepIdx + 1), state);
+        if (B.type === 'error') return B;
+        const a = A.approx ?? A.value, b = B.approx ?? B.value;
+        const clean = (v) => (Math.abs(v) < 1e-12 ? 0 : Number(v.toPrecision(10)));
+        if (tokens[0].name === 'Pol') {
+          const r = Math.hypot(a, b);
+          return { type: 'pair', labels: ['r', 'θ'], values: [clean(r), clean(fromRadians(Math.atan2(b, a), state.angleMode))], approx: r };
+        }
+        const rad = toRadians(b, state.angleMode);
+        const lab = state.id === 'hp' ? ['X', 'Y'] : ['x', 'y'];
+        return { type: 'pair', labels: lab, values: [clean(a * Math.cos(rad)), clean(a * Math.sin(rad))], approx: a * Math.cos(rad) };
+      }
 
       // Cas division euclidienne : a ├ b
       const euclidIdx = tokens.findIndex(t => t.type === 'euclid');
@@ -5140,6 +5779,11 @@
         const fnQuo = (...args) => { needArgs(args, 2); if (args[1] === 0) { const e = new Error('div0'); e.calcCode = 'div0'; throw e; } return Math.floor(args[0] / args[1]); };
         const fnFracPart = (x) => Number((x - Math.trunc(x)).toPrecision(12));
         const fnLogBase = (x, a = 10) => Math.log(x) / Math.log(a);
+        const fnLogAB = (a, b) => Math.log(b) / Math.log(a);
+        const fnRPr = (x, y) => Math.hypot(x, y);
+        const fnRPt = (x, y) => fromRadians(Math.atan2(y, x), state.angleMode);
+        const fnPRx = (r, t) => r * Math.cos(toRadians(t, state.angleMode));
+        const fnPRy = (r, t) => r * Math.sin(toRadians(t, state.angleMode));
         const nthRoot = (x, n) => {
           if (x < 0 && Number.isInteger(n) && Math.abs(n % 2) === 1) return -Math.pow(-x, 1 / n);
           return Math.pow(x, 1 / n);
@@ -5152,7 +5796,10 @@
           'Math.abs': Math.abs, 'Math.floor': Math.floor,
           trigSin, trigCos, trigTan, trigAsin, trigAcos, trigAtan,
           'Math.trunc': Math.trunc, 'Math.max': Math.max, 'Math.min': Math.min, 'Math.ceil': Math.ceil,
-          fnArrond, fnRanInt, fact, fnPgcd, fnPpcm, nthRoot, fnReste, fnQuo, fnFracPart, fnLogBase
+          fnArrond, fnRanInt, fact, fnPgcd, fnPpcm, nthRoot, fnReste, fnQuo, fnFracPart, fnLogBase,
+          fnLogAB, fnRPr, fnRPt, fnPRx, fnPRy,
+          'Math.sinh': Math.sinh, 'Math.cosh': Math.cosh, 'Math.tanh': Math.tanh,
+          'Math.asinh': Math.asinh, 'Math.acosh': Math.acosh, 'Math.atanh': Math.atanh
         });
         if (Number.isNaN(raw)) return makeError(state, 'domain');
         if (!Number.isFinite(raw)) return makeError(state, 'overflow');
@@ -5266,6 +5913,12 @@
           html += `<span class="math-op">${escapeHtml(String(t.val))}</span>`;
         } else if (t.type === 'euclid') {
           html += `<span class="math-op">├</span>`;
+        } else if (t.type === 'cmp') {
+          html += `<span class="math-op">${escapeHtml(t.val)}</span>`;
+        } else if (t.type === 'drg') {
+          html += `<span class="math-drg">${escapeHtml(t.unit)}</span>`;
+        } else if (t.type === 'opcall') {
+          html += `<span class="math-op">op</span>`;
         } else if (t.type === 'func') {
           html += `<span>${escapeHtml(funcLabel(calcId, t.name))}(</span>`;
         } else if (t.type === 'frac') {
@@ -5366,6 +6019,17 @@
       }
       if (res.type === 'dms') {
         return `<span style="font-size:13.5px;">${res.d}° ${res.m}’ ${res.s}”</span>`;
+      }
+      if (res.type === 'bool') {
+        const words = calcId === 'hp' ? ['TRUE', 'FALSE'] : (calcId === 'nw' ? ['vrai', 'faux'] : ['VRAI', 'FAUX']);
+        return `<span style="font-size:15px;font-weight:800;">${res.value ? words[0] : words[1]}</span>`;
+      }
+      if (res.type === 'pair') {
+        return `<span class="math-euclid">${res.labels.map((l, i) => `<span><span class="math-euclid-tag">${escapeHtml(l)}=</span>${formatFrenchNumber(res.values[i], sep)}</span>`).join('')}</span>`;
+      }
+      if (res.type === 'eng') {
+        const mant = Number((res.value / Math.pow(10, res.exp)).toPrecision(10));
+        return `<span class="math-sci-ten"><span>${String(mant).replace('.', sep).replace('-', '−')}×10</span><span class="math-sup">${res.exp}</span></span>`;
       }
       return '0';
     }
@@ -5484,7 +6148,8 @@
 
       // Barre d'état LCD
       const nwTitles = { Calculs: 'CALCULS', NW_HOME: 'APPLICATIONS', FUNC_DEF: 'GRAPHEUR', FUNC_TABLE: 'GRAPHEUR', NOTICE: '' };
-      const modeTag = id === 'nw' ? `${state.angleMode.toLowerCase()} &nbsp;${nwTitles[state.appMode] ?? state.appMode.toUpperCase()}` : `${state.angleMode} &nbsp;MATH`;
+      const appTag = state.appMode === 'APP' && state.app ? APP_TAGS[state.app.kind.split('_')[0]] : null;
+      const modeTag = id === 'nw' ? `${state.angleMode.toLowerCase()} &nbsp;${appTag ? appTag.toUpperCase() : (nwTitles[state.appMode] ?? state.appMode.toUpperCase())}` : `${state.angleMode} &nbsp;${appTag || 'MATH'}`;
       statusLeftEl.innerHTML = modeTag;
       const flags = [];
       if (state.pendingSto) flags.push('STO');
@@ -5492,6 +6157,7 @@
       if (state.shift) flags.push(id === 'ti' ? '2nde' : (id === 'nw' ? 'shift' : 'S'));
       if (state.alpha) flags.push('A');
       if (state.memoryM !== 0) flags.push('M');
+      if (state.hypPending) flags.push('HYP');
       statusRightEl.textContent = flags.join(' ');
 
       // Gestion des modes spéciaux sur l'écran LCD
@@ -5530,6 +6196,8 @@
         }
         inputEl.innerHTML = `<table class="lcd-table-grid"><thead><tr><th style="width:34%;">${id === 'hp' ? 'X' : 'x'}</th><th>${MODEL_SPECS[id].table.fx}=${escapeHtml(id === 'hp' ? prettyFuncExpr(state.funcExpr).replace(/x/g, 'X') : prettyFuncExpr(state.funcExpr))}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
         resultEl.innerHTML = '';
+      } else if (state.appMode === 'APP' && state.app) {
+        renderMiniApp(state, inputEl, resultEl);
       } else if (state.appMode === 'SHEET') {
         const cols = ['A', 'B', 'C'];
         const startR = Math.max(1, Math.min(6, state.sheetRow - 1));
@@ -5631,7 +6299,12 @@
       __sem__sep: ';', __sem__toggle: '◄►', __sem__pct: '%',
       __sem__stoarrow: '→', __sem__stopending: 'STO', __sem__rclpending: 'RCL', __sem__varinsert: 'RCL', __sem__varask: 'VAR',
       __sem__var_A: 'A', __sem__var_B: 'B', __sem__var_C: 'C', __sem__var_D: 'D', __sem__var_E: 'E', __sem__var_F: 'F',
-      __sem__var_x: 'x', __sem__var_y: 'y', __sem__var_M: 'M', var: 'var', stats: 'stats', op: 'op', eq: '=', imag: 'i'
+      __sem__var_x: 'x', __sem__var_y: 'y', __sem__var_M: 'M', var: 'var', stats: 'stats', op: 'op', eq: '=', imag: 'i',
+      __sem__npr: 'nPr', __sem__ncr: 'nCr', __sem__pol: 'Pol', __sem__rec: 'Rec', __sem__partent: 'Int', __sem__logab: 'logₐb',
+      __sem__eng: 'ENG', __sem__engback: '←ENG', __sem__dmsdec: '←', __sem__mixed: 'a b/c', __sem__app_stat: 'STAT', __sem__app_calc: 'CALC',
+      __sem__app_eqn: 'EQN', __sem__app_prop: 'PROP', __sem__app_quot: 'Quotient', '__sem__cmp_=': '=', __sem__sinh: 'sinh', __sem__cosh: 'cosh',
+      __sem__tanh: 'tanh', __sem__asinh: 'sinh⁻¹', __sem__acosh: 'cosh⁻¹', __sem__atanh: 'tanh⁻¹', __sem__ranint: 'RanInt', __sem__ran: 'Ran#',
+      __sem__arrond: 'Rnd', __sem__tenpow: '10ˣ', __sem__epow: 'eˣ', __sem__menu_verif: 'VERIFY', __sem__menu_drg: 'DRG►'
     };
 
     /* Ce que fait réellement une touche (éventuellement précédée de 2nde/SECONDE/shift) sur un modèle donné.
@@ -5660,9 +6333,8 @@
     }
 
     // Effets qui ouvrent un écran propre au modèle : jamais recopiés tels quels en synchro
-    const LOCAL_SEMS = ['effvar', 'varrecall', 'reinit', 'varask', 'varinsert'];
+    const LOCAL_SEMS = ['effvar', 'varrecall', 'reinit', 'varask', 'varinsert', 'hyp', 'opdef', 'opcall', 'ins'];
     // HP 300s+ : fonctions secondes présentes sur le clavier mais non simulées
-    const HP_NOT_SIMULATED = { '8': 'CONV', '9': 'CLR', '1': 'STAT', '2': 'VERIFY', '3': 'IntG', mul: 'nPr', div: 'nCr', add: 'Pol', sub: 'Rec', rep: 'DRG►' };
 
     function semanticOf(id, key, shift, alpha) {
       const casioOld = id === 'sp' || id === 'c2d';
@@ -5670,20 +6342,41 @@
         const letter = alphaLetterOf(id, key);
         if (letter) return 'var_' + letter;
       }
+      // fx-92B Collège 2D+ (d'après la photo nette du clavier)
+      if (id === 'c2d') {
+        if (alpha && key === 'comma') return 'ranint';
+        if (key === 'rcl') return shift ? 'stopending' : 'rclpending';
+        if (key === 'calc' && !shift) return 'app_calc';
+        if (key === 'eq') return shift ? 'ns_: (instructions multiples)' : 'cmp_=';
+        if (shift) {
+          const c2dShift = { pct: 'abs', sq: 'sqrt', cube: 'cbrt', pow: 'nthroot', log: 'tenpow', ln: 'epow', lparen: 'inv', rparen: 'fact',
+            sci: 'pi', '3': 'sep', '0': 'arrond', comma: 'ran', '1': 'app_stat', '2': 'menu_verif', '9': 'menu_clr', add: 'pol', sub: 'rec',
+            rep: 'menu_drg', dms: 'dmsdec', sd: 'mixed', suppr: 'ins' };
+          if (c2dShift[key]) return c2dShift[key];
+          if (['calc', 'y', 'x', 'neg', 'euclid', 'frac', 'mul', 'div'].includes(key)) return null;
+        }
+      }
       // Mémoires : stocker / rappeler une variable
       // HP 300s+ (d'après la photo du clavier)
       if (id === 'hp') {
         if (key === 'inv') return shift ? 'fact' : 'inv';
         if (key === 'rcl') return shift ? 'stopending' : 'rclpending';
-        if (key === 'eng' || key === 'calc' || key === 'logb' && !shift) return 'ns_' + ({ eng: 'ENG', calc: 'CALC', logb: 'log de base quelconque' })[key];
-        if (key === 'hyp') return shift ? 'abs' : 'ns_hyp';
+        if (key === 'eng') return shift ? 'engback' : 'eng';
+        if (key === 'calc') return shift ? 'ns_SOLVE' : 'app_calc';
+        if (key === 'logb' && !shift) return 'logab';
+        if (key === 'hyp') return shift ? 'abs' : 'hyp';
+        if ((key === 'sin' || key === 'cos' || key === 'tan') && appState.calcs.hp && appState.calcs.hp.hypPending) return (shift ? 'a' : '') + key + 'h';
         if (shift) {
-          if (HP_NOT_SIMULATED[key]) return 'ns_' + HP_NOT_SIMULATED[key];
           const hpShift = { euclid: 'decomp', lparen: 'pct', rparen: 'sep', sci: 'pi', simp: 'negsign', logb: 'ranint', log: 'tenpow', ln: 'epow',
-            '4': 'pgcd', '5': 'ppcm', '6': 'ent', '0': 'arrond', comma: 'ran' };
+            '4': 'pgcd', '5': 'ppcm', '6': 'partent', '3': 'ent', '0': 'arrond', comma: 'ran',
+            '8': 'menu_conv', '9': 'menu_clr', '1': 'app_stat', '2': 'menu_verif', mul: 'npr', div: 'ncr', add: 'pol', sub: 'rec', rep: 'menu_drg' };
           if (hpShift[key]) return hpShift[key];
         }
       }
+      if (id === 'ti' && key === 'stats') return 'app_stat';
+      if (id === 'ti' && key === 'op') return shift ? 'opdef' : 'opcall';
+      if (id === 'sp' && key === 'calc' && !shift) return 'app_calc';
+      if (id === 'sp' && key === 'eq') return 'cmp_=';
       // Spéciale Collège : le séparateur « ; » est en SECONDE 3
       if (key === '3' && shift && id === 'sp') return 'sep';
       if (key === 'rep' && shift && id === 'cw') return 'simp';
@@ -5708,7 +6401,7 @@
       if (key === 'comma' && id === 'nw') return 'sep';
       if (key === 'euclid') {
         if (!shift) return 'euclid';
-        if (casioOld) return 'decomp';
+        if (id === 'sp') return 'decomp';
         return 'euclid';
       }
       if (!shift) return null;
@@ -5718,14 +6411,14 @@
       if (key === 'neg') return id === 'ti' ? 'ans' : null;
       if (key === 'simp') return id === 'ti' ? 'decomp' : null;
       if (key === 'frac') return id === 'ti' ? 'toggle' : (id === 'sp' ? 'abs' : null);
-      if (key === 'mul' && casioOld) return 'ent';
+      if (key === 'mul' && id === 'sp') return 'ent';
       if (key === 'lparen' && casioOld) return 'inv';
       if (key === 'rparen') return casioOld ? 'fact' : null;
       if (key === 'sci' && casioOld) return 'pi';
       if (key === '7' && id === 'cw') return 'pi';
       if (key === 'comma' && id === 'ti') return 'sep';
-      if (key === 'calc') return 'pgcd';
-      if (key === 'y') return 'ppcm';
+      if (key === 'calc' && id !== 'c2d') return 'pgcd';
+      if (key === 'y' && id !== 'c2d') return 'ppcm';
       if (key === 'pct' && id === 'c2d') return 'abs';
       if (key === 'exp' && id === 'cw') return 'ln';
       return null;
@@ -5737,8 +6430,9 @@
        - les touches qui transforment le résultat (◄►, Simp, Décomp…) ne touchent à rien */
     function inputKindOf(key, sem, shift) {
       if (sem) {
-        if (['decomp', 'toggle', 'simp', 'varinsert', 'varask', 'effvar', 'varrecall', 'reinit', 'stopending', 'rclpending'].includes(sem) || sem.startsWith('storeto_') || sem.startsWith('ns_')) return 'passive';
-        if (sem === 'euclid' || sem === 'fact' || sem === 'inv' || sem === 'pct' || sem === 'stoarrow') return 'continue';
+        if (['decomp', 'toggle', 'simp', 'varinsert', 'varask', 'effvar', 'varrecall', 'reinit', 'stopending', 'rclpending', 'eng', 'engback', 'dmsdec', 'mixed', 'ins', 'hyp', 'opdef'].includes(sem)
+          || sem.startsWith('storeto_') || sem.startsWith('ns_') || sem.startsWith('app_') || sem.startsWith('menu_')) return 'passive';
+        if (['euclid', 'fact', 'inv', 'pct', 'stoarrow', 'npr', 'ncr', 'opcall'].includes(sem) || sem.startsWith('cmp_')) return 'continue';
         return 'insert';
       }
       if (['enter', 'exe', 'ok', 'toggle', 'sd', 'format', 'simp', 'dms', 'mplus', 'sto', 'rcl', 'var', 'op', 'stats', 'eq', 'imag'].includes(key)) return 'passive';
@@ -5795,6 +6489,14 @@
       }
       if (name.startsWith('ns_')) {
         showToast(`« ${name.slice(3)} » : non simulé`);
+        return;
+      }
+      if (name.startsWith('app_')) { openMiniApp(state, name.slice(4)); return; }
+      if (name.startsWith('menu_')) { openModelMenu(state, name.slice(5)); return; }
+      if (name.startsWith('cmp_')) { insertTextOrToken(state, { type: 'cmp', val: name.slice(4) }); return; }
+      if (/^a?(sin|cos|tan)h$/.test(name)) {
+        state.hypPending = false;
+        insertTextOrToken(state, { type: 'func', name });
         return;
       }
       if (name === 'varcycle' || name.startsWith('varset_')) {
@@ -5857,6 +6559,26 @@
           break;
         case 'sep': insertTextOrToken(state, { type: 'sep', val: MODEL_SPECS[state.id].argSep }); break;
         case 'toggle': toggleResultFormat(state); break;
+        case 'npr': insertTextOrToken(state, { type: 'op', val: 'P' }); break;
+        case 'ncr': insertTextOrToken(state, { type: 'op', val: 'C' }); break;
+        case 'pol': insertTextOrToken(state, { type: 'func', name: 'Pol' }); break;
+        case 'rec': insertTextOrToken(state, { type: 'func', name: 'Rec' }); break;
+        case 'partent': insertTextOrToken(state, { type: 'func', name: 'PartEnt' }); break;
+        case 'logab': insertTextOrToken(state, { type: 'func', name: 'LogAB' }); break;
+        case 'hyp': state.hypPending = !state.hypPending; break;
+        case 'eng': applyEng(state, 1); break;
+        case 'engback': applyEng(state, -1); break;
+        case 'dmsdec': applyResultFormat(state, 'decimal'); break;
+        case 'mixed':
+          if (state.lastResult && state.lastResult.type === 'mixed') applyResultFormat(state, 'standard');
+          else applyResultFormat(state, 'mixed');
+          break;
+        case 'ins': showToast('INS : la saisie se fait toujours en insertion dans ce simulateur'); break;
+        case 'opdef': openMiniApp(state, 'opdef'); break;
+        case 'opcall':
+          if (!state.opDef) showToast('op non défini : 2nde op pour le définir');
+          else insertTextOrToken(state, { type: 'opcall' });
+          break;
       }
     }
 
@@ -5905,8 +6627,11 @@
     const down = (n) => Array(n).fill('down');
     const MENU_PATHS = {
       ti: { pgcd: ['maths', '1'], ppcm: ['maths', '2'], abs: ['maths', '3'], ent: ['maths', 'right', '4'] },
-      cw: { pgcd: ['catalog', 'ok', 'ok'], ppcm: ['catalog', 'ok', 'down', 'ok'], abs: ['catalog', 'ok', ...down(2), 'ok'], ent: ['catalog', 'ok', ...down(3), 'ok'] },
-      nw: { abs: ['toolbox', 'ok'], pgcd: ['toolbox', ...down(9), 'ok', 'ok'], ppcm: ['toolbox', ...down(9), 'ok', 'down', 'ok'], ent: ['toolbox', ...down(11), 'ok', 'ok'] }
+      cw: { app_stat: ['accueil', 'down', 'ok'], app_eqn: ['accueil', ...down(4), 'ok'], app_prop: ['accueil', ...down(5), 'ok'], pgcd: ['catalog', 'ok', 'ok'], ppcm: ['catalog', 'ok', 'down', 'ok'], abs: ['catalog', 'ok', ...down(2), 'ok'], ent: ['catalog', 'ok', ...down(3), 'ok'] },
+      sp: { app_stat: ['menu', '2'], app_eqn: ['menu', '5'], app_quot: ['menu', '7'], menu_verif: ['menu', '6'] },
+      c2d: { menu_verif: ['seconde', '2'] },
+      hp: { app_eqn: ['mode', '3'], app_prop: ['mode', '6'] },
+      nw: { app_stat: ['home', 'down', 'ok'], app_eqn: ['home', 'down', 'right', 'right', 'ok'], abs: ['toolbox', 'ok'], pgcd: ['toolbox', ...down(9), 'ok', 'ok'], ppcm: ['toolbox', ...down(9), 'ok', 'down', 'ok'], ent: ['toolbox', ...down(11), 'ok', 'ok'] }
     };
 
     /* ---- Noms de variables : chaque modèle a les siens (A…F sur Casio, x y z t a b c sur TI, minuscules sur NumWorks) ---- */
@@ -5981,7 +6706,7 @@
     const MODEL_KEY_LABELS = {
       ti: { '2nde': '2nde', rep: 'rép', comma: ',' },
       sp: { seconde: 'SECONDE', comma: ',' },
-      c2d: { seconde: 'SECONDE', rep: 'Ans', comma: '.', suppr: 'EFF', euclid: '÷R' },
+      c2d: { seconde: 'SHIFT', rep: 'Ans', comma: '.', suppr: 'DEL', euclid: '÷R', x: 'X', y: 'Y', mode: 'MODE' },
       cw: { seconde: 'SECONDE', comma: ',' },
       hp: { seconde: 'SHIFT', rep: 'Ans', comma: '.', exe: '=', suppr: 'DEL', euclid: '÷R' },
       nw: { seconde: 'shift', rep: 'Ans', dot: '.', on: '⏻' }
@@ -6068,12 +6793,24 @@
     const MODIFIER_KEYS = ['2nde', 'seconde', 'alpha'];
 
     // Touches qui ouvrent un menu ou un écran propre au modèle
-    const MENU_KEYS = ['mode', 'config', 'menu', 'maths', 'optn', 'outils', 'toolbox', 'catalog', 'home', 'accueil', 'format', 'calc'];
-    const isLocalScreen = (st) => !!st.activeMenu || st.appMode === 'NW_HOME';
+    const MENU_KEYS = ['mode', 'config', 'menu', 'maths', 'optn', 'outils', 'toolbox', 'catalog', 'home', 'accueil', 'format'];
+    const isLocalScreen = (st) => !!st.activeMenu || st.appMode === 'NW_HOME' || st.appMode === 'NOTICE';
 
     function pressKey(sourceId, key, isMirrored = false) {
       const src = appState.calcs[sourceId];
       if (src) src.stepQueue = null;
+      if (!isMirrored && appState.syncEnabled && src && src.appMode === 'APP') {
+        const kind = src.app && src.app.kind;
+        applySingleKeyAction(sourceId, key);
+        if (!MODIFIER_KEYS.includes(key)) {
+          [...appState.selectedModels].filter(t => t !== sourceId).forEach(t => {
+            const tg = appState.calcs[t];
+            tg.stepQueue = null;
+            if (tg.appMode === 'APP' && tg.app && tg.app.kind === kind) applySingleKeyAction(t, mapKeyForModel(t, sourceId, key));
+          });
+        }
+        return;
+      }
       if (!isMirrored && appState.syncEnabled) {
         // En synchro, on recopie l'EFFET de la touche (√, ├, Décomp, variable…) et non la touche brute :
         // les fonctions secondes, les lettres et les menus ne sont pas les mêmes d'un modèle à l'autre.
@@ -6090,7 +6827,7 @@
         applySingleKeyAction(sourceId, key);
 
         // Menus et écrans d'accueil : la navigation reste locale, seul le choix final est recopié
-        if (wasLocal || isLocalScreen(src) || (plain && MENU_KEYS.includes(key) && !(key === 'calc' && srcShift)) || LOCAL_SEMS.includes(sem) || (sem && sem.startsWith('ns_'))) {
+        if (wasLocal || isLocalScreen(src) || (plain && MENU_KEYS.includes(key)) || LOCAL_SEMS.includes(sem) || (sem && (sem.startsWith('ns_') || sem.startsWith('menu_')))) {
           const act = appState.lastMenuAction;
           if (act) {
             targets.forEach(targetId => {
@@ -6241,6 +6978,8 @@
           if (chosen.id === 'Calculs') { state.appMode = 'Calculs'; appState.lastMenuAction = 'mode_calculs'; }
           else if (chosen.id === 'FUNC_DEF') { state.appMode = 'FUNC_DEF'; state.funcField = 0; state.funcBuf = null; appState.lastMenuAction = 'mode_func'; }
           else if (chosen.id === 'SETTINGS') { state.appMode = 'Calculs'; openModelMenu(state, 'nw_settings'); }
+          else if (chosen.id === 'STATS') { openMiniApp(state, 'stat'); appState.lastMenuAction = 'app:stat'; }
+          else if (chosen.id === 'EQUA') { state.appMode = 'Calculs'; openMiniApp(state, 'eqn'); }
           else { state.appMode = 'NOTICE'; state.noticeText = `${chosen.title} : application non simulée`; }
         } else if (key === 'retour' || key === 'ac' || key === 'home') {
           state.appMode = 'Calculs';
@@ -6386,8 +7125,17 @@
       state.shift = false;
       state.alpha = false;
 
+      // 6 bis. Modes à saisie guidée (STAT, Équation, CALC, PROP…)
+      if (state.appMode === 'APP' && state.app) {
+        if (handleMiniAppKey(state, key, wasShift)) {
+          renderCalculator(id);
+          return;
+        }
+      }
+
       // 6. Touches de contrôle et navigation
       if (key === 'annul' || key === 'ac' || key === 'on') {
+        state.hypPending = false;
         state.justEvaluated = false;
         state.tokens = [];
         state.cursorPos = 0;
@@ -6436,6 +7184,7 @@
           : id === 'sp' ? (wasShift ? 'sp_config' : 'sp_menu')
           : id === 'cw' ? 'cw_config'
           : id === 'hp' ? (wasShift ? 'hp_setup' : 'hp_mode')
+          : id === 'c2d' ? (wasShift ? 'c2d_setup' : 'c2d_mode')
           : null;
         if (menuId) openModelMenu(state, menuId);
         else openModeOrConfigMenu(state);   // fx-92 Collège 2D+ : notice non retrouvée
@@ -6458,11 +7207,6 @@
       }
       if (key === 'format' && id === 'cw') {
         openModelMenu(state, 'cw_format');
-        renderCalculator(id);
-        return;
-      }
-      if (key === 'calc' && !wasShift) {
-        showToast('CALC : fonction non simulée');
         renderCalculator(id);
         return;
       }
@@ -6535,7 +7279,7 @@
       if (key === 'add') { insertTextOrToken(state, { type: 'op', val: '+' }); }
       else if (key === 'sub') { insertTextOrToken(state, { type: 'op', val: '−' }); }
       else if (key === 'mul') {
-        if (wasShift && (id === 'sp' || id === 'c2d')) insertTextOrToken(state, { type: 'func', name: 'Ent' });
+        if (wasShift && id === 'sp') insertTextOrToken(state, { type: 'func', name: 'Ent' });
         else insertTextOrToken(state, { type: 'op', val: '×' });
       }
       else if (key === 'div') {
@@ -6543,7 +7287,7 @@
         else insertTextOrToken(state, { type: 'op', val: '÷' });
       }
       else if (key === 'euclid') {
-        if (wasShift && (id === 'sp' || id === 'c2d')) runPrimeDecomposition(state);
+        if (wasShift && id === 'sp') runPrimeDecomposition(state);
         else insertTextOrToken(state, { type: 'euclid' });
       }
       else if (key === 'neg') {
@@ -6614,11 +7358,11 @@
         }
       }
       else if (key === 'calc') {
-        if (wasShift) insertTextOrToken(state, { type: 'func', name: 'PGCD' });
-        else openToolsOrMathMenu(state);
+        if (wasShift && id !== 'c2d') insertTextOrToken(state, { type: 'func', name: 'PGCD' });
+        else if (!wasShift) openToolsOrMathMenu(state);
       }
       else if (key === 'y') {
-        if (wasShift) insertTextOrToken(state, { type: 'func', name: 'PPCM' });
+        if (wasShift && id !== 'c2d') insertTextOrToken(state, { type: 'func', name: 'PPCM' });
         else insertTextOrToken(state, { type: 'var', val: 'y' });
       }
       else if (key === 'x') { insertTextOrToken(state, { type: 'var', val: 'x' }); }
@@ -6650,8 +7394,11 @@
       else if (key === 'enter' || key === 'exe' || key === 'ok') {
         evaluateCurrentExpression(state);
       }
-      else if (['stats', 'op', 'eq', 'imag'].includes(key)) {
-        showToast(`Touche « ${KEY_LABELS[key] || key} » non simulée dans cette version`);
+      else if (key === 'eq') {
+        insertTextOrToken(state, { type: 'cmp', val: '=' });
+      }
+      else if (key === 'imag') {
+        showToast('Nombres complexes (i) : non simulés dans cette version');
       }
 
       renderCalculator(id);
@@ -6716,7 +7463,7 @@
         decomp: {
           ti: ['3', '6', '0', 'enter', '2nde', 'simp'],
           sp: ['3', '6', '0', 'exe', 'seconde', 'euclid'],
-          c2d: ['3', '6', '0', 'exe', 'seconde', 'euclid'],
+          c2d: null,
           // ClassWiz : FORMAT → Facteur premier ; HP : fonction absente ; NumWorks : résultats complémentaires
           cw: ['3', '6', '0', 'exe', 'format', 'down', 'down', 'down', 'down', 'ok'],
           hp: ['3', '6', '0', 'exe', 'seconde', 'euclid'],
@@ -6725,7 +7472,7 @@
         pgcd: {
           ti: ['maths', '1', '8', '4', '2nde', 'comma', '1', '2', '6', 'rparen', 'enter'],
           sp: ['seconde', 'calc', '8', '4', 'seconde', '3', '1', '2', '6', 'rparen', 'exe'],
-          c2d: ['seconde', 'calc', '8', '4', 'semi', '1', '2', '6', 'rparen', 'exe'],
+          c2d: null,
           cw: ['catalog', 'ok', 'ok', '8', '4', 'semi', '1', '2', '6', 'rparen', 'exe'],
           hp: ['seconde', '4', '8', '4', 'seconde', 'rparen', '1', '2', '6', 'rparen', 'exe'],
           nw: ['toolbox', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'ok', 'ok', '8', '4', 'comma', '1', '2', '6', 'rparen', 'exe']
@@ -6733,7 +7480,7 @@
         ppcm: {
           ti: ['maths', '2', '1', '2', '2nde', 'comma', '1', '8', 'rparen', 'enter'],
           sp: ['seconde', 'y', '1', '2', 'seconde', '3', '1', '8', 'rparen', 'exe'],
-          c2d: ['seconde', 'y', '1', '2', 'semi', '1', '8', 'rparen', 'exe'],
+          c2d: null,
           cw: ['catalog', 'ok', 'down', 'ok', '1', '2', 'semi', '1', '8', 'rparen', 'exe'],
           hp: ['seconde', '5', '1', '2', 'seconde', 'rparen', '1', '8', 'rparen', 'exe'],
           nw: ['toolbox', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'down', 'ok', 'down', 'ok', '1', '2', 'comma', '1', '8', 'rparen', 'exe']
@@ -6793,6 +7540,12 @@
       const plan = seqs[presetName];
       if (!plan) return;
       DEFAULT_ORDER.forEach(id => {
+        if (plan[id] === null) {
+          appState.calcs[id].appMode = 'NOTICE';
+          appState.calcs[id].noticeText = 'Fonction absente du clavier de ce modèle';
+          renderCalculator(id);
+          return;
+        }
         (plan[id] || []).forEach(k => applySingleKeyAction(id, k));
       });
     }
@@ -7663,6 +8416,8 @@
       initDragAndDrop();
       applyVisibilityAndScale();
       requestAnimationFrame(() => updateResponsiveScale());
+      loadSequenceFromHash();
+      window.addEventListener('hashchange', loadSequenceFromHash);
     }
 
     if (document.readyState === 'loading') {
