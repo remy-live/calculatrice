@@ -2467,6 +2467,56 @@
     .seq-qr-box { background: #fff; border-radius: 10px; padding: 6px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
     .seq-qr-box svg { width: 100%; height: 100%; }
     .seq-qr-link { font-size: 9px; color: #64748b; word-break: break-all; max-height: 4.5em; overflow: hidden; margin-top: 2px; }
+
+    /* Fiche élève */
+    .sheet-options { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 11px; color: #cbd5e1; margin-bottom: 8px; }
+    .sheet-options input[type=text] { margin-left: 4px; width: min(320px, 60vw); background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f1f5f9; padding: 3px 6px; font-size: 12px; }
+    .sheet-preview { background: #e2e8f0; border-radius: 10px; padding: 10px; max-height: 66vh; overflow: auto; }
+    #studentSheet { background: #fff; color: #0f172a; padding: 18px 20px; border-radius: 4px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .sheet-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
+    .sheet-title { font-size: 20px; font-weight: 800; }
+    .sheet-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+    .sheet-qr { width: 92px; text-align: center; font-size: 8.5px; color: #475569; flex-shrink: 0; }
+    .sheet-qr svg { width: 92px; height: 92px; display: block; }
+    .sheet-cards { display: grid; grid-template-columns: 1fr; gap: 0; }
+    .sheet-card { border-bottom: 1.5px dashed #94a3b8; padding: 9px 0 10px; break-inside: avoid; }
+    .sheet-model { font-weight: 800; font-size: 13px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .sheet-count { font-weight: 600; font-size: 10px; color: #64748b; }
+    .sheet-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .sheet-key { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 26px; padding: 0 7px; border-radius: 7px; font-weight: 800; font-size: 12.5px;
+      background: #e2e8f0; color: #0f172a; border: 1px solid rgba(15,23,42,.35); box-shadow: 0 2px 0 rgba(15,23,42,.35); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet-key.is-virtual { background: #fff !important; color: #475569 !important; border-style: dashed; box-shadow: none; font-style: italic; }
+    .sheet-arrow { color: #94a3b8; font-weight: 800; font-size: 13px; }
+    .sheet-result { margin-top: 6px; font-size: 11.5px; color: #334155; display: flex; align-items: center; gap: 6px; }
+    .sheet-result-val { font-size: 15px; color: #0f172a; font-weight: 700; }
+    @media print {
+      body.printing-sheet { background: #fff !important; }
+      body.printing-sheet > *:not(#sheetBackdrop) { display: none !important; }
+      body.printing-sheet #sheetBackdrop { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
+      body.printing-sheet #sheetBackdrop .lcd-zoom-modal { width: auto !important; max-width: none !important; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+      body.printing-sheet #sheetBackdrop .lcd-zoom-modal > :not(.sheet-preview) { display: none !important; }
+      body.printing-sheet .sheet-preview { background: none !important; padding: 0 !important; max-height: none !important; overflow: visible !important; }
+      body.printing-sheet #studentSheet { padding: 0 !important; }
+      @page { margin: 12mm; }
+    }
+    /* Mode vidéoprojecteur */
+    .proj-backdrop { position: fixed; inset: 0; z-index: 90; background: radial-gradient(ellipse at center, #1e293b 0%, #020617 80%); display: none; flex-direction: column; }
+    .proj-backdrop.open { display: flex; }
+    body.projector-on { overflow: hidden; }
+    .proj-stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .proj-stage > .calc-scaler { flex-shrink: 0; }
+    .proj-controls { background: rgba(15,23,42,.92); border-top: 1px solid #334155; padding: 6px 12px 10px; }
+    .proj-progress { height: 4px; background: #334155; border-radius: 2px; overflow: hidden; margin-bottom: 7px; }
+    .proj-progress > div { height: 100%; background: #38bdf8; transition: width .25s; }
+    .proj-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; color: #e2e8f0; font-size: 13px; }
+    .proj-row button { min-width: 40px; height: 36px; border-radius: 10px; background: #334155; color: #f8fafc; font-weight: 800; font-size: 15px; padding: 0 10px; }
+    .proj-row button:hover { background: #475569; }
+    .proj-row .proj-play { background: #0284c7; min-width: 56px; }
+    .proj-row select { height: 32px; border-radius: 8px; background: #0f172a; color: #f1f5f9; border: 1px solid #475569; font-size: 12.5px; padding: 0 6px; }
+    .proj-info b { color: #fbbf24; font-size: 15px; }
+    .proj-speed { font-size: 12px; color: #94a3b8; display: inline-flex; align-items: center; gap: 4px; }
+    @keyframes keyPress { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(3px) scale(.9); filter: brightness(.8); box-shadow: 0 0 0 4px rgba(56,189,248,.85); } 100% { transform: translateY(0) scale(1); } }
+    .key-press-anim { animation: keyPress .4s ease-out; }
 </style>
   <!-- Utilitaires Tailwind intégrés (générés à partir des classes utilisées) : aucun CDN requis, fonctionne hors ligne -->
   <style id="tw-inline">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-6{height:1.5rem}.h-full{height:100%}.w-1\.5{width:.375rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1640px\]{max-width:1640px}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-slate-200\/60{border-color:rgba(226,232,240,.6)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgba(14,165,233,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pr-1{padding-right:.25rem}.text-center{text-align:center}.text-right{text-align:right}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9\.5px\]{font-size:9.5px}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-amber-500\/30:hover{background-color:rgba(245,158,11,.3)}.hover\:bg-black\/10:hover{background-color:rgba(0,0,0,.1)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.hover\:text-sky-500:hover{--tw-text-opacity:1;color:rgb(14 165 233/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:text-\[13px\]{font-size:13px}}@media (min-width:1024px){.lg\:inline-flex{display:inline-flex}}</style>
@@ -2481,6 +2531,43 @@
   <div id="laserHalo" class="laser-halo"></div>
 
   <!-- MODALE STUDIO D'EXPORT (SCREENSHOT PNG HD & VECTORIEL SVG) -->
+  <div id="sheetBackdrop" class="lcd-zoom-backdrop" onclick="closeStudentSheet()">
+    <div class="lcd-zoom-modal" style="width:min(860px,97vw);" onclick="event.stopPropagation()">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-extrabold tracking-wide text-amber-300 uppercase">Fiche élève</span>
+        <div class="flex gap-2">
+          <button onclick="printStudentSheet()" class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900">🖨 Imprimer</button>
+          <button onclick="closeStudentSheet()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200">Fermer</button>
+        </div>
+      </div>
+      <div class="sheet-options">
+        <label>Titre <input id="sheetTitleInput" type="text" value="" placeholder="Calcul à la calculatrice" oninput="buildStudentSheet()" /></label>
+        <label><input id="sheetShowResult" type="checkbox" checked onchange="buildStudentSheet()" /> résultat attendu</label>
+        <label><input id="sheetShowQr" type="checkbox" checked onchange="buildStudentSheet()" /> QR code</label>
+      </div>
+      <div class="sheet-preview"><div id="studentSheet"></div></div>
+    </div>
+  </div>
+
+  <div id="projBackdrop" class="proj-backdrop">
+    <div id="projStage" class="proj-stage"></div>
+    <div class="proj-controls">
+      <div class="proj-progress"><div id="projBar"></div></div>
+      <div class="proj-row">
+        <select id="projModel" onchange="projectorMount(this.value)" title="Calculatrice projetée"></select>
+        <button onclick="projectorRestart()" title="Revenir au début (Début)">⏮</button>
+        <button onclick="projectorBack()" title="Touche précédente (←)">◀</button>
+        <button id="projPlay" class="proj-play" onclick="projectorPlay()" title="Lecture / pause (Espace)">▶</button>
+        <button onclick="projectorStep()" title="Touche suivante (→)">▶|</button>
+        <span class="proj-info"><span id="projProgress"></span> · suivante : <b id="projNext"></b></span>
+        <label class="proj-speed">Pause <select onchange="projector.delay = +this.value">
+          <option value="600">0,6 s</option><option value="1200" selected>1,2 s</option><option value="2000">2 s</option><option value="3000">3 s</option><option value="5000">5 s</option>
+        </select></label>
+        <button onclick="closeProjector()" title="Quitter (Échap)">✕</button>
+      </div>
+    </div>
+  </div>
+
   <div id="seqTableBackdrop" class="lcd-zoom-backdrop" onclick="closeSequenceTable()">
     <div class="lcd-zoom-modal" style="width:min(760px,96vw);" onclick="event.stopPropagation()">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -2499,6 +2586,7 @@
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+        <button onclick="openStudentSheet()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-extrabold shadow-sm transition sm:col-span-3"><span>🖨 Fiche élève à imprimer</span></button>
         <button onclick="copySequenceTable()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-sm transition"><span>📋 Copier le tableau</span></button>
         <button onclick="copySequenceLink()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition"><span>🔗 Copier le lien</span></button>
         <button onclick="downloadSequenceQr()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold border border-slate-600 transition"><span>⬇ QR code (.svg)</span></button>
@@ -2756,6 +2844,14 @@
               <span>Tableau des séquences &amp; QR code</span>
               <span class="text-[10px] text-slate-400">▦</span>
             </button>
+            <button class="popover-item" onclick="openStudentSheet(); closeAllPopovers();">
+              <span>Fiche élève à imprimer</span>
+              <span class="text-[10px] text-slate-400">🖨</span>
+            </button>
+            <button class="popover-item" onclick="openProjector(); closeAllPopovers();">
+              <span>Mode vidéoprojecteur</span>
+              <span class="text-[10px] text-slate-400">📽</span>
+            </button>
             <button class="popover-item" onclick="copyAllSequences(); closeAllPopovers();">
               <span>Copier toutes les séquences</span>
               <span class="text-[10px] text-slate-400">📋</span>
@@ -2846,6 +2942,7 @@
             <button onclick="copySingleSequence('ti')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
             <button onclick="replaySequence('ti')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
             <button onclick="stepSequence('ti')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
+            <button onclick="openProjector('ti')" class="slot-icon-btn" title="Mode vidéoprojecteur : en grand, séquence jouée toute seule">📽</button>
           </div>
         </div>
 
@@ -3030,6 +3127,7 @@
             <button onclick="copySingleSequence('sp')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
             <button onclick="replaySequence('sp')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
             <button onclick="stepSequence('sp')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
+            <button onclick="openProjector('sp')" class="slot-icon-btn" title="Mode vidéoprojecteur : en grand, séquence jouée toute seule">📽</button>
           </div>
         </div>
 
@@ -3240,6 +3338,7 @@
             <button onclick="copySingleSequence('c2d')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
             <button onclick="replaySequence('c2d')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
             <button onclick="stepSequence('c2d')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
+            <button onclick="openProjector('c2d')" class="slot-icon-btn" title="Mode vidéoprojecteur : en grand, séquence jouée toute seule">📽</button>
           </div>
         </div>
 
@@ -3445,6 +3544,7 @@
             <button onclick="copySingleSequence('cw')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
             <button onclick="replaySequence('cw')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
             <button onclick="stepSequence('cw')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
+            <button onclick="openProjector('cw')" class="slot-icon-btn" title="Mode vidéoprojecteur : en grand, séquence jouée toute seule">📽</button>
           </div>
         </div>
 
@@ -3651,6 +3751,7 @@
             <button onclick="copySingleSequence('hp')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
             <button onclick="replaySequence('hp')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
             <button onclick="stepSequence('hp')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
+            <button onclick="openProjector('hp')" class="slot-icon-btn" title="Mode vidéoprojecteur : en grand, séquence jouée toute seule">📽</button>
           </div>
         </div>
 
@@ -3786,6 +3887,7 @@
             <button onclick="copySingleSequence('nw')" class="slot-icon-btn" title="Copier la séquence de touches">📋</button>
             <button onclick="replaySequence('nw')" class="slot-icon-btn" title="Rejouer toute la séquence">▶</button>
             <button onclick="stepSequence('nw')" class="slot-icon-btn" title="Pas à pas : une touche à chaque clic">⏭</button>
+            <button onclick="openProjector('nw')" class="slot-icon-btn" title="Mode vidéoprojecteur : en grand, séquence jouée toute seule">📽</button>
           </div>
         </div>
 
@@ -4019,7 +4121,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       nw: {
         verified: true, decimalSep: '.', argSep: ',',
         vars: ['a', 'b', 'c', 'x', 'y'],
-        errors: { syntax: 'Attention à la syntaxe', div0: 'undef', domain: 'unreal', overflow: 'undef', arg: 'undef' },
+        errors: { syntax: 'Attention à la syntaxe', div0: 'undef', domain: 'nonreal', overflow: 'undef', arg: 'undef' },
         funcLabels: {
           PGCD: 'gcd', PPCM: 'lcm', Abs: 'abs', Ent: 'floor', Arrond: 'round', Reste: 'rem', Quo: 'quo', Factor: 'factor',
           Plafond: 'ceil', FracPart: 'frac', Racine: 'root', LogBase: 'log', arcsin: 'asin', arccos: 'acos', arctan: 'atan', RanInt: 'randint'
@@ -4770,6 +4872,203 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       a.download = 'sequence-calculatrices-qr.svg';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+
+    /* ============================================================================
+       FICHE ÉLÈVE IMPRIMABLE
+       ============================================================================ */
+    function keycapHtml(id, h) {
+      const btn = document.querySelector(`button[data-calc="${id}"][data-key="${CSS.escape(h.key)}"]`);
+      let style = '';
+      if (btn && !h.key.startsWith('__')) {
+        const cs = getComputedStyle(btn);
+        const bg = cs.backgroundImage && cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
+        const transparent = !bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg);
+        if (!transparent) style = `background:${bg};color:${cs.color};`;
+      }
+      const virtual = h.key.startsWith('__') ? ' is-virtual' : '';
+      return `<span class="sheet-key${virtual}" style="${style}">${escapeHtml(h.label)}</span>`;
+    }
+
+    function buildStudentSheet() {
+      const ids = appState.calcOrder.filter(id => appState.selectedModels.has(id) && appState.calcs[id].keyHistory.length);
+      const sheet = document.getElementById('studentSheet');
+      if (!ids.length) { showToast('Tapez d’abord une séquence sur une calculatrice'); return false; }
+      const title = document.getElementById('sheetTitleInput').value.trim() || 'Calcul à la calculatrice';
+      const showResult = document.getElementById('sheetShowResult').checked;
+      const withQr = document.getElementById('sheetShowQr').checked;
+      let qrSvg = '';
+      if (withQr) {
+        try {
+          const qr = qrcode(0, 'L');
+          qr.addData(sequenceShareUrl(), 'Byte');
+          qr.make();
+          qrSvg = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+        } catch (e) { qrSvg = ''; }
+      }
+      const cards = ids.map(id => {
+        const st = appState.calcs[id];
+        const keys = st.keyHistory.map(h => keycapHtml(id, h)).join('<span class="sheet-arrow">›</span>');
+        const res = showResult ? `<div class="sheet-result"><span>Résultat affiché :</span> <span class="sheet-result-val">${renderResultHtml(st.lastResult, id)}</span></div>` : '';
+        return `<div class="sheet-card"><div class="sheet-model">${escapeHtml(MODEL_NAMES[id])}<span class="sheet-count">${st.keyHistory.length} touches</span></div><div class="sheet-keys">${keys}</div>${res}</div>`;
+      }).join('');
+      sheet.innerHTML = `
+        <div class="sheet-head">
+          <div><div class="sheet-title">${escapeHtml(title)}</div><div class="sheet-sub">Repère ta calculatrice et appuie sur les touches dans l’ordre.</div></div>
+          ${qrSvg ? `<div class="sheet-qr">${qrSvg}<div>Scanne pour voir la séquence</div></div>` : ''}
+        </div>
+        <div class="sheet-cards">${cards}</div>`;
+      return true;
+    }
+
+    function openStudentSheet() {
+      closeSequenceTable();
+      document.getElementById('sheetBackdrop').classList.add('open');
+      buildStudentSheet();
+    }
+    function closeStudentSheet() {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    }
+    function printStudentSheet() {
+      if (!buildStudentSheet()) return;
+      document.body.classList.add('printing-sheet');
+      const done = () => { document.body.classList.remove('printing-sheet'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      try { window.print(); } catch (e) { showToast('Impression bloquée ici : ouvrez la version GitHub Pages'); }
+      setTimeout(done, 1500);
+    }
+
+    /* ============================================================================
+       MODE VIDÉOPROJECTEUR : une calculatrice en grand, séquence jouée toute seule
+       ============================================================================ */
+    const projector = { id: null, keys: [], i: 0, timer: null, playing: false, delay: 1200, home: null };
+
+    function openProjector(id) {
+      const visible = appState.calcOrder.filter(x => appState.selectedModels.has(x));
+      id = id || visible.find(x => appState.calcs[x].keyHistory.length) || visible[0];
+      if (!id) return;
+      closeAllPopovers && closeAllPopovers();
+      document.getElementById('projBackdrop').classList.add('open');
+      document.body.classList.add('projector-on');
+      const sel = document.getElementById('projModel');
+      sel.innerHTML = visible.map(x => `<option value="${x}" ${x === id ? 'selected' : ''}>${escapeHtml(MODEL_NAMES[x])}</option>`).join('');
+      projectorMount(id);
+    }
+
+    function projectorMount(id) {
+      projectorUnmount();
+      const scaler = document.getElementById('scaler-' + id);
+      if (!scaler) return;
+      projector.id = id;
+      projector.home = { parent: scaler.parentNode, next: scaler.nextSibling, transform: scaler.style.transform, origin: scaler.style.transformOrigin, left: scaler.style.left, top: scaler.style.top };
+      document.getElementById('projStage').appendChild(scaler);
+      projector.keys = appState.calcs[id].keyHistory.map(h => h.key);
+      projector.labels = appState.calcs[id].keyHistory.map(h => h.label);
+      projector.i = projector.keys.length;   // la calculatrice montre la séquence terminée
+      projectorFit();
+      projectorUpdateBar();
+    }
+
+    function projectorUnmount() {
+      projectorPause();
+      if (!projector.id || !projector.home) return;
+      const scaler = document.getElementById('scaler-' + projector.id);
+      if (scaler) {
+        projector.home.parent.insertBefore(scaler, projector.home.next);
+        scaler.style.transform = projector.home.transform;
+        scaler.style.transformOrigin = projector.home.origin;
+        scaler.style.left = projector.home.left;
+        scaler.style.top = projector.home.top;
+      }
+      projector.id = null;
+      projector.home = null;
+    }
+
+    function projectorFit() {
+      const scaler = projector.id && document.getElementById('scaler-' + projector.id);
+      if (!scaler) return;
+      const stage = document.getElementById('projStage');
+      const w = NATIVE_WIDTHS[projector.id] || 300, h = 585;
+      const k = Math.max(0.5, Math.min((stage.clientWidth - 24) / w, (stage.clientHeight - 16) / h));
+      scaler.style.transformOrigin = 'top left';
+      scaler.style.transform = `scale(${k})`;
+      scaler.style.left = `${Math.max(0, (stage.clientWidth - w * k) / 2)}px`;
+      scaler.style.top = '8px';
+    }
+
+    function closeProjector() {
+      projectorUnmount();
+      document.getElementById('projBackdrop').classList.remove('open');
+      document.body.classList.remove('projector-on');
+      updateResponsiveScale();
+    }
+
+    function projectorUpdateBar() {
+      const n = projector.keys.length;
+      document.getElementById('projProgress').textContent = n ? `${projector.i} / ${n}` : 'aucune séquence';
+      const next = projector.i < n ? projector.labels[projector.i] : (n ? 'terminé' : '—');
+      document.getElementById('projNext').textContent = next;
+      document.getElementById('projPlay').textContent = projector.playing ? '⏸' : '▶';
+      document.getElementById('projBar').style.width = n ? `${(projector.i / n) * 100}%` : '0';
+    }
+
+    function projectorPressAnim(key) {
+      const btn = document.querySelector(`#projStage button[data-key="${CSS.escape(key)}"]`);
+      if (!btn) return;
+      btn.classList.remove('key-press-anim');
+      void btn.offsetWidth;
+      btn.classList.add('key-press-anim');
+      setTimeout(() => btn.classList.remove('key-press-anim'), 420);
+    }
+
+    function projectorRestart() {
+      projectorPause();
+      if (!projector.keys.length) return;
+      resetCalcForReplay(projector.id);
+      projector.i = 0;
+      projectorUpdateBar();
+    }
+
+    function projectorStep() {
+      if (!projector.keys.length) return;
+      if (projector.i >= projector.keys.length) { projectorRestart(); return; }
+      const key = projector.keys[projector.i];
+      applySingleKeyAction(projector.id, key);
+      projectorPressAnim(key);
+      projector.i++;
+      projectorUpdateBar();
+      if (projector.i >= projector.keys.length) projectorPause();
+    }
+
+    function projectorBack() {
+      if (!projector.keys.length || projector.i === 0) return;
+      projectorPause();
+      const target = projector.i - 1;
+      resetCalcForReplay(projector.id);
+      for (let j = 0; j < target; j++) applySingleKeyAction(projector.id, projector.keys[j]);
+      projector.i = target;
+      projectorUpdateBar();
+    }
+
+    function projectorPlay() {
+      if (!projector.keys.length) { showToast('Aucune séquence sur ce modèle : tapez-la d’abord'); return; }
+      if (projector.playing) { projectorPause(); return; }
+      if (projector.i >= projector.keys.length) projectorRestart();
+      projector.playing = true;
+      projectorUpdateBar();
+      const tick = () => {
+        if (!projector.playing) return;
+        projectorStep();
+        if (projector.playing) projector.timer = setTimeout(tick, projector.delay);
+      };
+      projector.timer = setTimeout(tick, projector.i === 0 ? 500 : projector.delay);
+    }
+
+    function projectorPause() {
+      projector.playing = false;
+      clearTimeout(projector.timer);
+      if (document.getElementById('projPlay')) projectorUpdateBar();
     }
 
     /* Ouverture avec #s=… : chaque modèle rejoue sa propre séquence */
@@ -5704,6 +6003,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return acc;
     }
 
+    /* Une forme k√n/d n'est proposée que pour des calculs algébriques (pas de log, e, π, variable, hasard…) */
+    function exactRadicalAllowed(tokens) {
+      const ok = ['sin', 'cos', 'tan', 'Abs', 'Ent', 'Arrond', 'PartEnt', 'Max', 'Min'];
+      for (const t of tokens || []) {
+        if (!t) continue;
+        if (t.type === 'var' || t.type === 'drg' || t.type === 'opcall' || t.type === 'dmsmark') return false;
+        if (t.type === 'const' && t.val !== '10') return false;
+        if (t.type === 'func' && !ok.includes(t.name)) return false;
+        for (const slot of ['num', 'den', 'body', 'index']) if (Array.isArray(t[slot]) && !exactRadicalAllowed(t[slot])) return false;
+      }
+      return true;
+    }
+
     function evaluateTokens(tokens, state) {
       if (!tokens || tokens.length === 0) return { type: 'number', value: 0, approx: 0 };
 
@@ -5875,6 +6187,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (piFrac && piFrac.num !== 0 && Math.abs(piFrac.num) <= 9999 &&
               Math.abs((piFrac.num / piFrac.den) * Math.PI - raw) < 1e-12 * scaleTol) {
             return { type: 'pi_multiple', num: piFrac.num, den: piFrac.den, approx: raw };
+          }
+        }
+
+        // Radical exact k√n / d (cos 45 → √2/2, sin 60 → √3/2, 2^0,5 → √2, √8/2 → √2) : comme les calculatrices en mode Math
+        if (traits.irrational && !traits.pi && Math.abs(raw) < 1e6 && exactRadicalAllowed(tokens)) {
+          const sq = raw * raw;
+          const fr = decimalToFraction(sq, 1000);
+          if (fr && fr.num > 0 && Math.abs(fr.num / fr.den - sq) < 1e-12 * Math.max(1, sq) && fr.num * fr.den <= 1e6) {
+            const rad = simplifyRadical(fr.num * fr.den);
+            if (rad && rad.inside > 1) {
+              const g = gcd(rad.out, fr.den);
+              return { type: 'radical', out: rad.out / g, inside: rad.inside, den: fr.den / g, neg: raw < 0, approx: raw };
+            }
           }
         }
 
@@ -6057,7 +6382,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       if (res.type === 'radical') {
         const coef = res.out === 1 ? '' : String(res.out);
-        return `<span class="math-expr"><span>${coef}</span><span class="math-sqrt"><span class="math-sqrt-sign">${SQRT_SVG}</span><span class="math-sqrt-body">${res.inside}</span></span></span>`;
+        const root = `<span>${coef}</span><span class="math-sqrt"><span class="math-sqrt-sign">${SQRT_SVG}</span><span class="math-sqrt-body">${res.inside}</span></span>`;
+        const sign = res.neg ? '−' : '';
+        if (res.den && res.den > 1) return `<span class="math-expr">${sign}<span class="math-frac"><span class="math-frac-num">${root}</span><span class="math-frac-den">${res.den}</span></span></span>`;
+        return `<span class="math-expr">${sign}${root}</span>`;
       }
       if (res.type === 'pi_multiple') {
         const sign = res.num < 0 ? '−' : '';
@@ -7920,6 +8248,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
 
     function updateResponsiveScale() {
+      if (document.body.classList.contains('projector-on')) { projectorFit(); return; }
       const stage = document.getElementById('stageGrid');
       // Passage téléphone <-> grand écran (rotation, redimensionnement) : on refait la mise en page
       if (isCompactViewport() !== appState.compact) {
@@ -8522,6 +8851,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* Clavier de l'ordinateur ou de la tablette : chiffres, opérations, Entrée, Retour arrière, Échap, flèches */
     function handlePhysicalKeyboard(e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.body.classList.contains('projector-on') && !(e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))) {
+        const act = { ' ': projectorPlay, ArrowRight: projectorStep, ArrowLeft: projectorBack, Home: projectorRestart, Escape: closeProjector }[e.key];
+        if (act) { e.preventDefault(); act(); }
+        return;
+      }
       if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
       if (document.querySelector('.lcd-zoom-backdrop.open')) {
         if (e.key === 'Escape') { closeLcdZoom(); closeExportModal(); closeAboutModal(); }
