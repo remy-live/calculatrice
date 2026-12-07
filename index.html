@@ -4325,6 +4325,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const APP_SUPPORT = {
       stat: ['ti', 'sp', 'c2d', 'cw', 'hp', 'nw'],
       eqn: ['sp', 'cw', 'hp', 'nw'],
+      eqn_sys: ['ti', 'sp', 'cw', 'hp', 'nw'],
       calc: ['sp', 'c2d', 'hp'],
       prop: ['cw', 'hp'],
       quot: ['sp'],
@@ -4354,7 +4355,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function openMiniApp(state, kind) {
       const base = kind.split('_')[0];
       state.activeMenu = null;
-      if (!APP_SUPPORT[base] || !APP_SUPPORT[base].includes(state.id)) {
+      const support = APP_SUPPORT[kind] || APP_SUPPORT[base];
+      if (!support || !support.includes(state.id)) {
         state.appMode = 'NOTICE';
         state.noticeText = `${APP_TITLES[base] || kind} : absent de ce modèle`;
         return;
@@ -4500,6 +4502,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* Renvoie true si la touche a été traitée par le mode ; false pour la laisser au traitement normal */
     function handleMiniAppKey(state, key, wasShift) {
       const app = state.app;
+      if (key === 'simp' && wasShift && state.id === 'hp') key = 'neg';
       if (['ac', 'annul', 'on', 'retour'].includes(key) && !(app.kind === 'stat' && key === 'retour' && app.view === 'res')) {
         closeMiniApp(state);
         return true;
@@ -4634,6 +4637,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }).join('');
       inputEl.innerHTML = `<div class="mini-app"><div class="mini-app-title">${head}</div>${rows}</div>`;
       resultEl.innerHTML = '<span class="mini-app-hint">EXE ▸ suivant</span>';
+    }
+
+    function dmsOf(val) {
+      const sign = val < 0 ? -1 : 1;
+      let a = Math.abs(val);
+      let d = Math.trunc(a);
+      let m = Math.trunc((a - d) * 60);
+      let sec = Number(((a - d - m / 60) * 3600).toPrecision(8));
+      if (sec >= 59.9999) { sec = 0; m++; }
+      if (m >= 60) { m = 0; d++; }
+      sec = Math.round(sec * 100) / 100;
+      return { type: 'dms', d: sign * d, m, s: sec, approx: val };
+    }
+    /* Touche ° ' " : marque un nombre sexagésimal en cours de saisie, sinon convertit le résultat */
+    function handleDmsKey(state) {
+      const loc = getActiveEditLocation(state);
+      const prev = loc.pos > 0 ? loc.arr[loc.pos - 1] : null;
+      if (!state.justEvaluated && prev && prev.type === 'num') {
+        insertTextOrToken(state, { type: 'dmsmark' });
+        return;
+      }
+      state.lastResult = dmsOf(getScalarValue(state));
+      state.justEvaluated = true;
     }
 
     /* ENG : exposant multiple de 3 ; chaque appui suivant le diminue de 3 (←ENG l'augmente) */
@@ -4872,6 +4898,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const name = act.slice(10);
         const value = getScalarValue(state);
         state.vars[name] = Number.isFinite(value) ? value : 0;
+        if (state.tokens.length && !state.justEvaluated) evaluateCurrentExpression(state);
+        state.justEvaluated = true;
         showToast(`${name} = ${formatVarValue(state.vars[name])} (${MODEL_NAMES[state.id]})`);
         return;
       }
@@ -5130,6 +5158,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (r.type === 'decomp' || r.type === 'prime_test' || r.type === 'sci') return r.value;
       if (r.type === 'mixed') return r.whole + Math.sign(r.whole || 1) * r.num / r.den;
       if (r.type === 'eng') return r.value;
+      if (r.type === 'dms') return r.approx ?? (Math.sign(r.d || 1) * (Math.abs(r.d) + r.m / 60 + r.s / 3600));
+      if (r.type === 'pct') return r.approx;
       if (r.type === 'pair') return r.values[0];
       if (r.type === 'bool') return r.value ? 1 : 0;
       return 0;
@@ -5490,7 +5520,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       };
       const power = () => {
         const base = primary();
-        if (isOp('**')) { p++; return Math.pow(base, unary()); }
+        if (isOp('**')) {
+          p++;
+          const e = unary();
+          return base === 0 && e === 0 ? NaN : Math.pow(base, e);
+        }
         return base;
       };
       const primary = () => {
@@ -5513,6 +5547,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             while (isOp(',')) { p++; args.push(additive()); }
           }
           expect(')');
+          if (args.length === 0 && t.v !== 'Math.random') throw new SyntaxError('Argument manquant');
           return val(...args);
         }
         throw new SyntaxError('Symbole inattendu');
@@ -5555,13 +5590,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return b;
       };
       const sub = (arr, fallback) => (arr && arr.length ? tokensToJsString(arr, state) : fallback);
+      const req = (arr) => {
+        if (!arr || !arr.length) throw new SyntaxError('Case vide');
+        return tokensToJsString(arr, state);
+      };
 
       for (const t of tokens) {
         if (!t) continue;
         if (t.type === 'num') {
           if (last() && last().k === 'num') last().s += t.val;
           else {
-            if (endsWithValue()) parts.push({ s: '*', k: 'op' });
+            if (endsWithValue() && !last().dms) parts.push({ s: '*', k: 'op' });
             parts.push({ s: t.val, k: 'num' });
           }
         } else if (t.type === 'op') {
@@ -5585,6 +5624,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           parts.push({ s: ',', k: 'sep' });
         } else if (t.type === 'cmp') {
           throw new SyntaxError('Relation mal placée');
+        } else if (t.type === 'dmsmark') {
+          // degrés ° minutes ° secondes ° : chaque marque suivante vaut 1/60 de la précédente
+          const operand = needOperand();
+          const prev = last() && last().dms ? parts.pop() : null;
+          const rank = prev ? prev.dms : 0;
+          if (rank >= 3) throw new SyntaxError('Trop de ° ’ ”');
+          const factor = [1, 1 / 60, 1 / 3600][rank];
+          const val = prev ? `(${prev.s}+(${operand})*${factor})` : `(${operand})`;
+          parts.push({ s: val, k: 'atom', dms: rank + 1 });
         } else if (t.type === 'drg') {
           // ° r g : l'angle saisi dans cette unité est converti dans l'unité courante
           const toRad = { '°': Math.PI / 180, r: 1, g: Math.PI / 200 }[t.unit] || 1;
@@ -5599,19 +5647,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           else if (t.val === 'e') pushValue('Math.E');
           else if (t.val === 'Rép') pushValue(`(${Number(state.ans) || 0})`);
           else if (t.val === 'Ran#') pushValue('Math.random()');
+          else if (t.val === '10') pushValue('10');
         } else if (t.type === 'var') {
           pushValue(`(${Number(t.val === 'M' ? state.memoryM : state.vars[t.val]) || 0})`);
         } else if (t.type === 'frac') {
-          pushValue(`((${sub(t.num, '0')})/(${sub(t.den, '1')}))`);
+          pushValue(`((${req(t.num)})/(${req(t.den)}))`);
         } else if (t.type === 'sqrt') {
-          pushValue(`Math.sqrt(${sub(t.body, '0')})`);
+          pushValue(`Math.sqrt(${req(t.body)})`);
         } else if (t.type === 'nthroot') {
-          pushValue(`nthRoot(${sub(t.body, '0')}, ${sub(t.index, '3')})`);
+          pushValue(`nthRoot(${req(t.body)}, ${req(t.index)})`);
         } else if (t.type === 'pow') {
           // La base est mise entre parenthèses : −3² se lit −(3²) = −9, comme sur les vraies machines
-          parts.push({ s: `((${needOperand()})**(${sub(t.body, '1')}))`, k: 'atom' });
+          parts.push({ s: `((${needOperand()})**(${req(t.body)}))`, k: 'atom' });
         } else if (t.type === 'sci10') {
-          pushValue(`(10**(${sub(t.body, '0')}))`);
+          pushValue(`(10**(${req(t.body)}))`);
         } else if (t.type === 'func') {
           const map = {
             sin: 'trigSin', cos: 'trigCos', tan: 'trigTan',
@@ -5641,7 +5690,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const rationalFuncs = ['Abs', 'Ent', 'Arrond', 'PGCD', 'PPCM', 'RanInt', 'Reste', 'Quo', 'PartEnt', 'Max', 'Min', 'Plafond', 'FracPart'];
       for (const t of tokens || []) {
         if (!t) continue;
-        if (t.type === 'sqrt' || t.type === 'nthroot' || t.type === 'var' || t.type === 'drg' || t.type === 'opcall') acc.irrational = true;
+        if (t.type === 'sqrt' || t.type === 'nthroot' || t.type === 'var' || t.type === 'drg' || t.type === 'opcall' || t.type === 'dmsmark') acc.irrational = true;
         else if (t.type === 'const') { acc.irrational = true; if (t.val === 'π') acc.pi = true; }
         else if (t.type === 'func' && !rationalFuncs.includes(t.name)) {
           acc.irrational = true;
@@ -5657,6 +5706,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     function evaluateTokens(tokens, state) {
       if (!tokens || tokens.length === 0) return { type: 'number', value: 0, approx: 0 };
+
+      // Saisie sexagésimale : le résultat s'affiche en degrés-minutes-secondes
+      if (!state.__inDms && tokens.some(t => t.type === 'dmsmark') && !tokens.some(t => t.type === 'cmp')) {
+        state.__inDms = true;
+        try {
+          const r = evaluateTokens(tokens, state);
+          return r.type === 'error' ? r : dmsOf(r.approx ?? r.value ?? 0);
+        } finally {
+          state.__inDms = false;
+        }
+      }
 
       // Relation (=, ≠, <, >, ≤, ≥) : vérification VRAI / FAUX
       const cmpIdx = tokens.findIndex(t => t.type === 'cmp');
@@ -5917,6 +5977,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           html += `<span class="math-op">${escapeHtml(t.val)}</span>`;
         } else if (t.type === 'drg') {
           html += `<span class="math-drg">${escapeHtml(t.unit)}</span>`;
+        } else if (t.type === 'dmsmark') {
+          html += `<span class="math-drg">°</span>`;
         } else if (t.type === 'opcall') {
           html += `<span class="math-op">op</span>`;
         } else if (t.type === 'func') {
@@ -5969,8 +6031,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!Number.isFinite(num)) return 'Erreur';
       if (forceSci || Math.abs(num) >= 1e10 || (num !== 0 && Math.abs(num) < 1e-6)) {
         const [mantRaw, exp] = num.toExponential(9).split('e');
-        const mant = String(Number(Number(mantRaw).toPrecision(forceSci ? 10 : 6))).replace('.', sep).replace('-', '−');
-        return `<span class="math-sci-ten"><span>${mant}×10</span><span class="math-sup">${parseInt(exp, 10)}</span></span>`;
+        const mant = String(Number(Number(mantRaw).toPrecision(10))).replace('.', sep).replace('-', '−');
+        return `<span class="math-sci-ten"><span>${mant}×10</span><span class="math-sup">${String(parseInt(exp, 10)).replace('-', '−')}</span></span>`;
       }
       return String(Number(num.toPrecision(10))).replace('.', sep).replace('-', '−');
     }
@@ -6027,6 +6089,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (res.type === 'pair') {
         return `<span class="math-euclid">${res.labels.map((l, i) => `<span><span class="math-euclid-tag">${escapeHtml(l)}=</span>${formatFrenchNumber(res.values[i], sep)}</span>`).join('')}</span>`;
       }
+      if (res.type === 'pct') return `${formatFrenchNumber(res.value, sep)}%`;
       if (res.type === 'eng') {
         const mant = Number((res.value / Math.pow(10, res.exp)).toPrecision(10));
         return `<span class="math-sci-ten"><span>${String(mant).replace('.', sep).replace('-', '−')}×10</span><span class="math-sup">${res.exp}</span></span>`;
@@ -6333,7 +6396,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
 
     // Effets qui ouvrent un écran propre au modèle : jamais recopiés tels quels en synchro
-    const LOCAL_SEMS = ['effvar', 'varrecall', 'reinit', 'varask', 'varinsert', 'hyp', 'opdef', 'opcall', 'ins'];
+    const LOCAL_SEMS = ['effvar', 'varrecall', 'reinit', 'varask', 'varinsert', 'hyp', 'opdef', 'opcall', 'ins', 'clearline'];
     // HP 300s+ : fonctions secondes présentes sur le clavier mais non simulées
 
     function semanticOf(id, key, shift, alpha) {
@@ -6377,6 +6440,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (id === 'ti' && key === 'op') return shift ? 'opdef' : 'opcall';
       if (id === 'sp' && key === 'calc' && !shift) return 'app_calc';
       if (id === 'sp' && key === 'eq') return 'cmp_=';
+      if (id === 'sp' && alpha && key === 'comma') return 'ranint';
+      if (id === 'sp' && shift) {
+        const spShift = { log: 'tenpow', ln: 'epow', comma: 'ran', '0': 'arrond', '9': 'menu_clr', x: 'fmtsci', simp: 'negsign', sd: 'mixed', dms: 'dmsdec', exe: 'approx' };
+        if (spShift[key]) return spShift[key];
+      }
+      if (id === 'cw' && shift) {
+        const cwShift = { lparen: 'cmp_=', add: 'dmskey', exe: 'approx', suppr: 'ins' };
+        if (cwShift[key]) return cwShift[key];
+      }
+      if (id === 'ti' && shift) {
+        const tiShift = { sci: 'inv', pi: 'menu_drg', lparen: 'fmtsci', rparen: 'fmtnorm', pct: 'topct', sub: 'mixed', add: 'mixed', suppr: 'ins' };
+        if (tiShift[key]) return tiShift[key];
+      }
+      if (id === 'nw' && shift && key === 'suppr') return 'clearline';
+      if (shift && key === 'suppr' && (id === 'hp')) return 'ins';
+      if ((key === 'x' || key === 'y') && !shift && !alpha && id !== 'hp') return 'var_' + key;
       // Spéciale Collège : le séparateur « ; » est en SECONDE 3
       if (key === '3' && shift && id === 'sp') return 'sep';
       if (key === 'rep' && shift && id === 'cw') return 'simp';
@@ -6430,7 +6509,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        - les touches qui transforment le résultat (◄►, Simp, Décomp…) ne touchent à rien */
     function inputKindOf(key, sem, shift) {
       if (sem) {
-        if (['decomp', 'toggle', 'simp', 'varinsert', 'varask', 'effvar', 'varrecall', 'reinit', 'stopending', 'rclpending', 'eng', 'engback', 'dmsdec', 'mixed', 'ins', 'hyp', 'opdef'].includes(sem)
+        if (['decomp', 'toggle', 'simp', 'varinsert', 'varask', 'effvar', 'varrecall', 'reinit', 'stopending', 'rclpending', 'eng', 'engback', 'dmsdec', 'mixed', 'ins', 'hyp', 'opdef', 'fmtsci', 'fmtnorm', 'topct', 'approx', 'dmskey'].includes(sem)
           || sem.startsWith('storeto_') || sem.startsWith('ns_') || sem.startsWith('app_') || sem.startsWith('menu_')) return 'passive';
         if (['euclid', 'fact', 'inv', 'pct', 'stoarrow', 'npr', 'ncr', 'opcall'].includes(sem) || sem.startsWith('cmp_')) return 'continue';
         return 'insert';
@@ -6527,7 +6606,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         case 'reinit': openModelMenu(state, 'ti_reinit'); break;
         case 'simp': runFractionSimplify(state); break;
         case 'negsign': insertTextOrToken(state, { type: 'op', val: '−' }); break;
-        case 'tenpow': insertDigitOrDot(state, '1'); insertDigitOrDot(state, '0'); insertStructured(state, 'pow'); break;
+        case 'tenpow': insertTextOrToken(state, { type: 'const', val: '10' }); insertStructured(state, 'pow'); break;
         case 'epow': insertTextOrToken(state, { type: 'const', val: 'e' }); insertStructured(state, 'pow'); break;
         case 'ran': insertTextOrToken(state, { type: 'const', val: 'Ran#' }); break;
         case 'arrond': insertTextOrToken(state, { type: 'func', name: 'Arrond' }); break;
@@ -6575,6 +6654,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           break;
         case 'ins': showToast('INS : la saisie se fait toujours en insertion dans ce simulateur'); break;
         case 'opdef': openMiniApp(state, 'opdef'); break;
+        case 'fmtsci': applyResultFormat(state, 'sci'); break;
+        case 'fmtnorm': applyResultFormat(state, 'standard'); break;
+        case 'topct': {
+          const v = getScalarValue(state);
+          state.lastResult = { type: 'pct', value: Number((v * 100).toPrecision(10)), approx: v };
+          state.justEvaluated = true;
+          break;
+        }
+        case 'approx':
+          if (state.tokens.length && !state.justEvaluated) evaluateCurrentExpression(state);
+          applyResultFormat(state, 'decimal');
+          break;
+        case 'dmskey': handleDmsKey(state); break;
+        case 'clearline': state.tokens = []; state.cursorPos = 0; break;
         case 'opcall':
           if (!state.opDef) showToast('op non défini : 2nde op pour le définir');
           else insertTextOrToken(state, { type: 'opcall' });
@@ -6584,6 +6677,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     function mapKeyForModel(targetId, sourceId, key) {
       if (targetId === sourceId) return key;
+      const tk = keyboardKeysOf(targetId);
+      if (key === 'neg' && !tk.includes('neg')) return 'sub';
+      if ((key === 'ac' || key === 'annul') && targetId === 'nw') return 'on';
       if (key === 'enter' || key === 'exe') return targetId === 'ti' ? 'enter' : 'exe';
       if (key === '2nde' || key === 'seconde') return targetId === 'ti' ? '2nde' : 'seconde';
       if (key === 'annul' || key === 'ac') return targetId === 'ti' ? 'annul' : 'ac';
@@ -6671,6 +6767,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return null;
     }
 
+    /* Touches réelles d'un modèle pour reproduire le choix d'un menu d'un autre modèle */
+    function realKeysForAction(id, act) {
+      const vmm = /^(insert_var_|store_var_)(.+)$/.exec(act);
+      if (vmm) return realKeysFor(id, (vmm[1] === 'store_var_' ? 'storeto_' : 'var_') + vmm[2]);
+      const FN_SEM = { PGCD: 'pgcd', PPCM: 'ppcm', Abs: 'abs', Ent: 'ent', PartEnt: 'partent', Arrond: 'arrond', RanInt: 'ranint', LogAB: 'logab', Pol: 'pol', Rec: 'rec' };
+      if (act.startsWith('fn:') && FN_SEM[act.slice(3)]) return realKeysFor(id, FN_SEM[act.slice(3)]);
+      if (act === 'const:π') return realKeysFor(id, 'pi');
+      if (act === 'const:Ran#') return realKeysFor(id, 'ran');
+      const am = /^app:(\w+?)(?:_(lin|sys|quad))?$/.exec(act);
+      if (am) {
+        const base = realKeysFor(id, 'app_' + am[1]);
+        if (!am[2]) return base;
+        if (id === 'ti' && am[2] === 'sys') return ['2nde', 'maths'];
+        return base ? [...base, String(['lin', 'sys', 'quad'].indexOf(am[2]) + 1)] : null;
+      }
+      const cm = /^cmp:(.)$/.exec(act);
+      if (cm) {
+        if (cm[1] === '=') { const r = realKeysFor(id, 'cmp_='); if (r) return r; }
+        const base = realKeysFor(id, 'menu_verif');
+        return base ? [...base, String(['=', '≠', '>', '≥', '<', '≤'].indexOf(cm[1]) + 1)] : null;
+      }
+      const dm = /^drg:(.)$/.exec(act);
+      if (dm) {
+        const base = realKeysFor(id, 'menu_drg');
+        return base ? [...base, String(['°', 'r', 'g'].indexOf(dm[1]) + 1)] : null;
+      }
+      return null;
+    }
+
     function realKeysFor(id, sem) {
       const keys = keyboardKeysOf(id);
       // Variables
@@ -6680,14 +6805,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const tiIdx = id === 'ti' ? MODEL_SPECS.ti.vars.indexOf(name) : -1;
         const tiKeys = tiIdx >= 0 ? Array(tiIdx + 1).fill('var') : null;
         if (vm[1] !== 'storeto_') return id === 'ti' ? tiKeys : letterKeyOf(id, name);
-        if (id === 'ti') return tiKeys ? ['sto', ...tiKeys] : null;
+        if (id === 'ti') return tiKeys ? ['sto', ...tiKeys, 'enter'] : null;
         if (id === 'cw') {
           const i = MODEL_SPECS.cw.vars.indexOf(name);
           return i >= 0 ? ['var', ...down(i), 'ok', 'down', 'ok'] : null;
         }
         if (id === 'nw') {
           const lk = letterKeyOf('nw', name);
-          return lk ? ['seconde', 'pow', ...lk] : null;
+          return lk ? ['seconde', 'pow', ...lk, 'exe'] : null;
         }
         const lk = keys.find(x => storeLetterOf(id, x) === name);
         if (!lk) return null;
@@ -6699,6 +6824,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (k) return [MODIFIER_OF[id], k];
       k = keys.find(x => semanticOf(id, x, false, true) === sem);
       if (k) return ['alpha', k];
+      // Touches directes sans effet propre au modèle (π, %, ├, ◄►, =, ° ’ ”)
+      const RAW_EQUIV = { pi: ['pi'], pct: ['pct'], euclid: ['euclid'], toggle: ['toggle', 'sd'], 'cmp_=': ['eq'], frac: ['frac'], sqrt: ['sqrt'], ans: ['rep'], dmskey: ['dms'] };
+      const raw = (RAW_EQUIV[sem] || []).find(x => keys.includes(x));
+      if (raw) return [raw];
       return (MENU_PATHS[id] && MENU_PATHS[id][sem]) || null;
     }
 
@@ -6718,6 +6847,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       let label = (MODEL_KEY_LABELS[id] && MODEL_KEY_LABELS[id][key]) || KEY_LABELS[key] || key;
       if (!KEY_LABELS[key] && key.startsWith('__sem__')) {
         label = key.slice(7).replace(/^storeto_/, '→').replace(/^(varset_|var_)/, '');
+      }
+      if (key.startsWith('__act__')) {
+        const a = key.slice(7);
+        label = a.replace(/^fn:/, '').replace(/^(app|cmp|drg|fmt|const):/, '').replace(/^(insert_var_|store_var_)/, '→').replace(/^mode_/, '');
       }
       state.keyHistory.push({ key, label, step });
       if (!appState.persistBadges) {
@@ -6840,11 +6973,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               tgt.pendingRcl = false;
               if (tgt.appMode === 'NW_HOME' || tgt.appMode === 'NOTICE') tgt.appMode = 'Calculs';
               const tAct = translateSemForModel(act, sourceId, targetId);
-              const vmm = /^(insert_var_|store_var_)(.+)$/.exec(tAct);
-              if (vmm) {
-                const real = realKeysFor(targetId, (vmm[1] === 'store_var_' ? 'storeto_' : 'var_') + vmm[2]);
-                if (real) real.forEach(k => recordKeyBadge(targetId, k));
-              }
+              const real = realKeysForAction(targetId, tAct);
+              if (real) real.forEach(k => recordKeyBadge(targetId, k));
+              else recordKeyBadge(targetId, '__act__' + tAct);
               executeMenuItem(tgt, { action: tAct });
               renderCalculator(targetId);
             });
@@ -6920,6 +7051,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
 
+      // Choix de menu recopié depuis un autre modèle (rejoué depuis l'historique / un QR code)
+      if (key.startsWith('__act__')) {
+        recordKeyBadge(id, key);
+        state.activeMenu = null;
+        if (state.appMode === 'NOTICE' || state.appMode === 'NW_HOME') state.appMode = 'Calculs';
+        executeMenuItem(state, { action: key.slice(7) });
+        renderCalculator(id);
+        return;
+      }
+
       // Raccourcis internes de synchronisation inter-claviers (sans effet hors de l'écran de calcul)
       if (key.startsWith('__direct_') && !isPlainCalcState(state)) {
         renderCalculator(id);
@@ -6989,6 +7130,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
 
       // 3. Mode Définition & Table de valeurs f(x) : trois champs (expression, Début, Pas)
+      if ((state.appMode === 'FUNC_DEF' || state.appMode === 'FUNC_TABLE' || state.appMode === 'SHEET')
+          && ['mode', 'menu', 'config', 'home', 'accueil'].includes(key)) {
+        const quit = id === 'ti' && key === 'mode' && state.shift;
+        state.appMode = 'Calculs';
+        state.funcBuf = null;
+        state.sheetEditing = false;
+        if (quit || (id === 'ti' && key === 'mode')) { state.shift = false; renderCalculator(id); return; }
+      }
       if (state.appMode === 'FUNC_DEF') {
         const commitNumber = () => {
           if (state.funcField !== 0 && typeof state.funcBuf === 'string') {
@@ -7144,7 +7293,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         renderCalculator(id);
         return;
       }
-      if (key === 'suppr') {
+      if (key === 'suppr' && !wasShift) {
         state.justEvaluated = false;
         backspaceAtCursor(state);
         renderCalculator(id);
@@ -7179,6 +7328,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         renderCalculator(id);
         return;
       }
+      if (key === 'mode' && id === 'ti' && wasShift) {   // quitter
+        renderCalculator(id);
+        return;
+      }
       if (key === 'mode' || key === 'config' || key === 'menu') {
         const menuId = id === 'ti' ? 'ti_mode'
           : id === 'sp' ? (wasShift ? 'sp_config' : 'sp_menu')
@@ -7188,6 +7341,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           : null;
         if (menuId) openModelMenu(state, menuId);
         else openModeOrConfigMenu(state);   // fx-92 Collège 2D+ : notice non retrouvée
+        renderCalculator(id);
+        return;
+      }
+      if (key === 'maths' && id === 'ti' && wasShift) {  // système d'équations
+        openMiniApp(state, 'eqn_sys');
+        appState.lastMenuAction = 'app:eqn_sys';
         renderCalculator(id);
         return;
       }
@@ -7376,16 +7535,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         else runFractionSimplify(state);
       }
       else if (key === 'dms') {
-        const val = getScalarValue(state);
-        const deg = Math.trunc(val);
-        const remMin = Math.abs(val - deg) * 60;
-        const min = Math.trunc(remMin);
-        const sec = Math.round((remMin - min) * 60);
-        state.lastResult = { type: 'dms', d: deg, m: min, s: sec };
+        handleDmsKey(state);
       }
       else if (key === 'mplus') {
         const v = getScalarValue(state);
         state.memoryM += wasShift ? -v : v;
+        if (state.tokens.length && !state.justEvaluated) evaluateCurrentExpression(state);
+        state.justEvaluated = true;
         showToast(`${MODEL_NAMES[id]} : Mémoire M = ${state.memoryM}`);
       }
       else if (key === 'toggle' || key === 'sd' || key === 'format') {
