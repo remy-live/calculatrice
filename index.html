@@ -715,7 +715,9 @@
       display: inline-flex;
       align-items: stretch;
       vertical-align: middle;
-      margin: 0 1px;
+      /* marge basse = barre + espace du haut : la boîte reste symétrique, les chiffres
+         dans la racine restent sur la même ligne de base que ceux d'avant */
+      margin: 0 1px 3.85px;
     }
 
     .math-sqrt-sign {
