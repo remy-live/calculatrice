@@ -751,7 +751,11 @@
     .math-sup {
       font-size: 0.68em;
       line-height: 1;
-      vertical-align: super;
+      /* les lignes sont des boîtes flex : vertical-align n'y agit pas, on remonte l'exposant nous-mêmes */
+      vertical-align: baseline;
+      position: relative;
+      top: -0.55em;
+      align-self: center;
       margin-left: 0.5px;
       display: inline-flex;
       align-items: center;
@@ -2723,6 +2727,11 @@
         <button id="btnSyncToggle" class="tool-btn active-emerald shrink-0" onclick="toggleSync()" title="Synchroniser ou désynchroniser les calculatrices">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span>Synchro</span>
+        </button>
+        <!-- Effacer les badges et repartir de 1 -->
+        <button id="btnClearBadges" class="tool-btn shrink-0" onclick="clearAllBadges()" title="Effacer les badges et remettre le compteur à 0" aria-label="Effacer les badges et remettre le compteur à 0">
+          <span aria-hidden="true">🧹</span>
+          <span>0</span>
         </button>
       </div>
 
@@ -7239,10 +7248,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function clearAllBadges() {
       DEFAULT_ORDER.forEach(id => {
         appState.calcs[id].keyHistory = [];
+        appState.calcs[id].stepQueue = null;
         clearBadgesForCalc(id);
         renderCalculator(id);
       });
-      showToast('Badges et rubans effacés');
+      showToast('Badges effacés, compteur remis à 0');
     }
 
     function isPlainCalcState(st) {
