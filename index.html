@@ -7624,7 +7624,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       // 6. Touches de contrôle et navigation
       if (key === 'annul' || key === 'ac' || key === 'on') {
+        // AC / annul remet aussi les indicateurs à zéro (2nde/SHIFT, ALPHA, STO, RCL, HYP)
         state.hypPending = false;
+        state.shift = false;
+        state.alpha = false;
+        state.pendingSto = false;
+        state.pendingRcl = false;
+        state.nwResultSelected = false;
         state.justEvaluated = false;
         state.tokens = [];
         state.cursorPos = 0;
